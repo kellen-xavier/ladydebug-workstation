@@ -16,6 +16,7 @@ const result = await Bun.build({
   root: generated,
   target: "browser",
   minify: true,
+  splitting: true,
   publicPath: "./",
   plugins: [markdownText],
 });
