@@ -40,6 +40,20 @@ body {
     font: 17px / 1.6 var(--font-body);
 }
 
+main {
+    padding: 0;
+}
+
+#root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+}
+
+#root > main {
+    flex: 1;
+}
+
 .wrap {
     width: min(1100px, calc(100% - 40px));
     margin-inline: auto;
@@ -167,8 +181,4 @@ nav a:active,
 .button:active {
     border-color: var(--ink) var(--on-ink) var(--on-ink) var(--ink);
     box-shadow: none;
-}
-
-main {
-    padding: 0;
 }

@@ -2,6 +2,15 @@ import { expect, test } from "@playwright/test";
 import { openMenu } from "./support/site";
 
 test.describe("contact page", () => {
+  test("keeps the footer at the bottom of a tall viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1300 });
+    await page.goto("/contato.html");
+    const footer = page.locator("footer");
+    await expect(footer).toBeInViewport();
+    const bottom = await footer.evaluate((element) => element.getBoundingClientRect().bottom);
+    expect(bottom).toBeCloseTo(1300, 0);
+  });
+
   test("opens from navigation and offers a direct email conversation", async ({ page }) => {
     await page.goto("/");
     await openMenu(page);

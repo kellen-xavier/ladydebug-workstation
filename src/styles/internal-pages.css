@@ -269,15 +269,8 @@
     outline-offset: 2px;
 }
 
-#root:has(.under-development) {
-    display: flex;
-    flex-direction: column;
-    min-height: 100svh;
-}
-
 #root:has(.under-development) main {
     display: grid;
-    flex: 1;
 }
 
 .under-development {
