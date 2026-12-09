@@ -1,4 +1,4 @@
-import pixelDesk from "../assets/workstation-pixel.png";
+import pixelDesk from "../assets/workstation-pixel.webp";
 import presentation from "../content/apresentacao.md" with { type: "text" };
 import { site } from "../content/site";
 import { MarkdownContent } from "./MarkdownContent";
@@ -17,7 +17,14 @@ export function Hero() {
         </MarkdownContent>
       </div>
       <figure className="pixel-scene">
-        <img src={pixelDesk} width="1512" height="1040" alt={site.hero.imageAlt} />
+        <img
+          src={pixelDesk}
+          width="1512"
+          height="1040"
+          alt={site.hero.imageAlt}
+          fetchPriority="high"
+          decoding="async"
+        />
         <figcaption>{site.hero.imageCaption}</figcaption>
       </figure>
     </section>
