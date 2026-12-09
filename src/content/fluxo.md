@@ -1,3 +1,2 @@
-# Do contexto à revisão, os testes acompanham a implementação
-
-## Registro as decisões e uso o aprendizado para orientar a próxima entrega
+Entendimento do contexto, análise e aplicabilidade, validar os resultados, entendendo quais complexidades cognitivas existem,
+compartilhar o aprendizado e ajustar o próximo ciclo.

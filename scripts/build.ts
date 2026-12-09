@@ -13,8 +13,10 @@ const entrypoints = await generatePages(generated, "../src");
 const result = await Bun.build({
   entrypoints,
   outdir,
+  root: generated,
   target: "browser",
   minify: true,
+  splitting: true,
   publicPath: "./",
   plugins: [markdownText],
 });

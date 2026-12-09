@@ -1,37 +1,33 @@
 ---
-eyebrow: 03 / COMO TRABALHO
-title: Entender. Construir.
-titleEmphasis: Aprender. Evoluir.
-detailsLabel: Conhecer meu Workflow
-cycleIcon: ↻
-cycleDescription: Um ciclo de colaboração e melhoria contínua.
-cycleLinkLabel: Voltar ao contexto ↑
+eyebrow: Como trabalho
+title: Workflow
+detailsLabel: Como geralmente faço as análises
 ---
 
-## mobile
+## Diagnóstico Técnico
 
 - icon: ⌕
-- titulo: Entender o contexto
-- descricao: Regras de negócio, integrações, riscos e critérios de aceite definem o contexto.
-- link: Requisitos no mobile →
+- titulo: Contexto, requisitos, problemas e causas
+- descricao: Investigação o fluxo real, compreender o problema antes de propor soluções técnicas.
+- link:
 
-## cadastro
+## Arquitetura e Qualidade
 
 - icon: </>
-- titulo: Construir e testar
-- descricao: Implementação e testes em mudanças pequenas e revisáveis.
-- link: Regras no cadastro →
+- titulo: Modelagem, decisões, testes e evolução técnica
+- descricao: Analise da arquitetura do projeto, modelagem pode utilizar C4, UML, avaliar processo de suporte e qualidade.
+- link:
 
-## backend
+## Cognição e Complexidade
 
 - icon: [✓]
-- titulo: Revisar e evidenciar
-- descricao: Código, verificações e documentação apoiam a entrega.
-- link: Contratos no backend →
+- titulo: Análise Cognitiva, Carga cognitiva, compreensão e tomada de decisão
+- descricao: Investigar o esforço cognitivo exigido para compreender, modificar, testar e manter o software.
+- link:
 
-## unity
+## Aprendizado Contínuo e IA
 
 - icon: ↻
-- titulo: Acompanhar e evoluir
-- descricao: Feedback e comportamento observado orientam o próximo incremento.
-- link: Cenários em Unity →
+- titulo: Conhecimento compartilhado, capacitação e assistência
+- descricao: Reduzir a dependência de conhecimento individual e melhorar a capacidade coletiva das equipes de compreender e evoluir os sistemas.
+- link:

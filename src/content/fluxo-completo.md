@@ -1,33 +1,17 @@
-# Workflow de Trabalho e Aprendizados
+# Engenharia de Software Aplicada — Arquitetura, Qualidade e Fatores Humanos
 
-Os projetos foram criados para utilização minha inicialmente com certas necessidades do meu dia a dia.
-Exemplo dos projetos [ladydebug-bot-planner](https://github.com/kellen-xavier/ladydebug-bot-planner) e o [ladydebug-wiki-projects](https://github.com/kellen-xavier/ladydebug-wiki-projects) foram de necessidades que encontrei no meu trabalho, e acabei criando para praticar programação com linguagens que eu gostaria de estudar, e compartilhar ideias que auxilie em algum projeto. Algo como "estrutura base"
+Converso com quem desenvolve, testa e acompanha as entregas. Percorro com a equipe o caminho de uma demanda, da regra de negócio à publicação. Reviso o código, a documentação, os testes e o histórico das entregas para entender onde surgem esperas, dúvidas e retrabalho.
 
-## Como é o fluxo do desenvolvimento?
+## Entender o que está causando complexidade
 
-Tudo começa na comcepção, desenhar fluxogramas, escrever as funcionalidades, e qual o objetivo. Após isto
-abro o projeto, desenho o flow, crio a documentação simples objetiva, inicialmente para compor o conjunto. Sigo e programo as funcionalidades, mas primeiro a partir de um teste. Executo o teste, corrijo, e após passar o teste, então implemento no código fonte. O ciclo se repite, atualizo a documentação técnica com os resultados de cada teste que foi criado.
-O que deu errado ou demorou precisa alterar o processo da próxima rodada, seguindo ["Kaisen" na prática](https://www.lean.org/lexicon-terms/pdca/). O costume de entender a funcionalidade, grau de criticidade e tempo de desenvolvimento, vem sempre depois dos testes aplicados.
+Com a equipe, identifico **o que torna o trabalho difícil de entender e executar**. Pode ser necessário consultar vários sistemas para descobrir uma regra, depender de uma pessoa para explicar o código legado ou lembrar de muitos passos manuais para publicar. Uso esses exemplos para entender a carga cognitiva do trabalho e priorizar os gargalos pelo impacto na equipe e na entrega.
 
-## Meu Definition of Done de Estudos
+Analisar em conjunto se a pessoa consegue explicar o raciocínio, repetir a verificação e aplicar o que aprendeu em um caso parecido. Isso orienta tanto a próxima mentoria quanto os ajustes no processo.
 
-ESTUDO CONCLUÍDO
+## Evoluir a partir do que observamos
 
-- [ ] Entendi o conceito
-- [ ] Consegui explicar com minhas palavras
-- [ ] Apliquei em um projeto leia o [blog](https://kellen-xavier.github.io/ladydebug.github.io/)
-- [ ] Existe código/teste/documento verificável
-- [ ] Rodei as verificações do projeto
-- [ ] Registrei o que aprendi
+A equipe já consegue localizar a regra, reproduzir o teste ou investigar uma falha com mais autonomia? A validação continua dependendo de etapas manuais? As respostas ajudam a decidir o que manter, o que ajustar e qual dificuldade tratar na próxima rodada.
 
-> o repositório deve guardar evidência do aprendizado.
+## Como uso ferramentas e IA
 
----
-
-## Inicio do Trabalho
-
-Para gerar os projetos que venho atuando ou simplemente trabalhar neles, inicio via terminal o [ai-memory](https://aimemory.sh/pt-br/) com o meu agente, abro na raíz do projeto, faço a analise e vejo quais modificações deve ser realizadas.
-
-Gero uma base de conhecimento caso o projeto não tenha um para compartilhar com a equipe envolvida (docs as code).
-Crio uma Wiki nos projetos para o desenvolvimento sempre analiso como esta a base de testes do projeto.
-Seguindo para criar esses testes e executar o ciclo, testes > implementa no código fonte > testes > deploy.
+Uso o repositório, os testes, a integração contínua e a wiki ou documentação versionada para registrar decisões e evidências. Quando o contexto permite, uso IA para explorar hipóteses, rascunhar cenários de teste e estruturar documentação.
