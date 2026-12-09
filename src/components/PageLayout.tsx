@@ -3,6 +3,7 @@ import { type PageId, site } from "../content/site";
 import { BackToTop } from "./BackToTop";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { Snowfall } from "./Snowfall";
 
 export function PageLayout({
   children,
@@ -22,6 +23,7 @@ export function PageLayout({
       </main>
       <Footer />
       <BackToTop />
+      <Snowfall />
     </>
   );
 }

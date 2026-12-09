@@ -12,6 +12,7 @@ Ainda estou desenvolvendo, tem alguns achado que preciso colocar aqui.
 - Ícones sociais sem biblioteca: GitHub e LinkedIn são SVGs no componente; o Blog usa `src/assets/icons-blog.svg` com cor herdada do tema.
 - Os cartões de projetos usam uma versão enxuta do [ClickSpark do React Bits](https://reactbits.dev/animations/click-spark), desenhada em canvas com a cor de destaque do site. O efeito respeita a preferência por movimento reduzido.
 - O cabeçalho permanece visível durante o scroll; em telas compactas, a navegação abre pelo botão de menu.
+- A neve decorativa usa canvas, não intercepta cliques e fica oculta quando o sistema pede menos movimento.
 - [Biome](https://biomejs.dev/) — lint e formatação de TS/TSX, CSS e JSON (inclui regras de React e acessibilidade).
 
 ## Estrutura
@@ -41,6 +42,7 @@ ladydebug-workstation/
 │   │   ├── Projects.tsx
 │   │   ├── ProjectCard.tsx
 │   │   ├── ClickSpark.tsx  # efeito de clique nos cartões de projetos
+│   │   ├── Snowfall.tsx    # neve decorativa em todas as páginas
 │   │   ├── CvDownload.tsx   # bloco de download do CV
 │   │   ├── Closing.tsx
 │   │   ├── Footer.tsx
@@ -89,7 +91,8 @@ ladydebug-workstation/
 │   │   ├── responsive.css  # ajustes responsivos das páginas internas
 │   │   ├── editorial-layout.css # refinamentos de layout editorial
 │   │   ├── contact.css     # página de contato
-│   │   └── click-spark.css # camada visual dos cliques nos projetos
+│   │   ├── click-spark.css # camada visual dos cliques nos projetos
+│   │   └── snowfall.css   # camada visual da neve
 │   └── assets/
 │       ├── pixel-desk.png
 │       ├── icons-blog.svg   # ícone do Blog adaptável às cores do menu
