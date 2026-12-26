@@ -31,7 +31,10 @@ export async function generatePages(
   const htmlFiles: string[] = [];
   for (const page of pageList) {
     const entryName = `${page.slug}.entry.tsx`;
-    await writeFile(join(outDir, entryName), clientEntry(page.componentName, srcPrefix));
+    await writeFile(
+      join(outDir, entryName),
+      clientEntry(page.componentName, page.componentPath, srcPrefix),
+    );
 
     const htmlPath = join(outDir, `${page.slug}.html`);
     await writeFile(htmlPath, documentHtml(page, `./${entryName}`));
@@ -60,10 +63,9 @@ function documentHtml(page: Pick<Page, "title" | "description">, entrySrc: strin
 `;
 }
 
-function clientEntry(componentName: string, src: string): string {
+function clientEntry(componentName: string, componentPath: string, src: string): string {
   return `import "${src}/styles/foundation.css";
 import "${src}/styles/home.css";
-import "${src}/styles/practice.css";
 import "${src}/styles/workflow.css";
 import "${src}/styles/theme.css";
 import "${src}/styles/sections.css";
@@ -72,10 +74,12 @@ import "${src}/styles/responsive.css";
 import "${src}/styles/editorial-layout.css";
 import "${src}/styles/contact.css";
 import "${src}/styles/work-gallery.css";
+import "${src}/styles/case-study.css";
 import "${src}/styles/click-spark.css";
+import "${src}/styles/resume.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { ${componentName} } from "${src}/components/${componentName}";
+import { ${componentName} } from "${src}/components/${componentPath}";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing #root element");

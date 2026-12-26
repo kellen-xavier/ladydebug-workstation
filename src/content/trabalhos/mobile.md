@@ -1,6 +1,12 @@
 ---
 stack: React Native · TypeScript · Detox · Jest
 period: 2026
+category: Mobile & Qualidade
+project: Aplicativo Android de mobilidade, estacionamento e pagamentos.
+role: Desenvolvimento mobile, infraestrutura Detox e verificação ponta a ponta.
+delivery: Cenários automatizados no Android, correções de fluxo e mapeamento de cobertura.
+art: mobile
+tint: #c6e4df
 summary: Aplicativo mobile de estacionamento de carros (com gerenciamento de estacionamento e multas) para usuários finais.
 ---
 

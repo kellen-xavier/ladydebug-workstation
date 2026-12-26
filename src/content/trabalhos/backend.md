@@ -1,6 +1,12 @@
 ---
 stack: C# · .NET 10 · xUnit · Moq
 period: 2026
+category: Back-end & Qualidade
+project: Microsserviço de cadastro e regras tarifárias de estacionamento.
+role: Testes unitários e de integração, contratos HTTP e documentação técnica.
+delivery: Suíte xUnit/Moq sobre regras tarifárias e documentação de arquitetura.
+art: backend
+tint: #e1c2ed
 summary: Backend de microserviço para cadastro de clientes, com testes unitários e de integração, além de contratos HTTP.
 ---
 

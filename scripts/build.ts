@@ -24,7 +24,6 @@ const result = await Bun.build({
 if (!result.success) throw new AggregateError(result.logs, "Production build failed");
 
 const staticFiles: [from: string, to: string][] = [
-  ["src/assets/fonts/OFL.txt", "dist/OFL.txt"],
   ["src/assets/cv-kellen-xavier-pt-br.pdf", "dist/cv-kellen-xavier-pt-br.pdf"],
   ["src/assets/cv-kellen-xavier-en.pdf", "dist/cv-kellen-xavier-en.pdf"],
 ];

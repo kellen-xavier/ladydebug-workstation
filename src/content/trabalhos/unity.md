@@ -1,6 +1,12 @@
 ---
 stack: C# · Unity Test Framework · NUnit · Zenject
 period: set. 2023 – mar. 2024
+category: QA & Simulação
+project: Simulador educacional interativo desenvolvido em Unity.
+role: Automação de testes de aceitação e organização de cenários no Unity.
+delivery: Suíte automatizada de jornadas do aluno com fluxos principais e alternativos.
+art: unity
+tint: #ffcf75
 summary: Teste de unidade e integração de jogos desenvolvidos em Unity, com injeção de dependência e testes automatizados.
 ---
 

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Work } from "../src/components/Work";
-import { parseWorkflow, Workflow, workflow } from "../src/components/Workflow";
+import { Work } from "../src/components/practice/Work";
+import { parseWorkflow, Workflow, workflow } from "../src/components/workflow/Workflow";
 import { workCases } from "../src/content/trabalhos";
 
 describe("content-driven portfolio sections", () => {

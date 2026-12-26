@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { MarkdownContent } from "../src/components/MarkdownContent";
+import { MarkdownContent } from "../src/components/shared/MarkdownContent";
 
 describe("editable Markdown content", () => {
   test("renders headings, emphasis, paragraphs, and lists from supplied content", () => {

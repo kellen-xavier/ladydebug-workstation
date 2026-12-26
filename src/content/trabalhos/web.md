@@ -1,6 +1,12 @@
 ---
 stack: Vue.js · JavaScript · Axios · Playwright
 period: 2026
+category: Front-end & Qualidade
+project: Área de clientes web para gestão de estacionamento e multas.
+role: Desenvolvimento front-end, integração com APIs e testes automatizados.
+delivery: Validação fiscal compartilhada, coordenação de sessão e suíte de testes.
+art: web
+tint: #c4d5ff
 summary: Implementei validação fiscal, coordenação de sessão e consultas assíncronas, com testes de comportamento e contratos.
 ---
 
@@ -19,3 +25,7 @@ As mudanças trataram validação fiscal nos cadastros, requisições simultâne
 - Coordenei consultas do dashboard e carregamento de idiomas, com deduplicação, verificação da seleção atual e mensagens locais de contingência.
 - Corrigi contratos e fluxos de estacionamento para conferir o resultado de negócio antes de apresentar sucesso; ampliei consulta de multas, notificações e correlação com movimentos financeiros.
 - Criei testes com Node.js Test Runner e cenários de cadastro com Playwright, acompanhados de fixtures, helpers e documentação.
+
+## Origem e referências do relatório
+
+Esta ficha sintetiza entregas registradas em repositório privado e documentação técnica de contribuição. Nomes de produto, organização e código proprietário foram omitidos para preservar confidencialidade.

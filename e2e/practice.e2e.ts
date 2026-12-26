@@ -37,14 +37,22 @@ test.describe("work cases", () => {
     await expect(cards.first()).toBeVisible();
   });
 
-  test("keeps the next work link clear on hover", async ({ page }) => {
+  test("opens a standardized work case from the grid and navigates via the full-bleed next strip", async ({
+    page,
+  }) => {
     await page.goto("/pratica.html#web");
-    const next = page.locator(".work-detail#web .work-next a");
-    await next.hover();
-    await expect(next).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    const detail = page.locator(".work-detail#web");
+    await expect(detail).toBeVisible();
+    await expect(detail.locator(".case-overview dt")).toHaveCount(4);
+    await expect(detail.locator(".case-toc a").first()).toHaveAttribute("aria-current", "location");
+
+    const next = page.locator("a.case-next");
+    await expect(next).toBeVisible();
     const destination = await next.getAttribute("href");
+    expect(destination).toMatch(/^#/);
     await next.click();
     await expect(page).toHaveURL(new RegExp(`${destination}$`));
+    await expect(page.locator(`.work-detail#${destination?.slice(1)}`)).toBeVisible();
   });
 
   test("opens a linked case directly and keeps evidence disclosures keyboard accessible", async ({
