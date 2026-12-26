@@ -1,7 +1,6 @@
 export const links = {
   github: "https://github.com/kellen-xavier",
   linkedin: "https://www.linkedin.com/in/kellen-xavier/",
-  repositories: "https://github.com/kellen-xavier?tab=repositories",
   blog: "https://kellen-xavier.github.io/ladydebug.github.io/",
   cvPt: "./cv-kellen-xavier-pt-br.pdf",
   cvEn: "./cv-kellen-xavier-en.pdf",
@@ -76,8 +75,5 @@ export const site = {
     author: "Kellen Xavier",
     taglines: ["code & tests"],
   },
-  projectsPageLabel: "Ver todos os projetos →",
   projectCaseLabel: "Ver caso →",
-  projectLinkLabel: "Ver repositório ↗",
-  projectLinkAccessibleLabel: "Ver repositório",
 };

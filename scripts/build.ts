@@ -23,25 +23,14 @@ const result = await Bun.build({
 
 if (!result.success) throw new AggregateError(result.logs, "Production build failed");
 
-const requiredStaticFiles: [from: string, to: string][] = [
-  ["src/assets/fonts/OFL.txt", "dist/OFL.txt"],
-];
-const optionalStaticFiles: [from: string, to: string][] = [
+const staticFiles: [from: string, to: string][] = [
   ["src/assets/cv-kellen-xavier-pt-br.pdf", "dist/cv-kellen-xavier-pt-br.pdf"],
   ["src/assets/cv-kellen-xavier-en.pdf", "dist/cv-kellen-xavier-en.pdf"],
 ];
-for (const [from, to] of requiredStaticFiles) {
+for (const [from, to] of staticFiles) {
   const source = Bun.file(new URL(from, root));
   if (!(await source.exists())) throw new Error(`Missing static file: ${from}`);
   await Bun.write(new URL(to, root), source);
-}
-for (const [from, to] of optionalStaticFiles) {
-  const source = Bun.file(new URL(from, root));
-  if (await source.exists()) {
-    await Bun.write(new URL(to, root), source);
-  } else {
-    console.warn(`Optional static file not found (skipped): ${from}`);
-  }
 }
 
 console.log(`Built ${result.outputs.length} files in dist/`);

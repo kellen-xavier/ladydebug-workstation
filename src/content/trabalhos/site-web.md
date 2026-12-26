@@ -1,6 +1,14 @@
 ---
 stack: React · TypeScript · Decap CMS
 period: 2026
+category: Front-end & CMS
+project: Site institucional de serviços com blog editorial integrado.
+role: Desenvolvimento do site, fluxo editorial no Decap CMS, SEO e qualidade.
+delivery: Landing page + blog administrável com CI e testes de interface e segurança.
+art: site-web
+tint: #f4cbb2
+liveUrl: https://elementarprojetos.com.br
+liveLabel: Visitar site ↗
 summary: Criação de site profissional para divulgação de Prestação de Serviços com o suporte do CMS, com testes de interface e integração.
 ---
 

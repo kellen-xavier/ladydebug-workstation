@@ -1,3 +1,4 @@
+import { isProjectArtKind, type ProjectArtKind } from "../../components/projects/ProjectArt";
 import backend from "./backend.md" with { type: "text" };
 import cadastro from "./cadastro.md" with { type: "text" };
 import mobile from "./mobile.md" with { type: "text" };
@@ -11,6 +12,15 @@ export type WorkCase = {
   period: string;
   summary: string;
   content: string;
+  category?: string;
+  project?: string;
+  role?: string;
+  delivery?: string;
+  art?: ProjectArtKind;
+  tint?: string;
+  artworkAlt?: string;
+  liveUrl?: string;
+  liveLabel?: string;
 };
 
 function workCase(id: string, source: string): WorkCase {
@@ -31,6 +41,15 @@ function workCase(id: string, source: string): WorkCase {
     period: fields.period,
     summary: fields.summary,
     content: source.slice(match[0].length).trim(),
+    category: fields.category || undefined,
+    project: fields.project || undefined,
+    role: fields.role || undefined,
+    delivery: fields.delivery || undefined,
+    art: isProjectArtKind(fields.art) ? fields.art : undefined,
+    tint: fields.tint || undefined,
+    artworkAlt: fields.artworkAlt || undefined,
+    liveUrl: fields.liveUrl || undefined,
+    liveLabel: fields.liveLabel || undefined,
   };
 }
 

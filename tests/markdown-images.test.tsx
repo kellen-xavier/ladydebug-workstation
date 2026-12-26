@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import markdownText from "../scripts/markdown-text";
-import { MarkdownContent } from "../src/components/MarkdownContent";
+import { MarkdownContent } from "../src/components/shared/MarkdownContent";
 
 const diagram =
   '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="20"><rect width="30" height="20" fill="pink"/></svg>';
@@ -70,11 +70,11 @@ describe("local images in Markdown", () => {
 
   test("bundles an existing project-root image path", async () => {
     await withBundle(
-      "![Illustration](/src/assets/pixel-desk.png)",
+      "![Illustration](/src/assets/workstation-pixel.webp)",
       async ({ markdown, assets }) => {
         expect(assets).toHaveLength(1);
         expect(markdown).not.toContain("/src/assets/");
-        const original = Bun.file(new URL("../src/assets/pixel-desk.png", import.meta.url));
+        const original = Bun.file(new URL("../src/assets/workstation-pixel.webp", import.meta.url));
         expect(await Bun.file(assets[0] ?? "").arrayBuffer()).toEqual(await original.arrayBuffer());
       },
     );

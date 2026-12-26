@@ -5,16 +5,6 @@
 }
 
 @media (max-width: 560px) {
-    .site-map {
-        padding: 12px;
-        grid-template-columns: 1fr;
-    }
-
-    .map-place {
-        min-height: 118px;
-        padding: 10px;
-    }
-
     /* Stack the install command and its copy button so the code gets full width. */
     .install {
         flex-direction: column;

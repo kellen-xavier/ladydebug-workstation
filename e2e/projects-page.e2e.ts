@@ -47,7 +47,7 @@ test.describe("projects and studies page", () => {
     await expect(allCards).toHaveCount(total);
   });
 
-  test("opens in-page project details, navigates between projects, and opens work cases", async ({
+  test("opens standardized project case study, navigates chapters and demo, and advances via next strip", async ({
     page,
   }) => {
     await page.goto("/projetos-e-estudos.html");
@@ -60,18 +60,50 @@ test.describe("projects and studies page", () => {
     const detail = page.locator(`.project-detail#${id}`);
     await expect(detail).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    await expect(detail.locator('a[target="_blank"]').first()).toHaveAttribute(
-      "rel",
-      "noopener noreferrer",
-    );
+    await expect(detail.locator(".case-row button")).toBeVisible();
+    await expect(detail.locator(".case-overview dt")).toHaveCount(4);
+    await expect(detail.locator(".case-overview dd")).toHaveCount(4);
+    await expect(detail.locator(".case-metrics > div")).toHaveCount(4);
+    await expect(detail.locator(".case-end .case-actions button")).toBeVisible();
 
-    const nextHref = await detail.locator(".detail-nav a").last().getAttribute("href");
+    const externalLinks = detail.locator('a[target="_blank"]');
+    expect(await externalLinks.count()).toBeGreaterThan(0);
+    await expect(externalLinks.first()).toHaveAttribute("rel", "noopener noreferrer");
+
+    const tocLinks = detail.locator(".case-toc a");
+    const tocCount = await tocLinks.count();
+    expect(tocCount).toBeGreaterThanOrEqual(3);
+    await expect(detail.locator(".case-article > section")).toHaveCount(tocCount);
+    await expect(tocLinks.first()).toHaveAttribute("aria-current", "location");
+
+    await tocLinks.nth(1).click();
+    await expect(detail).toBeVisible();
+    const secondTarget = await tocLinks.nth(1).getAttribute("href");
+    expect(secondTarget).toMatch(/^#/);
+    await expect(page.locator(secondTarget ?? "")).toBeInViewport();
+
+    const demoTrigger = detail.locator(".case-demo a");
+    if ((await demoTrigger.count()) > 0) {
+      const demoDetails = detail.locator(".case-demo details");
+      await expect(demoDetails).not.toHaveAttribute("open", "");
+      await demoTrigger.click();
+      await expect(demoDetails).toHaveAttribute("open", "");
+      await demoDetails.locator("summary").click();
+      await expect(demoDetails).not.toHaveAttribute("open", "");
+      await demoTrigger.click();
+      await expect(demoDetails).toHaveAttribute("open", "");
+    }
+
+    const nextStrip = page.locator("a.case-next");
+    await expect(nextStrip).toBeVisible();
+    const nextHref = await nextStrip.getAttribute("href");
     expect(nextHref).toMatch(/^#/);
-    await detail.locator(".detail-nav a").last().click();
+    await nextStrip.click();
     await expect(page.locator(`.project-detail#${nextHref?.slice(1)}`)).toBeVisible();
 
-    await page.locator('.project-detail:visible a[href="#projetos"]').first().click();
+    await page.locator('.project-detail:visible .case-end a[href="#projetos"]').click();
     await expect(page.locator(".catalog-deck .card")).toHaveCount(3);
+    await expect(page.locator("a.case-next")).toHaveCount(0);
 
     const workLink = page.locator('.catalog-archive .card a[href^="./pratica.html#"]').first();
     const workHref = await workLink.getAttribute("href");
@@ -80,9 +112,19 @@ test.describe("projects and studies page", () => {
     await expect(page).toHaveURL(/\/pratica\.html#.+$/);
   });
 
-  test("supports direct project hash URLs", async ({ page }) => {
+  test("supports direct project, chapter, and anchor demo hash URLs without horizontal overflow", async ({
+    page,
+  }) => {
     await page.goto("/projetos-e-estudos.html#bot-planner");
     await expect(page.locator(".project-detail#bot-planner")).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    const hasOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(hasOverflow).toBe(false);
+
+    await page.goto("/projetos-e-estudos.html#ancora");
+    await expect(page.locator(".project-detail#workstation")).toBeVisible();
+    await expect(page.locator("#ancora")).toHaveAttribute("open", "");
   });
 });

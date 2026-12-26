@@ -1,13 +1,13 @@
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { FocusArea, focusArea } from "../src/components/FocusArea";
-import { Footer } from "../src/components/Footer";
-import { Header } from "../src/components/Header";
-import { HomePage } from "../src/components/HomePage";
-import { LabPage } from "../src/components/LabPage";
-import { projects } from "../src/components/Projects";
-import { ProjectsAndStudiesPage } from "../src/components/ProjectsAndStudiesPage";
-import { ResumePage } from "../src/components/ResumePage";
+import { FocusArea, focusArea } from "../src/components/home/FocusArea";
+import { HomePage } from "../src/components/home/HomePage";
+import { projects } from "../src/components/home/Projects";
+import { LabPage } from "../src/components/lab/LabPage";
+import { Footer } from "../src/components/layout/Footer";
+import { Header } from "../src/components/layout/Header";
+import { ProjectsAndStudiesPage } from "../src/components/projects/ProjectsAndStudiesPage";
+import { ResumePage } from "../src/components/resume/ResumePage";
 
 describe("adapted workstation prototype", () => {
   test("composes the home page with the four sections in order", () => {
@@ -92,6 +92,15 @@ describe("adapted workstation prototype", () => {
     expect(html).toContain('data-filter="quality"');
     expect(html).toContain('data-filter="study"');
     expect(html).toContain('href="./pratica.html#web"');
+    expect(html).toContain('class="case-row"');
+    expect(html).toContain('class="case-hero"');
+    expect(html).toContain('class="case-overview"');
+    expect(html).toContain('class="case-metrics"');
+    expect(html).toContain('class="case-story"');
+    expect(html).toContain('class="case-toc"');
+    expect(html).toContain('class="case-flow"');
+    expect(html).toContain('id="ancora"');
+    expect(html).toContain('class="case-end"');
   });
 
   test("renders dedicated Resume and Lab pages with their expected destinations", () => {

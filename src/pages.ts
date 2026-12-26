@@ -1,15 +1,15 @@
 import type { ComponentType } from "react";
-import { CareerPage } from "./components/CareerPage";
-import { ContactPage } from "./components/ContactPage";
-import { HomePage } from "./components/HomePage";
-import { LabPage } from "./components/LabPage";
-import { PracticePage } from "./components/PracticePage";
-import { ProjectsAndStudiesPage } from "./components/ProjectsAndStudiesPage";
-import { ResumePage } from "./components/ResumePage";
-import { SetupPage } from "./components/SetupPage";
-import { ToolsPage } from "./components/ToolsPage";
-import { UnderDevelopmentPage } from "./components/UnderDevelopmentPage";
-import { WorkflowPage } from "./components/WorkflowPage";
+import { CareerPage } from "./components/career/CareerPage";
+import { ContactPage } from "./components/contact/ContactPage";
+import { HomePage } from "./components/home/HomePage";
+import { LabPage } from "./components/lab/LabPage";
+import { SetupPage } from "./components/lab/SetupPage";
+import { ToolsPage } from "./components/lab/ToolsPage";
+import { UnderDevelopmentPage } from "./components/lab/UnderDevelopmentPage";
+import { PracticePage } from "./components/practice/PracticePage";
+import { ProjectsAndStudiesPage } from "./components/projects/ProjectsAndStudiesPage";
+import { ResumePage } from "./components/resume/ResumePage";
+import { WorkflowPage } from "./components/workflow/WorkflowPage";
 
 /**
  * Single source of truth for every page of the static site.
@@ -29,6 +29,8 @@ export type Page = {
   component: ComponentType;
   /** The exported component name, used to generate the client entry. */
   componentName: string;
+  /** Module path relative to `src/components/` (e.g. "home/HomePage"). */
+  componentPath: string;
 };
 
 export const pages = [
@@ -40,6 +42,7 @@ export const pages = [
       "Portfólio de Kellen Xavier: Atuações em frentes de desenvolvimento, automação de testes e documentação apresentados por contribuições e evidências.",
     component: HomePage,
     componentName: "HomePage",
+    componentPath: "home/HomePage",
   },
   {
     slug: "resumo",
@@ -48,6 +51,7 @@ export const pages = [
     description: "Visualize ou baixe o currículo de Kellen Xavier em português ou inglês.",
     component: ResumePage,
     componentName: "ResumePage",
+    componentPath: "resume/ResumePage",
   },
   {
     slug: "trajetoria",
@@ -56,6 +60,7 @@ export const pages = [
     description: "Trajetória profissional de Kellen Xavier em QA e Engenharia de Software.",
     component: CareerPage,
     componentName: "CareerPage",
+    componentPath: "career/CareerPage",
   },
   {
     slug: "pratica",
@@ -65,6 +70,7 @@ export const pages = [
       "Casos de contribuição em desenvolvimento, automação de testes e documentação, com evidências e limites.",
     component: PracticePage,
     componentName: "PracticePage",
+    componentPath: "practice/PracticePage",
   },
   {
     slug: "projetos-e-estudos",
@@ -73,6 +79,7 @@ export const pages = [
     description: "Projetos pessoais e estudos de Kellen Xavier, com acesso aos repositórios.",
     component: ProjectsAndStudiesPage,
     componentName: "ProjectsAndStudiesPage",
+    componentPath: "projects/ProjectsAndStudiesPage",
   },
   {
     slug: "workflow",
@@ -82,6 +89,7 @@ export const pages = [
       "Como identifico gargalos e colaboro com equipes para melhorar a qualidade de software por meio de testes, documentação e mentoria técnica.",
     component: WorkflowPage,
     componentName: "WorkflowPage",
+    componentPath: "workflow/WorkflowPage",
   },
   {
     slug: "lab",
@@ -91,6 +99,7 @@ export const pages = [
       "O lado experimental da workstation: ambiente de desenvolvimento, ferramentas, jogos e estudos.",
     component: LabPage,
     componentName: "LabPage",
+    componentPath: "lab/LabPage",
   },
   {
     slug: "setup",
@@ -100,6 +109,7 @@ export const pages = [
       "Sistema, IAs, terminal e equipamentos que uso para programar, testar e documentar.",
     component: SetupPage,
     componentName: "SetupPage",
+    componentPath: "lab/SetupPage",
   },
   {
     slug: "ferramentas",
@@ -108,6 +118,7 @@ export const pages = [
     description: "Ferramentas que uso no dia a dia, onde baixar e como instalar.",
     component: ToolsPage,
     componentName: "ToolsPage",
+    componentPath: "lab/ToolsPage",
   },
   {
     slug: "games",
@@ -116,6 +127,7 @@ export const pages = [
     description: "Página de Games em desenvolvimento.",
     component: UnderDevelopmentPage,
     componentName: "UnderDevelopmentPage",
+    componentPath: "lab/UnderDevelopmentPage",
   },
   {
     slug: "contato",
@@ -124,6 +136,7 @@ export const pages = [
     description: "Entre em contato",
     component: ContactPage,
     componentName: "ContactPage",
+    componentPath: "contact/ContactPage",
   },
 ] satisfies Page[];
 

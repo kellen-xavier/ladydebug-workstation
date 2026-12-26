@@ -207,7 +207,6 @@
     font: 18px var(--font-mono);
 }
 
-.panel-links a,
 .page-note a {
     display: inline-flex;
     align-items: center;
@@ -216,48 +215,9 @@
     font-weight: 650;
 }
 
-.game-organization dt,
 .spec-list dt,
 .tool-category {
     font: 12px / 1.5 var(--font-mono);
     color: var(--muted);
     text-transform: uppercase;
-}
-
-.game-organization dd {
-    margin: 4px 0 0;
-    font: 17px / 1.35 var(--font-body);
-}
-
-/* Site map (preserved component) */
-.site-map {
-    list-style: none;
-    width: 100%;
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 18px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    background-color: var(--surface-window);
-    border: 1px solid var(--line);
-}
-
-.map-place {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    height: 100%;
-    min-height: 138px;
-    padding: 14px;
-    background: var(--surface-card);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    text-decoration: none;
-}
-
-.map-place:hover {
-    background: var(--rose);
-    color: var(--ink);
-    text-decoration: none;
 }

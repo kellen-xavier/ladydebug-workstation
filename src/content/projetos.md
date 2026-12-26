@@ -1,8 +1,6 @@
 ---
-eyebrow: repositories / projetos e estudos
 title: Projetos e estudos
-description: Conhecimento que vira repositório.
-linkLabel: Todos os repositórios ↗
+seeAllLabel: Ver todos
 ---
 
 ## LadyDebug Workstation
