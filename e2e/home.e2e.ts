@@ -5,7 +5,9 @@ test.describe("home page", () => {
     await page.goto("/");
   });
 
-  test("presents the four main sections in order with Hero actions", async ({ page }) => {
+  test("presents the four main sections in order with Hero actions and color portrait", async ({
+    page,
+  }) => {
     const sections = page.locator("main > section");
     await expect(sections).toHaveCount(4);
     await expect(sections.nth(0)).toHaveAttribute("id", "inicio");
@@ -13,19 +15,32 @@ test.describe("home page", () => {
     await expect(sections.nth(2)).toHaveAttribute("id", "focus-area");
     await expect(sections.nth(3)).toHaveAttribute("id", "sobre");
 
-    await expect(page.locator(".hero .windowbar")).toBeVisible();
-    await page.locator('.hero .actions a[href="#sobre"]').click();
-    await expect(page).toHaveURL(/#sobre$/);
-    await expect(page.locator("#sobre")).toBeInViewport();
+    const heroPhoto = page.locator(".hero .hero-portrait img");
+    await expect(heroPhoto).toBeVisible();
+    await expect(heroPhoto).toHaveJSProperty("complete", true);
+    await expect
+      .poll(() => heroPhoto.evaluate((element: HTMLImageElement) => element.naturalWidth))
+      .toBeGreaterThan(0);
+    await expect(heroPhoto).toHaveCSS("filter", "none");
+
+    await page.locator('.hero .actions a[href="./projetos-e-estudos.html"]').click();
+    await expect(page).toHaveURL(/\/projetos-e-estudos\.html$/);
 
     await page.goto("/");
     await page.locator('.hero .actions a[href="./contato.html"]').click();
     await expect(page).toHaveURL(/\/contato\.html$/);
   });
 
-  test("presents the Focus Area cards and opens Workflow and Work cases", async ({ page }) => {
+  test("presents the Focus Area accordion and opens Workflow and Work cases", async ({ page }) => {
     const focus = page.locator("#focus-area");
-    await expect(focus.locator(".focus-grid .card")).toHaveCount(3);
+    const items = focus.locator("details.focus-item");
+    await expect(items).toHaveCount(3);
+
+    const first = items.first();
+    await expect(first).not.toHaveAttribute("open", "");
+    await first.locator("summary").click();
+    await expect(first).toHaveAttribute("open", "");
+    await expect(first.locator("p")).toBeVisible();
 
     await focus.locator('a[href="./workflow.html"]').click();
     await expect(page).toHaveURL(/\/workflow\.html$/);
@@ -35,12 +50,14 @@ test.describe("home page", () => {
     await expect(page).toHaveURL(/\/pratica\.html$/);
   });
 
-  test("presents the about portrait beside the story and links to career and resume", async ({
+  test("presents the about card with story beside the color portrait and opens career", async ({
     page,
   }) => {
     const about = page.locator("#sobre");
-    const portrait = about.locator(".about-portrait");
-    const story = about.locator(".about-story");
+    const card = about.locator(".about-card");
+    const story = card.locator(".about-story");
+    const portrait = card.locator(".about-portrait");
+    await expect(card).toBeVisible();
     await expect(story).toBeVisible();
     await expect(portrait).toBeVisible();
 
@@ -48,19 +65,15 @@ test.describe("home page", () => {
     const portraitBox = await portrait.boundingBox();
     expect(storyBox).not.toBeNull();
     expect(portraitBox).not.toBeNull();
-    if (storyBox && portraitBox && (page.viewportSize()?.width ?? 0) > 780) {
-      expect(portraitBox.x + portraitBox.width).toBeLessThan(storyBox.x);
+    if (storyBox && portraitBox && (page.viewportSize()?.width ?? 0) > 740) {
+      expect(storyBox.x + storyBox.width).toBeLessThan(portraitBox.x);
     }
-    if (storyBox && portraitBox && (page.viewportSize()?.width ?? 0) <= 780) {
-      expect(portraitBox.y + portraitBox.height).toBeLessThan(storyBox.y);
+    if (storyBox && portraitBox && (page.viewportSize()?.width ?? 0) <= 740) {
+      expect(storyBox.y + storyBox.height).toBeLessThan(portraitBox.y);
     }
 
     await about.locator('a[href="./trajetoria.html"]').click();
     await expect(page).toHaveURL(/\/trajetoria\.html$/);
-
-    await page.goto("/");
-    await page.locator('#sobre a[href="./resumo.html"]').click();
-    await expect(page).toHaveURL(/\/resumo\.html$/);
   });
 
   test("keeps the portrait colored and fades its block into view", async ({ page }) => {
@@ -122,12 +135,22 @@ test.describe("home page", () => {
     await expect(sparks).toHaveCount(0);
   });
 
-  test("renders three project cards with mini-windows in one row on wide screens", async ({
+  test("renders three project cards with visual artwork and hover reveal in one row on wide screens", async ({
     page,
   }) => {
-    const cards = page.locator("#projetos .card");
+    const cards = page.locator("#projetos .deck .card");
     await expect(cards).toHaveCount(3);
-    await expect(cards.first().locator(".mini-window")).toBeVisible();
+    await expect(cards.nth(0).locator(".project-art img")).toBeVisible();
+    await expect(cards.nth(1).locator(".project-art svg")).toBeVisible();
+    await expect(cards.nth(2).locator(".project-art svg")).toBeVisible();
+
+    const canHover = await page.evaluate(() => matchMedia("(hover: hover)").matches);
+    if (canHover) {
+      const deskImg = cards.nth(0).locator(".project-art img");
+      await expect(deskImg).not.toHaveCSS("filter", "none");
+      await cards.nth(0).hover();
+      await expect(deskImg).toHaveCSS("filter", "none");
+    }
 
     if ((page.viewportSize()?.width ?? 0) >= 1100) {
       const boxes = await cards.evaluateAll((elements) =>

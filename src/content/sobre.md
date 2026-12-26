@@ -1,5 +1,9 @@
-# Sobre
-
+---
+ctaLabel: Trajetória completa
 ---
 
-Minha trajetória reúne desenvolvimento frontend, suporte e qualidade de software. Já realizava testes no cargo de suporte e atuo formalmente em QA desde 2021. Ampliei minha atuação em implementação e integração de aplicações web, mobile e backend, mantendo a análise de riscos, os testes e a documentação como parte da Engenharia de Software.
+# Sobre
+
+Sou Kellen Xavier, engenheira de software. Comecei no suporte e no desenvolvimento frontend. Desde 2021, também trabalho com qualidade de software.
+
+Hoje desenvolvo e testo aplicações web e mobile, das interfaces às integrações com APIs.

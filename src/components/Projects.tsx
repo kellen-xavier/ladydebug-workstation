@@ -1,12 +1,26 @@
 import projectsSource from "../content/projetos.md" with { type: "text" };
-import { links, pageHref, site } from "../content/site";
+import { links, pageHref } from "../content/site";
 import { frontmatter, keyValue, sections } from "./contentFormat";
 import { ExternalLink } from "./ExternalLink";
 import type { ThumbColor } from "./MiniWindowThumb";
+import type { ProjectArtKind } from "./ProjectArt";
 import { type Project, ProjectCard, type ProjectType } from "./ProjectCard";
 
 const validTypes = new Set<ProjectType>(["software", "quality", "study"]);
 const validColors = new Set<ThumbColor>(["rose", "green", "sand", "plum"]);
+const validArts = new Set<ProjectArtKind>([
+  "workstation",
+  "bot",
+  "book",
+  "web",
+  "backend",
+  "mobile",
+  "site-web",
+  "cadastro",
+  "unity",
+  "wiki",
+  "skills",
+]);
 
 function slugify(value: string): string {
   return value
@@ -31,6 +45,7 @@ function parseProjects(source: string) {
     }
     const rawType = (fields.tipo ?? "software") as ProjectType;
     const rawColor = (fields.cor ?? "rose") as ThumbColor;
+    const rawArt = fields.arte as ProjectArtKind | undefined;
     const preview = fields.preview
       ? fields.preview
           .split("|")
@@ -42,10 +57,15 @@ function parseProjects(source: string) {
       title: section.heading,
       type: validTypes.has(rawType) ? rawType : "software",
       color: validColors.has(rawColor) ? rawColor : "rose",
+      art: rawArt && validArts.has(rawArt) ? rawArt : undefined,
+      tint: fields.tint || undefined,
+      year: fields.ano || undefined,
+      featured: fields.destaque === "sim",
       file: fields.arquivo || `${slugify(section.heading)}.md`,
       preview,
       icon: fields.icon ?? "",
       badge: fields.badge ?? "",
+      summary: fields.resumo ?? fields.descricao ?? "",
       description: fields.descricao ?? "",
       context: fields.contexto ?? fields.descricao ?? "",
       approach: fields.abordagem ?? fields.descricao ?? "",
@@ -66,7 +86,7 @@ function parseProjects(source: string) {
 
 export const { projects, projectSection } = parseProjects(projectsSource);
 
-/** Lists open projects; `limit` renders the 3-card Home preview panel. */
+/** Lists open projects; `limit` renders the 3-card Home deck panel. */
 export function Projects({
   limit,
   showHeading = true,
@@ -92,15 +112,15 @@ export function Projects({
       aria-labelledby={showHeading ? "projects-title" : undefined}
       aria-label={showHeading ? undefined : projectSection.title}
     >
-      <div className="section-head">
+      <div className={preview ? "section-head section-head--deck" : "section-head"}>
         {showHeading && (
           <div>
             <h2 id="projects-title">{projectSection.title}</h2>
           </div>
         )}
         {preview ? (
-          <a className="text-link" href={pageHref.projetos}>
-            {site.projectsPageLabel}
+          <a className="more-link" href={pageHref.projetos}>
+            Ver todos
           </a>
         ) : (
           <ExternalLink className="text-link" href={links.repositories}>
@@ -108,13 +128,14 @@ export function Projects({
           </ExternalLink>
         )}
       </div>
-      <div className="grid">
+      <div className={preview ? "deck" : "grid"}>
         {items.slice(0, limit).map((project) => (
           <ProjectCard
             key={project.id}
             project={project}
             headingLevel={showHeading ? 3 : 2}
             inPageDetail={inPageDetail}
+            variant={preview ? "deck" : "full"}
           />
         ))}
       </div>

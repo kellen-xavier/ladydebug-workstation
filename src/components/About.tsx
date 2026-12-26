@@ -1,8 +1,11 @@
 import { useEffect, useRef } from "react";
 import portrait from "../content/retrato.md" with { type: "text" };
-import { site } from "../content/site";
-import about from "../content/sobre.md" with { type: "text" };
+import { pageHref } from "../content/site";
+import aboutSource from "../content/sobre.md" with { type: "text" };
+import { frontmatter } from "./contentFormat";
 import { MarkdownContent } from "./MarkdownContent";
+
+const { meta, body } = frontmatter(aboutSource);
 
 export function About() {
   const portraitRef = useRef<HTMLElement>(null);
@@ -52,12 +55,8 @@ export function About() {
 
   return (
     <section className="about home-panel" id="sobre" aria-labelledby="about-title">
-      <div className="about-grid">
-        <figure className="about-portrait" ref={portraitRef}>
-          <MarkdownContent>{portrait}</MarkdownContent>
-        </figure>
+      <div className="about-card">
         <div className="about-story">
-          <p className="eyebrow">{site.about.eyebrow}</p>
           <MarkdownContent
             part="title"
             components={{
@@ -65,20 +64,20 @@ export function About() {
               h2: ({ children }) => <h2 id="about-title">{children}</h2>,
             }}
           >
-            {about}
+            {body}
           </MarkdownContent>
           <div className="about-text">
-            <MarkdownContent part="body">{about}</MarkdownContent>
+            <MarkdownContent part="body">{body}</MarkdownContent>
           </div>
-          <div className="actions">
-            <a className="button" href={site.about.careerLink.href}>
-              {site.about.careerLink.label}
+          {meta.ctaLabel && (
+            <a className="more-link about-cta" href={pageHref.trajetoria}>
+              {meta.ctaLabel}
             </a>
-            <a className="button button--secondary" href={site.about.resumeLink.href}>
-              {site.about.resumeLink.label}
-            </a>
-          </div>
+          )}
         </div>
+        <figure className="about-portrait" ref={portraitRef}>
+          <MarkdownContent>{portrait}</MarkdownContent>
+        </figure>
       </div>
     </section>
   );

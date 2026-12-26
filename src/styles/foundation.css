@@ -141,7 +141,7 @@ header {
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    min-height: 72px;
+    min-height: clamp(72px, 4.4vw, 88px);
     padding-block: 10px;
 }
 
@@ -157,8 +157,9 @@ header {
 
 .brand {
     white-space: nowrap;
-    font: 700 1.15rem / 1.2 var(--font-mono);
+    font: 800 clamp(1.3rem, 1.55vw, 1.9rem) / 1 var(--font-body);
     letter-spacing: -0.055em;
+    text-transform: uppercase;
     color: var(--ink);
     text-decoration: none;
 }
@@ -168,9 +169,8 @@ header {
     text-decoration: none;
 }
 
-.brand .cursor {
-    color: var(--accent-decor);
-    font-weight: 900;
+.brand span {
+    color: var(--accent);
 }
 
 .back-link {

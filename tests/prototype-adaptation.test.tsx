@@ -25,15 +25,17 @@ describe("adapted workstation prototype", () => {
     expect(html).not.toContain('id="como-trabalho"');
     expect(html).not.toContain('id="cv"');
     expect(html).not.toContain('class="closing"');
-    expect(html).toContain('href="#sobre"');
+    expect(html).toContain('class="hero-portrait"');
+    expect(html).toContain('class="about-card"');
     expect(html).toContain('href="./contato.html"');
+    expect(html).toContain('href="./projetos-e-estudos.html"');
     expect(html).toContain('href="./trajetoria.html"');
     expect(html).toContain('href="./resumo.html"');
   });
 
   test("renders the streamlined header with Lab modal and footer with SVG social links", () => {
     const headerHtml = renderToStaticMarkup(<Header current="home" />);
-    expect(headerHtml).toContain("ladydebug");
+    expect(headerHtml).toContain("lady<span>debug</span>");
     expect(headerHtml).toContain('href="./index.html"');
     expect(headerHtml).toContain('href="./resumo.html"');
     expect(headerHtml).toContain('href="./projetos-e-estudos.html"');
@@ -42,6 +44,7 @@ describe("adapted workstation prototype", () => {
     expect(headerHtml).toContain('href="./lab.html"');
 
     const footerHtml = renderToStaticMarkup(<Footer />);
+    expect(footerHtml).not.toContain('class="brand"');
     expect(footerHtml).toContain("Kellen Xavier");
     expect(footerHtml).toContain('aria-label="GitHub"');
     expect(footerHtml).toContain('aria-label="LinkedIn"');
@@ -49,18 +52,23 @@ describe("adapted workstation prototype", () => {
     expect(footerHtml).toContain("<svg");
   });
 
-  test("loads Focus Area cards from Markdown and links to workflow and work cases", () => {
+  test("loads Focus Area accordion items from Markdown and links to workflow and work cases", () => {
     expect(focusArea.items).toHaveLength(3);
     const html = renderToStaticMarkup(<FocusArea />);
     expect(html).toContain("Focus Área");
+    expect(html).toContain("<details");
+    expect(html).toContain("<summary");
     for (const item of focusArea.items) {
+      expect(html).toContain(item.number);
       expect(html).toContain(item.title);
+      expect(html).toContain(item.subtitle);
+      expect(item.tags.length).toBeGreaterThan(0);
     }
     expect(html).toContain('href="./workflow.html"');
     expect(html).toContain('href="./pratica.html"');
   });
 
-  test("enriches projects from Markdown with filters, mini-window metadata, and case details", () => {
+  test("enriches projects from Markdown with artwork, filters, and case details", () => {
     expect(projects.length).toBeGreaterThanOrEqual(4);
     for (const project of projects) {
       expect(project.id).toBeTruthy();
@@ -71,20 +79,34 @@ describe("adapted workstation prototype", () => {
       expect(project.approach).toBeTruthy();
     }
 
+    const homeHtml = renderToStaticMarkup(<HomePage />);
+    expect(homeHtml).toContain('class="deck"');
+    expect(homeHtml).toContain('class="project-art');
+
     const html = renderToStaticMarkup(<ProjectsAndStudiesPage />);
-    expect(html).toContain("mini-window");
+    expect(html).toContain("catalog-deck");
+    expect(html).toContain("catalog-archive");
+    expect(html).toContain("project-year");
     expect(html).toContain('data-filter="all"');
     expect(html).toContain('data-filter="software"');
     expect(html).toContain('data-filter="quality"');
     expect(html).toContain('data-filter="study"');
-    expect(html).toContain('href="./pratica.html"');
+    expect(html).toContain('href="./pratica.html#web"');
   });
 
   test("renders dedicated Resume and Lab pages with their expected destinations", () => {
     const resumeHtml = renderToStaticMarkup(<ResumePage />);
-    expect(resumeHtml).toContain("Currículo");
+    expect(resumeHtml).toContain('class="site-header"');
+    expect(resumeHtml).toContain("<footer");
+    expect(resumeHtml).toContain("Kellen Xavier");
+    expect(resumeHtml).toContain("Perfil profissional");
+    expect(resumeHtml).toContain("Experiência profissional");
+    expect(resumeHtml).toContain("Formação acadêmica");
+    expect(resumeHtml).toContain('lang="pt-BR"');
+    expect(resumeHtml).toContain('lang="en"');
+    expect(resumeHtml).toContain('id="theme"');
+    expect(resumeHtml).toContain('id="pdf"');
     expect(resumeHtml).toContain("./cv-kellen-xavier-pt-br.pdf");
-    expect(resumeHtml).toContain('type="application/pdf"');
 
     const labHtml = renderToStaticMarkup(<LabPage />);
     expect(labHtml).toContain("LadyDebug Lab");

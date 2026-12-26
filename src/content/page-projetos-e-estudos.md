@@ -1,7 +1,11 @@
 ---
 backLabel: ← Início
 eyebrow: Portfólio
-workLinkLabel: Ver trabalhos na prática →
+featuredHeading: Destaques
+archiveHeading: Arquivo completo
+workLinkLabel: Ver todos os trabalhos
+caseStudyLabel: Ver estudo de caso
+projectCaseLabel: Ver caso
 filterLabel: Filtrar projetos
 allLabel: Todos
 softwareLabel: Software
@@ -17,6 +21,4 @@ githubLabel: GitHub ↗
 nextPrefix: Próximo:
 ---
 
-# Projetos e estudos
-
-O que estou estudando e construindo: explore o contexto, a abordagem, o código e a documentação de cada projeto.
+# Projetos e Estudos

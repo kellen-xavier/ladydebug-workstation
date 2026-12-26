@@ -68,18 +68,9 @@ export const site = {
     { id: "blog", label: "Blog", href: links.blog },
   ] satisfies SocialLink[],
   hero: {
-    eyebrow: "Bem-vindo à minha workstation",
-    windowTitle: "ladydebug/workstation",
-    imageAlt: "Estação de trabalho retrô em pixel art, com computador e caneca rosa",
-    imageCaption: "~/workstation",
-    tagline: "code · test · document · repeat",
-    primaryAction: { href: "#sobre", label: "Sobre mim", arrow: "↘" },
-    secondaryAction: { href: pageHref.contato, label: "Contato", arrow: "↗" },
-  },
-  about: {
-    eyebrow: "readme.txt / Kellen Xavier",
-    careerLink: { href: pageHref.trajetoria, label: "Ver trajetória completa →" },
-    resumeLink: { href: pageHref.resumo, label: "Currículo ↓" },
+    imageAlt: "Kellen Xavier com seu gato no colo",
+    primaryAction: { href: pageHref.contato, label: "Vamos conversar" },
+    secondaryAction: { href: pageHref.projetos, label: "Ver projetos" },
   },
   footer: {
     author: "Kellen Xavier",

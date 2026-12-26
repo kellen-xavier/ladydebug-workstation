@@ -59,62 +59,85 @@
     scroll-margin-top: 76px;
 }
 
-.about-grid {
+.about-card {
     display: grid;
-    grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.35fr);
+    grid-template-columns: minmax(0, 1fr) 216px;
     align-items: center;
-    gap: clamp(32px, 5vw, 60px);
+    gap: 48px;
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+    padding: 54px;
+    background: var(--surface-card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
 }
 
 .about-story {
-    max-width: 62ch;
+    min-width: 0;
 }
 
 .about h2 {
-    margin-bottom: 20px;
-    font: 400 clamp(2.1rem, 4.2vw, 3.6rem) / 1.08 var(--font-display);
+    margin: 0 0 18px;
+    font: 800 1.65rem / 1.15 var(--font-body);
     letter-spacing: -0.04em;
-}
-
-.about-text {
-    margin-bottom: 24px;
+    color: var(--ink);
 }
 
 .about-text p {
-    margin: 0 0 16px;
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.96rem;
+    line-height: 1.62;
+}
+
+.about-text :where(p) + p {
+    margin-top: 12px;
     color: var(--muted);
-    font-size: 1.05rem;
-    line-height: 1.7;
+    font-size: 0.86rem;
+}
+
+.about-cta {
+    margin-top: 24px;
+    border: 1px solid var(--accent);
+    border-radius: 30px;
+    padding: 0 23px;
+    min-height: 44px;
+    gap: 14px;
+    color: var(--accent);
+}
+
+.about-cta:hover {
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
 }
 
 .about-portrait {
-    display: grid;
-    place-items: center;
+    position: relative;
+    aspect-ratio: 4 / 5;
     width: 100%;
     margin: 0;
-    border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: 16px;
     background: var(--rose);
     overflow: hidden;
 }
 
 .about-portrait p {
-    display: grid;
-    place-items: center;
     width: 100%;
     height: 100%;
     margin: 0;
-    color: var(--muted);
-    font: 0.85rem / 1.5 var(--font-mono);
-    text-align: center;
 }
 
 .about-portrait .markdown-image {
-    width: 100%;
-    height: 100%;
-    max-height: 400px;
+    position: absolute;
+    width: 132%;
+    max-width: none;
+    height: auto;
+    left: -16%;
+    top: -35%;
     margin: 0;
-    object-fit: cover;
+    filter: none;
 }
 
 @media (hover: hover) {
@@ -127,21 +150,24 @@
     .about-portrait .markdown-image {
         transition: filter 240ms ease-out;
     }
+
+    .about-cta {
+        transition:
+            background-color 180ms ease,
+            color 180ms ease;
+    }
 }
 
-@media (max-width: 780px) {
-    .about-grid {
+@media (max-width: 740px) {
+    .about-card {
+        padding: 28px;
+        gap: 24px;
         grid-template-columns: 1fr;
-        gap: 28px;
     }
 
     .about-portrait {
-        width: min(100%, 400px);
-        margin-inline: auto;
-    }
-
-    .about-portrait .markdown-image {
-        max-height: 320px;
+        width: min(100%, 260px);
+        justify-self: center;
     }
 }
 

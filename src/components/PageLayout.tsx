@@ -9,19 +9,25 @@ export function PageLayout({
   children,
   current = "home",
   mainClassName,
+  fullBleed = false,
 }: {
   children: ReactNode;
   current?: PageId;
   mainClassName?: string;
+  fullBleed?: boolean;
 }) {
-  const classes = mainClassName ? `wrap ${mainClassName}` : "wrap";
+  const classes = fullBleed
+    ? (mainClassName ?? "")
+    : mainClassName
+      ? `wrap ${mainClassName}`
+      : "wrap";
   return (
     <>
       <a className="skip" href="#main">
         {site.skipLink}
       </a>
       <Header current={current} />
-      <main className={classes} id="main">
+      <main className={classes || undefined} id="main">
         {children}
       </main>
       <Footer />

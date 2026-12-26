@@ -32,11 +32,8 @@ export function Header({ current = "home" }: { current?: PageId }) {
     <>
       <header className="site-header">
         <div className="wrap header-inner">
-          <a className="brand" href={pageHref.home}>
-            {site.brand}
-            <span className="cursor" aria-hidden="true">
-              _
-            </span>
+          <a className="brand" href={pageHref.home} aria-label="LadyDebug">
+            lady<span>debug</span>
           </a>
           <button
             type="button"

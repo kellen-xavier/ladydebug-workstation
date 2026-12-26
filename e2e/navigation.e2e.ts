@@ -66,17 +66,18 @@ test.describe("primary navigation", () => {
     await expect(icon).toHaveCSS("background-color", "rgb(255, 255, 255)");
   });
 
-  test("returns to the start of the home page through the brand links", async ({ page }) => {
+  test("returns to the start of the home page through the header brand link", async ({ page }) => {
     for (const [source, link] of [
       ["/pratica.html", "header a.brand"],
       ["/index.html#sobre", "header a.brand"],
-      ["/pratica.html", "footer a.brand"],
+      ["/resumo.html", "header a.brand"],
     ] as const) {
       await page.goto(source);
       await page.locator(link).click();
       await expect(page).toHaveURL(/\/index\.html$/);
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
     }
+    await expect(page.locator("footer a.brand")).toHaveCount(0);
   });
 
   test("opens Resumo and Projetos directly from the primary navigation", async ({ page }) => {

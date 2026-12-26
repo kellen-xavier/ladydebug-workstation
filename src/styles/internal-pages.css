@@ -24,17 +24,20 @@
     margin: 22px 0 44px;
 }
 
-/* Projects page filters and detail view */
-.projects-page-intro {
-    max-width: 100%;
-    padding-block: 0 24px;
+/* Projects catalog page (featured + archive decks + detail view) */
+.catalog-page {
+    padding-bottom: clamp(56px, 7vw, 88px);
 }
 
-.projects-page-intro p:not(.eyebrow) {
-    max-width: 62ch;
-    margin: 16px 0 0;
-    color: var(--muted);
-    font-size: 1.05rem;
+.catalog-head {
+    padding: 0 0 8px;
+}
+
+.catalog-head h1 {
+    font: 800 clamp(2.1rem, 4.6vw, 3.4rem) / 1.06 var(--font-body);
+    letter-spacing: -0.05em;
+    color: var(--ink);
+    margin: 6px 0 0;
 }
 
 .projects-page-controls {
@@ -42,8 +45,8 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px 24px;
-    margin-top: 28px;
+    gap: 14px 24px;
+    margin-top: 22px;
 }
 
 .filters {
@@ -60,10 +63,12 @@
     min-height: 44px;
     padding: 6px 16px;
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 40px;
     background: var(--surface-card);
     color: var(--ink);
-    font: 500 0.92rem / 1.3 var(--font-body);
+    font: 600 0.8rem / 1.2 var(--font-body);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 
 .filter:hover,
@@ -77,6 +82,192 @@
     background: var(--ink);
     border-color: var(--ink);
     color: var(--on-ink);
+}
+
+.catalog-heading {
+    margin: 40px 0 18px;
+    font: 700 0.72rem / 1.2 var(--font-body);
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.catalog-heading--spot {
+    color: var(--accent);
+}
+
+.catalog-deck {
+    gap: 18px;
+}
+
+.catalog-archive {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.catalog-card {
+    padding: 0;
+    gap: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--surface-card);
+}
+
+.catalog-card:is(:hover, :focus-within) {
+    border-color: var(--accent);
+    background: #fdf3f5;
+}
+
+.catalog-card .project-art,
+.detail-art-frame .project-art {
+    position: relative;
+}
+
+.detail-art-frame .project-art {
+    aspect-ratio: 1.85;
+}
+
+.project-year {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 3px 9px;
+    border-radius: 14px;
+    background: rgba(44, 36, 35, 0.8);
+    color: #faf6ef;
+    font: 700 0.62rem / 1.3 var(--font-mono);
+    letter-spacing: 0.04em;
+}
+
+.project-art--tinted {
+    background: linear-gradient(
+        var(--tint, #e6d7cd) 42%,
+        color-mix(in srgb, var(--tint, #e6d7cd), #2c2423 24%)
+    );
+}
+
+.project-art--tinted svg {
+    width: 68%;
+    height: auto;
+}
+
+.catalog-deck .project-art--workstation img,
+.detail-art-frame .project-art--workstation img {
+    filter: none;
+    width: 84%;
+    mask-image: radial-gradient(ellipse, #000000 44%, transparent 74%);
+}
+
+.catalog-deck .project-art--bot,
+.detail-art-frame .project-art--bot {
+    background: linear-gradient(#f6dce2 43%, #c9a1b0);
+}
+
+.catalog-deck .project-art--bot .bot-body,
+.detail-art-frame .project-art--bot .bot-body {
+    fill: #8f3a57;
+}
+
+.catalog-deck .project-art--bot .bot-frame,
+.detail-art-frame .project-art--bot .bot-frame {
+    fill: #ef99ae;
+}
+
+.catalog-deck .project-art--bot .bot-eyes,
+.catalog-deck .project-art--bot .bot-smile,
+.detail-art-frame .project-art--bot .bot-eyes,
+.detail-art-frame .project-art--bot .bot-smile {
+    stroke: #ffbad0;
+}
+
+.catalog-deck .project-art--book,
+.detail-art-frame .project-art--book {
+    background: linear-gradient(#e7cfd7 44%, #be9ba9);
+}
+
+.catalog-deck .project-art--book .book-cover,
+.detail-art-frame .project-art--book .book-cover {
+    fill: #f2dce0;
+}
+
+.catalog-deck .project-art--book .book-spine,
+.detail-art-frame .project-art--book .book-spine {
+    fill: #8f3a57;
+}
+
+.catalog-deck .project-art--book .book-lines,
+.detail-art-frame .project-art--book .book-lines {
+    stroke: #8f3a57;
+}
+
+.catalog-archive .project-art {
+    filter: grayscale(1);
+}
+
+.catalog-archive .catalog-card:is(:hover, :focus-within) .project-art {
+    filter: none;
+}
+
+.catalog-copy {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+}
+
+.catalog-copy h3 {
+    font: 700 1.25rem / 1.2 var(--font-body);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin: 0;
+}
+
+.catalog-copy p {
+    margin: 10px 0 14px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.catalog-copy .tags {
+    margin: auto 0 10px;
+    gap: 5px;
+}
+
+.catalog-copy .tags span {
+    font-size: 0.66rem;
+    padding: 3px 6px;
+}
+
+.catalog-copy--archive {
+    padding: 15px;
+}
+
+.catalog-copy--archive h3 {
+    font-size: 0.98rem;
+}
+
+.catalog-copy--archive p {
+    font-size: 0.8rem;
+}
+
+.detail-art-frame {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .catalog-card {
+        transition:
+            border-color 180ms ease,
+            background-color 200ms ease;
+    }
+
+    .catalog-archive .project-art {
+        transition: filter 300ms ease;
+    }
 }
 
 .project-detail {
@@ -121,33 +312,6 @@
     border-top: 1px solid var(--line);
     padding-top: 22px;
     margin-top: 40px;
-}
-
-/* Resume / CV page */
-.resume-page {
-    padding-bottom: clamp(56px, 7vw, 88px);
-}
-
-.resume-actions {
-    margin-top: 0;
-}
-
-.pdfbox {
-    margin-top: 24px;
-}
-
-.pdf {
-    width: 100%;
-    height: 680px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--surface-card);
-}
-
-.pdf-fallback {
-    padding: 24px;
-    margin: 0;
-    color: var(--muted);
 }
 
 /* LadyDebug Lab hub */
@@ -428,7 +592,11 @@
     font: 400 clamp(2.5rem, 6vw, 4.8rem) / 1.05 var(--font-display);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
+    .catalog-archive {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .lab-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -442,8 +610,18 @@
     .lab-grid {
         grid-template-columns: 1fr;
     }
+}
 
-    .pdf {
-        height: 460px;
+@media (max-width: 560px) {
+    .catalog-archive {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-copy--archive {
+        padding: 18px;
+    }
+
+    .catalog-copy--archive h3 {
+        font-size: 1.12rem;
     }
 }
