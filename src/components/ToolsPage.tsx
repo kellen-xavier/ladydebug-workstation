@@ -1,4 +1,5 @@
 import toolsSource from "../content/ferramentas.md" with { type: "text" };
+import { pageHref } from "../content/site";
 import { CopyButton } from "./CopyButton";
 import { frontmatter, keyValue, sections } from "./contentFormat";
 import { ExternalLink } from "./ExternalLink";
@@ -46,7 +47,15 @@ export const { tools, toolsPage } = parseTools(toolsSource);
 export function ToolsPage() {
   return (
     <PageLayout current="ferramentas">
-      <PageHead eyebrow={toolsPage.eyebrow} title={toolsPage.title} intro={toolsPage.intro} />
+      <a className="back-link" href={pageHref.setup}>
+        ← Setup
+      </a>
+      <PageHead
+        eyebrow={toolsPage.eyebrow}
+        title={toolsPage.title}
+        intro={toolsPage.intro}
+        className="page-head--compact"
+      />
       <ul className="tool-list">
         {tools.map((tool) => (
           <li className="tool" key={tool.name}>

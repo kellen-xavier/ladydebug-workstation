@@ -10,10 +10,12 @@ export const links = {
 
 export type PageId =
   | "home"
+  | "resumo"
   | "trajetoria"
   | "pratica"
   | "projetos"
   | "workflow"
+  | "lab"
   | "setup"
   | "ferramentas"
   | "games"
@@ -21,10 +23,12 @@ export type PageId =
 
 export const pageHref: Record<PageId, string> = {
   home: "./index.html",
+  resumo: "./resumo.html",
   trajetoria: "./trajetoria.html",
   pratica: "./pratica.html",
   projetos: "./projetos-e-estudos.html",
   workflow: "./workflow.html",
+  lab: "./lab.html",
   setup: "./setup.html",
   ferramentas: "./ferramentas.html",
   games: "./games.html",
@@ -34,13 +38,7 @@ export const pageHref: Record<PageId, string> = {
 export type NavigationItem = { label: string; href: string; page: PageId };
 export type SocialLink = { id: "github" | "linkedin" | "blog"; label: string; href: string };
 
-/** @deprecated The topics strip was removed from the home page. */
-export const topics = [
-  "DESENVOLVIMENTO",
-  "AUTOMAÇÃO DE TESTES",
-  "DOCUMENTAÇÃO",
-  "CONHECIMENTO ABERTO",
-];
+export const labPages: readonly PageId[] = ["lab", "setup", "ferramentas", "games"];
 
 export const site = {
   brand: "ladydebug",
@@ -48,23 +46,21 @@ export const site = {
   backToTopLabel: "Voltar ao topo",
   navigationLabel: "Navegação principal",
   menuLabel: "menu",
-  aboutNavigation: [
-    { label: "Sobre", href: `${pageHref.home}#sobre`, page: "home" },
-    { label: "Trajetória", href: pageHref.trajetoria, page: "trajetoria" },
-  ] satisfies [NavigationItem, ...NavigationItem[]],
-  navigation: [{ label: "Contate", href: pageHref.contato, page: "contato" }] satisfies [
-    NavigationItem,
-  ],
-  workNavigation: [
-    { label: "Trabalhos", href: pageHref.pratica, page: "pratica" },
-    { label: "Projetos e estudos", href: pageHref.projetos, page: "projetos" },
-    { label: "Workflow", href: pageHref.workflow, page: "workflow" },
-  ] satisfies [NavigationItem, ...NavigationItem[]],
-  setupNavigation: [
-    { label: "Setup", href: pageHref.setup, page: "setup" },
-    { label: "Ferramentas", href: pageHref.ferramentas, page: "ferramentas" },
-  ] satisfies [NavigationItem, ...NavigationItem[]],
-
+  navigation: [
+    { label: "Início", href: pageHref.home, page: "home" },
+    { label: "Resumo", href: pageHref.resumo, page: "resumo" },
+    { label: "Projetos", href: pageHref.projetos, page: "projetos" },
+  ] satisfies NavigationItem[],
+  labTriggerLabel: "LadyDebug Lab ↗",
+  labDialog: {
+    eyebrow: "LadyDebug Lab",
+    title: "Quer conhecer meu laboratório?",
+    description:
+      "Além do portfólio profissional, tenho um espaço para explorar ferramentas, setup, estudos e games.",
+    enterLabel: "Entrar no Lab →",
+    closeLabel: "Continuar no portfólio",
+    dismissLabel: "Fechar",
+  },
   socialLabel: "Redes",
   social: [
     { id: "github", label: "GitHub", href: links.github },
@@ -72,50 +68,25 @@ export const site = {
     { id: "blog", label: "Blog", href: links.blog },
   ] satisfies SocialLink[],
   hero: {
-    eyebrow: "★ bem-vindo à workstation ★",
+    eyebrow: "Bem-vindo à minha workstation",
+    windowTitle: "ladydebug/workstation",
     imageAlt: "Estação de trabalho retrô em pixel art, com computador e caneca rosa",
-    imageCaption: "code · test · document · repeat",
+    imageCaption: "~/workstation",
+    tagline: "code · test · document · repeat",
+    primaryAction: { href: "#sobre", label: "Sobre mim", arrow: "↘" },
+    secondaryAction: { href: pageHref.contato, label: "Contato", arrow: "↗" },
   },
   about: {
     eyebrow: "readme.txt / Kellen Xavier",
     careerLink: { href: pageHref.trajetoria, label: "Ver trajetória completa →" },
-  },
-  howIWork: {
-    workflow: {
-      eyebrow: "01 / como trabalho",
-      title: "Entender. Construir. Aprender. Evoluir.",
-      description:
-        "Entendo onde o trabalho trava e priorizo melhorias com a equipe. Uso testes, documentação e mentoria para apoiar a entrega e a manutenção.",
-      link: { href: pageHref.workflow, label: "Ver meu workflow →" },
-    },
-    setup: {
-      eyebrow: "02 / o que eu uso",
-      title: "Setup & ferramentas",
-      chips: ["Claude Code", "Codex", "Kitty", "Playwright", "k6"],
-      links: [
-        { href: pageHref.setup, label: "Ver setup →" },
-        { href: pageHref.ferramentas, label: "Ver ferramentas →" },
-      ],
-    },
-  },
-  cv: {
-    title: "Prefere em PDF?",
-    description: "Baixe meu CV em português ou inglês.",
-    downloads: [
-      { href: links.cvPt, label: "Baixar CV em português ↓" },
-      { href: links.cvEn, label: "Baixar CV em inglês ↓" },
-    ],
-  },
-  closing: {
-    title: "O estudo continua.",
-    description: "Outras anotações, referências e experiências estão no meu blog Ladydebug.",
-    linkLabel: "Ler o blog ↗",
+    resumeLink: { href: pageHref.resumo, label: "Currículo ↓" },
   },
   footer: {
     author: "Kellen Xavier",
     taglines: ["code & tests"],
   },
   projectsPageLabel: "Ver todos os projetos →",
+  projectCaseLabel: "Ver caso →",
   projectLinkLabel: "Ver repositório ↗",
   projectLinkAccessibleLabel: "Ver repositório",
 };

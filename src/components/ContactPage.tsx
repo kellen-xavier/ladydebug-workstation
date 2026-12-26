@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import contactSource from "../content/contato.md" with { type: "text" };
-import { links, site } from "../content/site";
+import { links, pageHref, site } from "../content/site";
 import { frontmatter } from "./contentFormat";
 import { ExternalLink } from "./ExternalLink";
 import { MarkdownContent } from "./MarkdownContent";
@@ -24,6 +24,9 @@ export function ContactPage() {
   const tooltipRef = useRef<HTMLParagraphElement>(null);
   return (
     <PageLayout current="contato">
+      <a className="back-link" href={pageHref.home}>
+        ← Início
+      </a>
       <section className="contact-page">
         <div className="contact-intro">
           <p className="eyebrow">{meta.eyebrow}</p>

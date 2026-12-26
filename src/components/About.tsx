@@ -51,25 +51,35 @@ export function About() {
   }, []);
 
   return (
-    <section className="about" id="sobre" aria-labelledby="about-title">
-      <div className="about-story">
-        <p className="eyebrow">{site.about.eyebrow}</p>
-        <MarkdownContent
-          part="title"
-          components={{ h2: ({ children }) => <h2 id="about-title">{children}</h2> }}
-        >
-          {about}
-        </MarkdownContent>
-        <div className="about-text">
-          <MarkdownContent part="body">{about}</MarkdownContent>
+    <section className="about home-panel" id="sobre" aria-labelledby="about-title">
+      <div className="about-grid">
+        <figure className="about-portrait" ref={portraitRef}>
+          <MarkdownContent>{portrait}</MarkdownContent>
+        </figure>
+        <div className="about-story">
+          <p className="eyebrow">{site.about.eyebrow}</p>
+          <MarkdownContent
+            part="title"
+            components={{
+              h1: ({ children }) => <h2 id="about-title">{children}</h2>,
+              h2: ({ children }) => <h2 id="about-title">{children}</h2>,
+            }}
+          >
+            {about}
+          </MarkdownContent>
+          <div className="about-text">
+            <MarkdownContent part="body">{about}</MarkdownContent>
+          </div>
+          <div className="actions">
+            <a className="button" href={site.about.careerLink.href}>
+              {site.about.careerLink.label}
+            </a>
+            <a className="button button--secondary" href={site.about.resumeLink.href}>
+              {site.about.resumeLink.label}
+            </a>
+          </div>
         </div>
-        <a className="text-link" href={site.about.careerLink.href}>
-          {site.about.careerLink.label}
-        </a>
       </div>
-      <figure className="about-portrait" ref={portraitRef}>
-        <MarkdownContent>{portrait}</MarkdownContent>
-      </figure>
     </section>
   );
 }

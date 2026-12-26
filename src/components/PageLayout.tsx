@@ -8,17 +8,20 @@ import { Snowfall } from "./Snowfall";
 export function PageLayout({
   children,
   current = "home",
+  mainClassName,
 }: {
   children: ReactNode;
   current?: PageId;
+  mainClassName?: string;
 }) {
+  const classes = mainClassName ? `wrap ${mainClassName}` : "wrap";
   return (
     <>
       <a className="skip" href="#main">
         {site.skipLink}
       </a>
       <Header current={current} />
-      <main className="wrap" id="main">
+      <main className={classes} id="main">
         {children}
       </main>
       <Footer />

@@ -36,7 +36,15 @@ export const setup = parseSetup(setupSource);
 export function SetupPage() {
   return (
     <PageLayout current="setup">
-      <PageHead eyebrow={setup.eyebrow} title={setup.title} intro={setup.intro} />
+      <a className="back-link" href={pageHref.lab}>
+        ← LadyDebug Lab
+      </a>
+      <PageHead
+        eyebrow={setup.eyebrow}
+        title={setup.title}
+        intro={setup.intro}
+        className="page-head--compact"
+      />
       <div className="setup-grid">
         {setup.groups.map((group) => (
           <article className="panel" key={group.title}>

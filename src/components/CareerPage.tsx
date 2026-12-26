@@ -71,11 +71,14 @@ export function CareerPage() {
   const { highlight } = career;
   return (
     <PageLayout current="trajetoria">
+      <a className="back-link" href={`${pageHref.home}#sobre`}>
+        ← Sobre
+      </a>
       <PageHead
         eyebrow={career.eyebrow}
         title={career.title}
         intro={career.intro}
-        className="career-page-head"
+        className="career-page-head page-head--compact"
       />
 
       <section
@@ -129,6 +132,12 @@ export function CareerPage() {
         </div>
         <p>{career.before.description}</p>
       </section>
+
+      <p className="page-note">
+        <a className="text-link" href={pageHref.resumo}>
+          Ver currículo →
+        </a>
+      </p>
     </PageLayout>
   );
 }

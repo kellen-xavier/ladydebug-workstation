@@ -2,8 +2,10 @@ import type { ComponentType } from "react";
 import { CareerPage } from "./components/CareerPage";
 import { ContactPage } from "./components/ContactPage";
 import { HomePage } from "./components/HomePage";
+import { LabPage } from "./components/LabPage";
 import { PracticePage } from "./components/PracticePage";
 import { ProjectsAndStudiesPage } from "./components/ProjectsAndStudiesPage";
+import { ResumePage } from "./components/ResumePage";
 import { SetupPage } from "./components/SetupPage";
 import { ToolsPage } from "./components/ToolsPage";
 import { UnderDevelopmentPage } from "./components/UnderDevelopmentPage";
@@ -40,6 +42,14 @@ export const pages = [
     componentName: "HomePage",
   },
   {
+    slug: "resumo",
+    path: "/resumo.html",
+    title: "Currículo — Ladydebug",
+    description: "Visualize ou baixe o currículo de Kellen Xavier em português ou inglês.",
+    component: ResumePage,
+    componentName: "ResumePage",
+  },
+  {
     slug: "trajetoria",
     path: "/trajetoria.html",
     title: "Trajetória — Ladydebug",
@@ -72,6 +82,15 @@ export const pages = [
       "Como identifico gargalos e colaboro com equipes para melhorar a qualidade de software por meio de testes, documentação e mentoria técnica.",
     component: WorkflowPage,
     componentName: "WorkflowPage",
+  },
+  {
+    slug: "lab",
+    path: "/lab.html",
+    title: "LadyDebug Lab — Ladydebug",
+    description:
+      "O lado experimental da workstation: ambiente de desenvolvimento, ferramentas, jogos e estudos.",
+    component: LabPage,
+    componentName: "LabPage",
   },
   {
     slug: "setup",
