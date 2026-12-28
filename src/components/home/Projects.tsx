@@ -2,20 +2,11 @@ import projectsSource from "../../content/projetos.md" with { type: "text" };
 import { pageHref } from "../../content/site";
 import { isProjectArtKind } from "../projects/ProjectArt";
 import { type Project, ProjectCard, type ProjectType } from "../projects/ProjectCard";
-import { frontmatter, keyValue, sections } from "../shared/contentFormat";
+import { frontmatter, keyValue, sections, slugify } from "../shared/contentFormat";
 import type { ThumbColor } from "../shared/MiniWindowThumb";
 
 const validTypes = new Set<ProjectType>(["software", "quality", "study"]);
 const validColors = new Set<ThumbColor>(["rose", "green", "sand", "plum"]);
-
-function slugify(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
 
 /**
  * Reads src/content/projetos.md: front matter (section labels) plus one

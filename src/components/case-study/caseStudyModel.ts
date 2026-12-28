@@ -1,82 +1,22 @@
 import caseStudySource from "../../content/case-study.md" with { type: "text" };
-import {
-  type CaseAction,
-  type CaseChapter,
-  type CaseMetric,
-  type CaseOverviewItem,
-  projectCaseDetails,
-} from "../../content/projetos";
 import type { WorkCase } from "../../content/trabalhos";
-import type { ProjectArtKind } from "../projects/ProjectArt";
 import type { Project } from "../projects/ProjectCard";
-import { frontmatter } from "../shared/contentFormat";
+import { slugify } from "../shared/contentFormat";
+import type {
+  CaseChapter,
+  CaseStudyChapter,
+  CaseStudyCopy,
+  CaseStudyData,
+  ProjectCaseDetail,
+} from "./caseStudyTypes";
+import { parseCaseStudyCopy } from "./parseProjectCase";
 
-const { meta } = frontmatter(caseStudySource);
+export const CASE_STUDY_COPY: Readonly<CaseStudyCopy> = Object.freeze(
+  parseCaseStudyCopy(caseStudySource),
+);
 
-export const caseStudyCopy = {
-  backToProjectsLabel: meta.backToProjectsLabel ?? "← Voltar aos projetos",
-  backToWorkLabel: meta.backToWorkLabel ?? "← Voltar aos trabalhos",
-  savePdfTopLabel: meta.savePdfTopLabel ?? "Salvar em PDF",
-  savePdfEndLabel: meta.savePdfEndLabel ?? "Salvar estudo em PDF",
-  overviewHeading: meta.overviewHeading ?? "Visão geral",
-  tocAriaLabel: meta.tocAriaLabel ?? "Índice",
-  tocHeading: meta.tocHeading ?? "Neste estudo",
-  nextProjectLabel: meta.nextProjectLabel ?? "Próximo projeto",
-  nextWorkLabel: meta.nextWorkLabel ?? "Próximo trabalho",
-  defaultProjectLabel: meta.defaultProjectLabel ?? "Projeto",
-  defaultRoleLabel: meta.defaultRoleLabel ?? "Minha atuação",
-  defaultDeliveryLabel: meta.defaultDeliveryLabel ?? "Entrega",
-  defaultTechLabel: meta.defaultTechLabel ?? "Tecnologias",
-  defaultContextChapterLabel: meta.defaultContextChapterLabel ?? "Contexto",
-  defaultWorkCategory: meta.defaultWorkCategory ?? "Estudo de caso",
-  defaultWorkRole: meta.defaultWorkRole ?? "Engenharia de software e qualidade",
-};
-
-export type CaseNextItem = {
-  eyebrow: string;
-  title: string;
-  description: string;
-  href: string;
-  external?: boolean;
-};
-
-export type CaseStudyChapter = CaseChapter & {
-  sectionId: string;
-  numberLabel: string;
-  provenanceSummary?: string;
-};
-
-export type CaseStudyData = {
-  id: string;
-  backHref: string;
-  backLabel: string;
-  category: string;
-  titleLead: string;
-  titleEmphasis?: string;
-  lead: string;
-  art?: ProjectArtKind;
-  tint?: string;
-  artworkAlt?: string;
-  fallbackStack?: string;
-  fallbackTitle?: string;
-  primaryAction?: CaseAction;
-  secondaryAction?: CaseAction;
-  endPrimaryAction?: CaseAction;
-  overview: CaseOverviewItem[];
-  metrics?: CaseMetric[];
-  chapters: CaseStudyChapter[];
-  endMeta: string;
-  next?: CaseNextItem;
-};
-
-function slugify(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
+const PROVENANCE_HEADING_PATTERN =
+  /^(sobre este relato|origem e refer[eê]ncias|refer[eê]ncias|references)/i;
 
 function padIndex(index: number): string {
   return String(index + 1).padStart(2, "0");
@@ -86,7 +26,7 @@ function splitTitle(title: string): { lead: string; emphasis?: string } {
   const colonIndex = title.indexOf(":");
   if (colonIndex > 0) {
     return {
-      lead: `${title.slice(0, colonIndex + 1).trim()}`,
+      lead: title.slice(0, colonIndex + 1).trim(),
       emphasis: title.slice(colonIndex + 1).trim(),
     };
   }
@@ -100,32 +40,42 @@ function splitTitle(title: string): { lead: string; emphasis?: string } {
   return { lead: title };
 }
 
-export function buildProjectCaseStudy(project: Project, nextProject?: Project): CaseStudyData {
-  const detail = projectCaseDetails[project.id];
+export function buildProjectCaseStudy(
+  project: Project,
+  options: {
+    detail?: ProjectCaseDetail;
+    nextProject?: Project;
+    copy?: CaseStudyCopy;
+  } = {},
+): CaseStudyData {
+  const { detail, nextProject, copy = CASE_STUDY_COPY } = options;
   const fallbackSplit = splitTitle(project.title);
+
   const rawChapters: CaseChapter[] = detail?.chapters ?? [
     {
       id: "contexto",
-      tocLabel: caseStudyCopy.defaultContextChapterLabel,
-      eyebrow: `01 / ${caseStudyCopy.defaultContextChapterLabel}`,
+      tocLabel: copy.defaultContextChapterLabel,
+      eyebrow: `01 / ${copy.defaultContextChapterLabel}`,
       title: project.title,
       body: project.context,
     },
     {
       id: "abordagem",
-      tocLabel: "Abordagem",
-      eyebrow: "02 / Abordagem",
+      tocLabel: copy.defaultApproachChapterLabel,
+      eyebrow: `02 / ${copy.defaultApproachChapterLabel}`,
       title: project.badge || project.title,
       body: project.approach,
       link: project.url
-        ? { label: "Ver no GitHub ↗", href: project.url, external: true }
+        ? { label: copy.defaultGithubLabel, href: project.url, external: true }
         : undefined,
     },
   ];
 
   const primaryAction =
     detail?.primaryAction ??
-    (project.url ? { label: "Ver no GitHub ↗", href: project.url, external: true } : undefined);
+    (project.url
+      ? { label: copy.defaultGithubLabel, href: project.url, external: true }
+      : undefined);
 
   const endPrimaryAction = primaryAction
     ? {
@@ -137,12 +87,10 @@ export function buildProjectCaseStudy(project: Project, nextProject?: Project): 
   return {
     id: project.id,
     backHref: "#projetos",
-    backLabel: caseStudyCopy.backToProjectsLabel,
+    backLabel: copy.backToProjectsLabel,
     category:
       detail?.category ??
-      [project.badge || caseStudyCopy.defaultProjectLabel, project.year]
-        .filter(Boolean)
-        .join(" · "),
+      [project.badge || copy.defaultProjectLabel, project.year].filter(Boolean).join(" · "),
     titleLead: detail?.titleLead ?? fallbackSplit.lead,
     titleEmphasis: detail?.titleEmphasis ?? fallbackSplit.emphasis,
     lead: detail?.lead ?? project.description,
@@ -153,10 +101,10 @@ export function buildProjectCaseStudy(project: Project, nextProject?: Project): 
     secondaryAction: detail?.secondaryAction,
     endPrimaryAction,
     overview: detail?.overview ?? [
-      { label: caseStudyCopy.defaultProjectLabel, value: project.summary },
-      { label: caseStudyCopy.defaultRoleLabel, value: project.context },
-      { label: caseStudyCopy.defaultDeliveryLabel, value: project.approach },
-      { label: caseStudyCopy.defaultTechLabel, value: project.tags.join(", ") },
+      { label: copy.defaultProjectLabel, value: project.summary },
+      { label: copy.defaultRoleLabel, value: project.context },
+      { label: copy.defaultDeliveryLabel, value: project.approach },
+      { label: copy.defaultTechLabel, value: project.tags.join(", ") },
     ],
     metrics: detail?.metrics,
     chapters: rawChapters.map((chapter, index) => ({
@@ -170,7 +118,7 @@ export function buildProjectCaseStudy(project: Project, nextProject?: Project): 
     next:
       nextProject && nextProject.id !== project.id
         ? {
-            eyebrow: caseStudyCopy.nextProjectLabel,
+            eyebrow: copy.nextProjectLabel,
             title: nextProject.title,
             description: nextProject.description,
             href: `#${nextProject.id}`,
@@ -178,9 +126,6 @@ export function buildProjectCaseStudy(project: Project, nextProject?: Project): 
         : undefined,
   };
 }
-
-const provenanceHeadingPattern =
-  /^(sobre este relato|origem e refer[eê]ncias|refer[eê]ncias|references)/i;
 
 function extractWorkTitle(markdown: string): { title: string; rest: string } {
   const lines = markdown.trim().split("\n");
@@ -191,7 +136,14 @@ function extractWorkTitle(markdown: string): { title: string; rest: string } {
   return { title, rest };
 }
 
-export function buildWorkCaseStudy(work: WorkCase, nextWork?: WorkCase): CaseStudyData {
+export function buildWorkCaseStudy(
+  work: WorkCase,
+  options: {
+    nextWork?: WorkCase;
+    copy?: CaseStudyCopy;
+  } = {},
+): CaseStudyData {
+  const { nextWork, copy = CASE_STUDY_COPY } = options;
   const { title, rest } = extractWorkTitle(work.content);
   const parts = rest.split(/\n(?=##\s+)/);
   const introMarkdown = (parts[0] ?? "").trim();
@@ -220,14 +172,14 @@ export function buildWorkCaseStudy(work: WorkCase, nextWork?: WorkCase): CaseStu
   if (introMarkdown && !introMarkdown.startsWith("## ")) {
     const idx = chapters.length;
     const numberLabel = padIndex(idx);
-    const id = uniqueSlug(caseStudyCopy.defaultContextChapterLabel, "contexto");
+    const id = uniqueSlug(copy.defaultContextChapterLabel, "contexto");
     chapters.push({
       id,
       sectionId: `${work.id}-${id}`,
       numberLabel,
-      tocLabel: caseStudyCopy.defaultContextChapterLabel,
-      eyebrow: `${numberLabel} / ${caseStudyCopy.defaultContextChapterLabel}`,
-      title: title || caseStudyCopy.defaultContextChapterLabel,
+      tocLabel: copy.defaultContextChapterLabel,
+      eyebrow: `${numberLabel} / ${copy.defaultContextChapterLabel}`,
+      title: title || copy.defaultContextChapterLabel,
       body: introMarkdown,
     });
   }
@@ -236,7 +188,7 @@ export function buildWorkCaseStudy(work: WorkCase, nextWork?: WorkCase): CaseStu
     const idx = chapters.length;
     const numberLabel = padIndex(idx);
     const id = uniqueSlug(section.heading, `secao-${idx + 1}`);
-    const isProvenance = provenanceHeadingPattern.test(section.heading);
+    const isProvenance = PROVENANCE_HEADING_PATTERN.test(section.heading);
     chapters.push({
       id,
       sectionId: `${work.id}-${id}`,
@@ -253,7 +205,7 @@ export function buildWorkCaseStudy(work: WorkCase, nextWork?: WorkCase): CaseStu
   const nextTitle = nextWork ? extractWorkTitle(nextWork.content).title || nextWork.id : "";
   const primaryAction = work.liveUrl
     ? {
-        label: work.liveLabel ?? "Visitar site ↗",
+        label: work.liveLabel ?? copy.defaultVisitSiteLabel,
         href: work.liveUrl,
         external: true,
       }
@@ -262,10 +214,8 @@ export function buildWorkCaseStudy(work: WorkCase, nextWork?: WorkCase): CaseStu
   return {
     id: work.id,
     backHref: "#pratica",
-    backLabel: caseStudyCopy.backToWorkLabel,
-    category: [work.category || caseStudyCopy.defaultWorkCategory, work.period]
-      .filter(Boolean)
-      .join(" · "),
+    backLabel: copy.backToWorkLabel,
+    category: [work.category || copy.defaultWorkCategory, work.period].filter(Boolean).join(" · "),
     titleLead: titleParts.lead,
     titleEmphasis: titleParts.emphasis,
     lead: work.summary,
@@ -277,19 +227,17 @@ export function buildWorkCaseStudy(work: WorkCase, nextWork?: WorkCase): CaseStu
     primaryAction,
     endPrimaryAction: primaryAction,
     overview: [
-      { label: caseStudyCopy.defaultProjectLabel, value: work.project || work.summary },
-      { label: caseStudyCopy.defaultRoleLabel, value: work.role || caseStudyCopy.defaultWorkRole },
-      { label: caseStudyCopy.defaultDeliveryLabel, value: work.delivery || work.summary },
-      { label: caseStudyCopy.defaultTechLabel, value: work.stack },
+      { label: copy.defaultProjectLabel, value: work.project || work.summary },
+      { label: copy.defaultRoleLabel, value: work.role || copy.defaultWorkRole },
+      { label: copy.defaultDeliveryLabel, value: work.delivery || work.summary },
+      { label: copy.defaultTechLabel, value: work.stack },
     ],
     chapters,
-    endMeta: [work.category || caseStudyCopy.defaultWorkCategory, work.period]
-      .filter(Boolean)
-      .join(" · "),
+    endMeta: [work.category || copy.defaultWorkCategory, work.period].filter(Boolean).join(" · "),
     next:
       nextWork && nextWork.id !== work.id
         ? {
-            eyebrow: caseStudyCopy.nextWorkLabel,
+            eyebrow: copy.nextWorkLabel,
             title: nextTitle,
             description: nextWork.summary,
             href: `#${nextWork.id}`,

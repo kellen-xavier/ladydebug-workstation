@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import archiveSource from "../../content/arquivo-projetos.md" with { type: "text" };
 import pageSource from "../../content/page-projetos-e-estudos.md" with { type: "text" };
 import { pageHref } from "../../content/site";
+import { useCaseStudySelection } from "../../hooks/useCaseStudyNavigation";
 import { CaseNextStrip, CaseStudyView } from "../case-study/CaseStudyView";
-import { buildProjectCaseStudy, resolveStudyHash } from "../case-study/caseStudyModel";
+import { buildProjectCaseStudy } from "../case-study/caseStudyModel";
 import { projects } from "../home/Projects";
 import { PageLayout } from "../layout/PageLayout";
 import { ClickSpark } from "../shared/ClickSpark";
@@ -11,6 +12,7 @@ import { frontmatter, keyValue, sections } from "../shared/contentFormat";
 import { MarkdownContent } from "../shared/MarkdownContent";
 import { isProjectArtKind, ProjectArt, type ProjectArtKind } from "./ProjectArt";
 import type { ProjectType } from "./ProjectCard";
+import { loadProjectCaseDetails } from "./projectCaseRegistry";
 
 type ProjectFilter = "all" | ProjectType;
 
@@ -29,8 +31,8 @@ type CatalogEntry = {
 };
 
 const { meta, body } = frontmatter(pageSource);
-
-const validTypes = new Set<ProjectType>(["software", "quality", "study"]);
+const VALID_TYPES = new Set<ProjectType>(["software", "quality", "study"]);
+const PROJECT_HASH_PREFIXES = ["project/"] as const;
 
 function parseWorkArchive(source: string): CatalogEntry[] {
   const { body: archiveBody } = frontmatter(source);
@@ -45,7 +47,7 @@ function parseWorkArchive(source: string): CatalogEntry[] {
     return {
       id: `work-${caseId}`,
       title: section.heading,
-      type: validTypes.has(rawType) ? rawType : "software",
+      type: VALID_TYPES.has(rawType) ? rawType : "software",
       art: isProjectArtKind(fields.arte) ? fields.arte : "web",
       tint: fields.tint || "#e6d7cd",
       year: fields.ano || undefined,
@@ -94,8 +96,13 @@ const archiveProjectEntries: CatalogEntry[] = projects
 
 const allArchiveEntries: CatalogEntry[] = [...workArchiveEntries, ...archiveProjectEntries];
 
+const projectCaseDetails = loadProjectCaseDetails();
+
 const projectStudies = projects.map((project, index) =>
-  buildProjectCaseStudy(project, projects[(index + 1) % projects.length]),
+  buildProjectCaseStudy(project, {
+    detail: projectCaseDetails.get(project.id),
+    nextProject: projects[(index + 1) % projects.length],
+  }),
 );
 
 const filterOptions: { key: ProjectFilter; label: string }[] = [
@@ -104,26 +111,6 @@ const filterOptions: { key: ProjectFilter; label: string }[] = [
   { key: "quality", label: meta.qualityLabel || "Qualidade" },
   { key: "study", label: meta.studyLabel || "Estudos" },
 ];
-
-function initialSelectedProject(): string | null {
-  if (typeof window === "undefined") return null;
-  return resolveStudyHash(window.location.hash, projectStudies, ["project/"]).studyId;
-}
-
-function revealTargetElement(targetId: string) {
-  const target = document.getElementById(targetId);
-  if (!target) return;
-  if (target instanceof HTMLDetailsElement) {
-    target.open = true;
-    target.scrollIntoView();
-    const summary = target.querySelector("summary");
-    if (summary instanceof HTMLElement) {
-      summary.focus({ preventScroll: true });
-    }
-    return;
-  }
-  target.scrollIntoView();
-}
 
 function CatalogCard({ entry, archive = false }: { entry: CatalogEntry; archive?: boolean }) {
   return (
@@ -149,24 +136,7 @@ function CatalogCard({ entry, archive = false }: { entry: CatalogEntry; archive?
 
 export function ProjectsAndStudiesPage() {
   const [filter, setFilter] = useState<ProjectFilter>("all");
-  const [selectedId, setSelectedId] = useState<string | null>(initialSelectedProject);
-
-  useEffect(() => {
-    const syncFromHash = () => {
-      const { studyId, targetId } = resolveStudyHash(window.location.hash, projectStudies, [
-        "project/",
-      ]);
-      setSelectedId(studyId);
-      if (targetId) {
-        requestAnimationFrame(() => revealTargetElement(targetId));
-      } else if (studyId) {
-        requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
-      }
-    };
-    window.addEventListener("hashchange", syncFromHash);
-    if (window.location.hash) syncFromHash();
-    return () => window.removeEventListener("hashchange", syncFromHash);
-  }, []);
+  const selectedId = useCaseStudySelection(() => projectStudies, PROJECT_HASH_PREFIXES);
 
   const visibleFeatured =
     filter === "all" ? featuredEntries : featuredEntries.filter((entry) => entry.type === filter);

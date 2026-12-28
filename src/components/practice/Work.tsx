@@ -1,12 +1,9 @@
-import { useEffect, useState } from "react";
 import { workCases } from "../../content/trabalhos";
 import copy from "../../content/trabalhos.md" with { type: "text" };
+import { useCaseStudySelection } from "../../hooks/useCaseStudyNavigation";
 import { CaseStudyView } from "../case-study/CaseStudyView";
-import {
-  buildWorkCaseStudy,
-  type CaseStudyData,
-  resolveStudyHash,
-} from "../case-study/caseStudyModel";
+import { buildWorkCaseStudy } from "../case-study/caseStudyModel";
+import type { CaseStudyData } from "../case-study/caseStudyTypes";
 import { MarkdownContent } from "../shared/MarkdownContent";
 
 const metadata = copy.match(/^---\n([\s\S]*?)\n---\n/);
@@ -22,15 +19,12 @@ const [introduction = "", method = ""] = copy
   .trim()
   .split(/\n(?=## )/, 2);
 
+const WORK_HASH_PREFIXES = ["trabalhos/"] as const;
+
 export function buildAllWorkStudies(): CaseStudyData[] {
   return workCases.map((work, index) =>
-    buildWorkCaseStudy(work, workCases[(index + 1) % workCases.length]),
+    buildWorkCaseStudy(work, { nextWork: workCases[(index + 1) % workCases.length] }),
   );
-}
-
-function resolveInitialWorkSelection(studies: readonly CaseStudyData[]): string | null {
-  if (typeof window === "undefined") return null;
-  return resolveStudyHash(window.location.hash, studies, ["trabalhos/"]).studyId;
 }
 
 export function Work({
@@ -41,31 +35,12 @@ export function Work({
   selectedId?: string | null;
 }) {
   const workStudies = buildAllWorkStudies();
-  const [internalSelected, setInternalSelected] = useState<string | null>(() =>
-    resolveInitialWorkSelection(workStudies),
-  );
+  const internalSelected = useCaseStudySelection(buildAllWorkStudies, WORK_HASH_PREFIXES, {
+    enabled: selectedId === undefined,
+    resetScroll: "element",
+    resetElementId: "pratica",
+  });
   const activeId = selectedId !== undefined ? selectedId : internalSelected;
-
-  useEffect(() => {
-    if (selectedId !== undefined) return;
-    const syncFromHash = () => {
-      const studies = buildAllWorkStudies();
-      const { studyId, targetId } = resolveStudyHash(window.location.hash, studies, ["trabalhos/"]);
-      setInternalSelected(studyId);
-      requestAnimationFrame(() => {
-        if (targetId) {
-          document.getElementById(targetId)?.scrollIntoView();
-        } else if (studyId) {
-          window.scrollTo({ top: 0, behavior: "instant" });
-        } else {
-          document.getElementById("pratica")?.scrollIntoView();
-        }
-      });
-    };
-    window.addEventListener("hashchange", syncFromHash);
-    if (window.location.hash) syncFromHash();
-    return () => window.removeEventListener("hashchange", syncFromHash);
-  }, [selectedId]);
 
   return (
     <section className="practice" id="pratica">

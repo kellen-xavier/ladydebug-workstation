@@ -60,11 +60,10 @@ test.describe("projects and studies page", () => {
     const detail = page.locator(`.project-detail#${id}`);
     await expect(detail).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    await expect(detail.locator(".case-row button")).toBeVisible();
+    await expect(detail.locator(".case-row button, .case-end button")).toHaveCount(0);
     await expect(detail.locator(".case-overview dt")).toHaveCount(4);
     await expect(detail.locator(".case-overview dd")).toHaveCount(4);
     await expect(detail.locator(".case-metrics > div")).toHaveCount(4);
-    await expect(detail.locator(".case-end .case-actions button")).toBeVisible();
 
     const externalLinks = detail.locator('a[target="_blank"]');
     expect(await externalLinks.count()).toBeGreaterThan(0);

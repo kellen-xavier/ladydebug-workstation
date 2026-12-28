@@ -1,8 +1,6 @@
 ---
 backToProjectsLabel: ← Voltar aos projetos
 backToWorkLabel: ← Voltar aos trabalhos
-savePdfTopLabel: Salvar em PDF
-savePdfEndLabel: Salvar estudo em PDF
 overviewHeading: Visão geral
 tocAriaLabel: Índice
 tocHeading: Neste estudo
@@ -13,6 +11,9 @@ defaultRoleLabel: Minha atuação
 defaultDeliveryLabel: Entrega
 defaultTechLabel: Tecnologias
 defaultContextChapterLabel: Contexto
+defaultApproachChapterLabel: Abordagem
 defaultWorkCategory: Estudo de caso
 defaultWorkRole: Engenharia de software e qualidade
+defaultGithubLabel: Ver no GitHub ↗
+defaultVisitSiteLabel: Visitar site ↗
 ---

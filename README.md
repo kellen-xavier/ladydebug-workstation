@@ -24,9 +24,9 @@ ladydebug-workstation/
 │   ├── components/         # componentes organizados por página/assunto
 │   │   ├── layout/          # PageLayout, Header, Footer, LabDialog, PageHead, BackToTop, SocialLinks, Snowfall
 │   │   ├── shared/          # ClickSpark, CopyButton, ExternalLink, MarkdownContent, MiniWindowThumb, contentFormat
-│   │   ├── case-study/      # CaseStudyView e caseStudyModel (estrutura padronizada de estudos de caso)
+│   │   ├── case-study/      # CaseStudyView, CaseStudyHero, CaseStudyStory, CaseStudyEnding, parseProjectCase, caseStudyModel, caseStudyTypes
 │   │   ├── home/            # HomePage, Hero, Projects, FocusArea, About
-│   │   ├── projects/        # ProjectsAndStudiesPage, ProjectCard, ProjectArt
+│   │   ├── projects/        # ProjectsAndStudiesPage, ProjectCard, ProjectArt, projectCaseRegistry
 │   │   ├── practice/        # PracticePage, Work
 │   │   ├── resume/          # ResumePage
 │   │   ├── career/          # CareerPage
@@ -34,10 +34,13 @@ ladydebug-workstation/
 │   │   ├── lab/             # LabPage, SetupPage, ToolsPage, UnderDevelopmentPage
 │   │   └── contact/         # ContactPage
 │   ├── hooks/
-│   │   └── useHashReveal.ts # abre o caso/seção indicado pela âncora da URL
+│   │   ├── useHashReveal.ts # abre o caso/seção indicado pela âncora da URL
+│   │   └── useCaseStudyNavigation.ts # sincroniza hash e abertura de painéis nos estudos de caso
 │   ├── content/            # conteúdo editável, separado do layout
 │   │   ├── apresentacao.md
 │   │   ├── sobre.md
+│   │   ├── case-study.md   # rótulos compartilhados dos estudos de caso
+│   │   ├── projetos/       # estudos de caso dos projetos em Markdown (*.md)
 │   │   ├── trabalhos/
 │   │   │   ├── index.ts    # ordem, IDs e tecnologias dos relatos
 │   │   │   ├── web.md
