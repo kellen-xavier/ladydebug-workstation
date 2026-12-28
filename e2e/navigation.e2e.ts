@@ -57,9 +57,18 @@ test.describe("primary navigation", () => {
       expect(await response.text()).toContain("currentColor");
     }
     const normal = await icon.evaluate((element) => getComputedStyle(element).backgroundColor);
+    await blog.scrollIntoViewIfNeeded();
+    await expect(page.locator(".back-to-top")).toBeVisible();
+    const hitInsideBlog = await blog.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      const top = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      return Boolean(top && element.contains(top));
+    });
+    expect(hitInsideBlog).toBe(true);
     await blog.hover();
-    const hovered = await icon.evaluate((element) => getComputedStyle(element).backgroundColor);
-    expect(hovered).not.toBe(normal);
+    await expect
+      .poll(() => icon.evaluate((element) => getComputedStyle(element).backgroundColor))
+      .not.toBe(normal);
     await blog.evaluate((element) => {
       element.style.color = "rgb(255, 255, 255)";
     });

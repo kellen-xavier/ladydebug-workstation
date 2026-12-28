@@ -121,6 +121,12 @@ summary:focus-visible {
     border-color: var(--accent);
 }
 
+@media (max-width: 1280px) {
+    .back-to-top {
+        bottom: 88px;
+    }
+}
+
 header {
     display: block;
     padding: 0;
