@@ -248,7 +248,7 @@ Em [Projetos e Estudos](${pageHref.projetos}), você encontra os projetos para e
         },
       },
     ],
-    endMeta: "Engenharia de software em Python e testes · 2026",
+    endMeta: "Engenharia de software e Testes · 2026",
   },
   "qa-readme": {
     category: "Quality Engineering · 2023",
