@@ -1,0 +1,80 @@
+/* Responsive breakpoints and print styles for the résumé page. */
+@media screen and (max-width: 1040px) {
+    .resume-controls {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--resume-bg);
+        padding: 10px 3%;
+    }
+}
+
+@media screen and (max-width: 620px) {
+    .resume-shell {
+        padding: 28px 0 84px;
+    }
+
+    .resume-sheet {
+        padding: 34px 6%;
+        font-size: 14px;
+    }
+
+    .resume-sheet h1 {
+        font-size: clamp(25px, 8vw, 37px);
+        letter-spacing: -1.5px;
+    }
+
+    .resume-sheet h3,
+    .resume-sheet ul {
+        font-size: 14px;
+    }
+
+    .resume-sheet address {
+        gap: 6px;
+    }
+
+    .resume-sheet small {
+        width: 100%;
+    }
+
+    .resume-sheet h2 {
+        margin-top: 25px;
+    }
+}
+
+@page {
+    size: A4;
+    margin: 14mm;
+}
+
+@media print {
+    .site-header,
+    footer,
+    .back-to-top,
+    .snowfall,
+    .resume-controls {
+        display: none;
+    }
+
+    .resume-shell,
+    .resume-sheet {
+        margin: 0;
+        padding: 0;
+        width: auto;
+        min-height: 0;
+        background: #ffffff;
+        box-shadow: none;
+    }
+
+    .resume-sheet h2 {
+        margin-top: 21px;
+    }
+
+    .resume-entry {
+        break-inside: avoid;
+    }
+
+    .resume-entry + .resume-entry {
+        margin-top: 16px;
+    }
+}

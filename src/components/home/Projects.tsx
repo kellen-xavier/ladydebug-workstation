@@ -1,27 +1,18 @@
 import projectsSource from "../../content/projetos.md" with { type: "text" };
 import { pageHref } from "../../content/site";
-import { isProjectArtKind } from "../projects/ProjectArt";
+import { isProjectArtKind, parseProjectCover } from "../projects/ProjectArt";
 import { type Project, ProjectCard, type ProjectType } from "../projects/ProjectCard";
-import { frontmatter, keyValue, sections } from "../shared/contentFormat";
+import { frontmatter, keyValue, sections, slugify } from "../shared/contentFormat";
 import type { ThumbColor } from "../shared/MiniWindowThumb";
 
 const validTypes = new Set<ProjectType>(["software", "quality", "study"]);
 const validColors = new Set<ThumbColor>(["rose", "green", "sand", "plum"]);
 
-function slugify(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
 /**
  * Reads src/content/projetos.md: front matter (section labels) plus one
  * "## Project name" section with structured metadata for cards and detail views.
  */
-function parseProjects(source: string) {
+export function parseProjects(source: string) {
   const { meta, body } = frontmatter(source);
   const projects: Project[] = sections(body).map((section) => {
     const fields: Record<string, string> = {};
@@ -43,6 +34,7 @@ function parseProjects(source: string) {
       type: validTypes.has(rawType) ? rawType : "software",
       color: validColors.has(rawColor) ? rawColor : "rose",
       art: isProjectArtKind(fields.arte) ? fields.arte : undefined,
+      cover: parseProjectCover(fields.capa),
       tint: fields.tint || undefined,
       year: fields.ano || undefined,
       featured: fields.destaque === "sim",

@@ -54,14 +54,14 @@ describe("Markdown content in the development server", () => {
         expect(response.ok).toBe(true);
         return response.text();
       };
-      const bundle = await readBundle("/pratica.html");
+      const bundle = await readBundle("/projetos-e-estudos.html");
       const marker = "Markdown hot reload probe";
       expect(bundle).not.toContain(marker);
       const report = join(directory, "src/content/trabalhos/mobile.md");
       await Bun.write(report, `${await Bun.file(report).text()}\n${marker}\n`);
       let updated = "";
       for (let attempt = 0; attempt < 25; attempt++) {
-        updated = await readBundle("/pratica.html");
+        updated = await readBundle("/projetos-e-estudos.html");
         if (updated.includes(marker)) break;
         await Bun.sleep(20);
       }

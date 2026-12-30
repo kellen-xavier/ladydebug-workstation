@@ -1,0 +1,93 @@
+/* Standardized ending action strip and full-bleed Next Project / Next Work footer link. */
+.case-end {
+    display: block;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0 0 clamp(60px, 8vw, 108px);
+    text-align: center;
+}
+
+.case-end .case-actions {
+    justify-content: center;
+    gap: 16px;
+    margin-top: 0;
+    padding: clamp(34px, 5vw, 64px) 0;
+    border-block: 2px dashed color-mix(in srgb, var(--accent) 36%, transparent);
+}
+
+.case-end .case-actions > * {
+    justify-content: center;
+    min-width: 220px;
+}
+
+.case-end-meta {
+    max-width: none;
+    margin: 38px auto 20px;
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+/* Full-bleed Next Project / Next Work strip. */
+.case-next {
+    display: block;
+    width: 100%;
+    padding: clamp(44px, 5vw, 72px) 0;
+    border-top: 1px solid var(--line);
+    background: var(--surface-consulting);
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.case-next:hover {
+    text-decoration: none;
+}
+
+.case-next-inner {
+    max-width: 930px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 5%;
+    align-items: center;
+}
+
+.case-next-inner small,
+.case-next-inner h2,
+.case-next-inner p {
+    grid-column: 1;
+}
+
+.case-next-inner small {
+    font: 700 0.7rem / 1.4 var(--font-body);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.case-next-inner h2 {
+    margin: 0;
+    font: 800 clamp(1.6rem, 3vw, 2.6rem) / 1.12 var(--font-body);
+    letter-spacing: -0.045em;
+    color: var(--ink);
+}
+
+.case-next-inner p {
+    margin: 0;
+    max-width: 630px;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.case-next-inner svg {
+    grid-column: 2;
+    grid-row: 2;
+    width: clamp(24px, 3vw, 40px);
+    height: clamp(24px, 3vw, 40px);
+    color: var(--muted);
+}
+
+.case-next:hover .case-next-inner h2,
+.case-next:hover .case-next-inner svg,
+.case-next:focus-visible .case-next-inner h2,
+.case-next:focus-visible .case-next-inner svg {
+    color: var(--accent);
+}

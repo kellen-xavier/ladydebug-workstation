@@ -11,7 +11,6 @@ export type PageId =
   | "home"
   | "resumo"
   | "trajetoria"
-  | "pratica"
   | "projetos"
   | "workflow"
   | "lab"
@@ -24,7 +23,6 @@ export const pageHref: Record<PageId, string> = {
   home: "./index.html",
   resumo: "./resumo.html",
   trajetoria: "./trajetoria.html",
-  pratica: "./pratica.html",
   projetos: "./projetos-e-estudos.html",
   workflow: "./workflow.html",
   lab: "./lab.html",

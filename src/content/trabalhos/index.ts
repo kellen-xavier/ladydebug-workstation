@@ -1,8 +1,9 @@
 import { isProjectArtKind, type ProjectArtKind } from "../../components/projects/ProjectArt";
 import backend from "./backend.md" with { type: "text" };
 import cadastro from "./cadastro.md" with { type: "text" };
+import menuSalgados from "./menu-salgados-da-jacque.md" with { type: "text" };
 import mobile from "./mobile.md" with { type: "text" };
-import siteWeb from "./site-web.md" with { type: "text" };
+import siteWeb from "./site-web-elementar-projetos.md" with { type: "text" };
 import unity from "./unity.md" with { type: "text" };
 import web from "./web.md" with { type: "text" };
 
@@ -12,6 +13,7 @@ export type WorkCase = {
   period: string;
   summary: string;
   content: string;
+  rawSource?: string;
   category?: string;
   project?: string;
   role?: string;
@@ -41,6 +43,7 @@ function workCase(id: string, source: string): WorkCase {
     period: fields.period,
     summary: fields.summary,
     content: source.slice(match[0].length).trim(),
+    rawSource: source,
     category: fields.category || undefined,
     project: fields.project || undefined,
     role: fields.role || undefined,
@@ -59,5 +62,6 @@ export const workCases: WorkCase[] = [
   workCase("cadastro", cadastro),
   workCase("backend", backend),
   workCase("site-web", siteWeb),
+  workCase("menu-salgados", menuSalgados),
   workCase("unity", unity),
 ];

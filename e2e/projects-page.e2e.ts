@@ -47,7 +47,7 @@ test.describe("projects and studies page", () => {
     await expect(allCards).toHaveCount(total);
   });
 
-  test("opens standardized project case study, navigates chapters and demo, and advances via next strip", async ({
+  test("opens website showcase from Destaques, persists theme, operates gallery, and advances to technical study", async ({
     page,
   }) => {
     await page.goto("/projetos-e-estudos.html");
@@ -57,74 +57,164 @@ test.describe("projects and studies page", () => {
     const id = href?.slice(1) ?? "";
     await firstCase.click();
 
-    const detail = page.locator(`.project-detail#${id}`);
-    await expect(detail).toBeVisible();
+    const showcase = page.locator(`.website-showcase#${id}`);
+    await expect(showcase).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    await expect(detail.locator(".case-row button")).toBeVisible();
-    await expect(detail.locator(".case-overview dt")).toHaveCount(4);
-    await expect(detail.locator(".case-overview dd")).toHaveCount(4);
-    await expect(detail.locator(".case-metrics > div")).toHaveCount(4);
-    await expect(detail.locator(".case-end .case-actions button")).toBeVisible();
+    await expect(showcase.locator(".ws-summary dt")).toHaveCount(4);
+    await expect(showcase.locator(".ws-summary dd")).toHaveCount(4);
+    await expect(showcase.locator(".ws-stats > div")).toHaveCount(4);
+    await expect(showcase.locator("details")).toHaveCount(0);
+    await expect(showcase.locator(".ws-end button")).toHaveCount(0);
 
-    const externalLinks = detail.locator('a[target="_blank"]');
+    const externalLinks = showcase.locator('a[target="_blank"]');
     expect(await externalLinks.count()).toBeGreaterThan(0);
     await expect(externalLinks.first()).toHaveAttribute("rel", "noopener noreferrer");
 
-    const tocLinks = detail.locator(".case-toc a");
-    const tocCount = await tocLinks.count();
-    expect(tocCount).toBeGreaterThanOrEqual(3);
-    await expect(detail.locator(".case-article > section")).toHaveCount(tocCount);
-    await expect(tocLinks.first()).toHaveAttribute("aria-current", "location");
+    const themeButton = showcase.locator(".ws-theme-toggle");
+    const initialTheme = await showcase.getAttribute("data-theme");
+    await themeButton.click();
+    const toggledTheme = await showcase.getAttribute("data-theme");
+    expect(toggledTheme).not.toBe(initialTheme);
+    await page.reload();
+    await expect(page.locator(`.website-showcase#${id}`)).toHaveAttribute(
+      "data-theme",
+      toggledTheme ?? "",
+    );
 
-    await tocLinks.nth(1).click();
-    await expect(detail).toBeVisible();
-    const secondTarget = await tocLinks.nth(1).getAttribute("href");
-    expect(secondTarget).toMatch(/^#/);
-    await expect(page.locator(secondTarget ?? "")).toBeInViewport();
+    const steps = showcase.locator(".ws-steps a");
+    await expect(steps).toHaveCount(5);
+    const stepTarget = await steps.nth(2).getAttribute("href");
+    expect(stepTarget).toMatch(/^#/);
+    await steps.nth(2).click();
+    await expect(showcase).toBeVisible();
+    await expect(page.locator(stepTarget ?? "")).toBeInViewport();
 
-    const demoTrigger = detail.locator(".case-demo a");
-    if ((await demoTrigger.count()) > 0) {
-      const demoDetails = detail.locator(".case-demo details");
-      await expect(demoDetails).not.toHaveAttribute("open", "");
-      await demoTrigger.click();
-      await expect(demoDetails).toHaveAttribute("open", "");
-      await demoDetails.locator("summary").click();
-      await expect(demoDetails).not.toHaveAttribute("open", "");
-      await demoTrigger.click();
-      await expect(demoDetails).toHaveAttribute("open", "");
-    }
+    const firstShot = showcase.locator(".ws-shot").first();
+    await firstShot.click();
+    const dialog = showcase.locator("dialog.ws-gallery");
+    await expect(dialog).toBeVisible();
+    const counter = dialog.locator(".ws-gallery-count");
+    await expect(counter).toHaveText("1 / 7");
+    await page.keyboard.press("ArrowRight");
+    await expect(counter).toHaveText("2 / 7");
+    const zoomButton = dialog.locator("button[aria-pressed]");
+    await zoomButton.click();
+    await expect(zoomButton).toHaveAttribute("aria-pressed", "true");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
 
     const nextStrip = page.locator("a.case-next");
     await expect(nextStrip).toBeVisible();
     const nextHref = await nextStrip.getAttribute("href");
     expect(nextHref).toMatch(/^#/);
     await nextStrip.click();
-    await expect(page.locator(`.project-detail#${nextHref?.slice(1)}`)).toBeVisible();
 
-    await page.locator('.project-detail:visible .case-end a[href="#projetos"]').click();
+    const technicalStudy = page.locator(`.case-study#${nextHref?.slice(1)}`);
+    await expect(technicalStudy).toBeVisible();
+    await expect(technicalStudy.locator(".case-row button, .case-end button")).toHaveCount(0);
+    await expect(technicalStudy.locator(".case-overview dt")).toHaveCount(4);
+    await expect(technicalStudy.locator(".case-toc a").first()).toHaveAttribute(
+      "aria-current",
+      "location",
+    );
+
+    await technicalStudy.locator('.case-end a[href="#projetos"]').click();
     await expect(page.locator(".catalog-deck .card")).toHaveCount(3);
     await expect(page.locator("a.case-next")).toHaveCount(0);
 
-    const workLink = page.locator('.catalog-archive .card a[href^="./pratica.html#"]').first();
-    const workHref = await workLink.getAttribute("href");
-    expect(workHref).toBeTruthy();
-    await workLink.click();
-    await expect(page).toHaveURL(/\/pratica\.html#.+$/);
+    const archiveCaseLink = page.locator('.catalog-archive .card a[href^="#"]').first();
+    const archiveHref = await archiveCaseLink.getAttribute("href");
+    expect(archiveHref).toMatch(/^#/);
+    await archiveCaseLink.click();
+    await expect(page).toHaveURL(new RegExp(`/projetos-e-estudos\\.html${archiveHref}$`));
+    const workDetail = page.locator(`.project-detail#${archiveHref?.slice(1)}`);
+    await expect(workDetail).toBeVisible();
+    await workDetail.locator('a[href="#projetos"]').first().click();
+    await expect(page.locator(".catalog-archive .card").first()).toBeVisible();
   });
 
-  test("supports direct project, chapter, and anchor demo hash URLs without horizontal overflow", async ({
+  test("opens work case studies directly on projetos-e-estudos.html with keyboard provenance and protected external tabs", async ({
     page,
   }) => {
-    await page.goto("/projetos-e-estudos.html#bot-planner");
-    await expect(page.locator(".project-detail#bot-planner")).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    const hasOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
-    );
-    expect(hasOverflow).toBe(false);
+    await page.goto("/projetos-e-estudos.html#web");
+    const detail = page.locator(".project-detail#web");
+    await expect(detail).toBeVisible();
+    await expect(detail.locator(".case-overview dt")).toHaveCount(4);
+    await expect(detail.locator(".case-toc a").first()).toHaveAttribute("aria-current", "location");
 
-    await page.goto("/projetos-e-estudos.html#ancora");
-    await expect(page.locator(".project-detail#workstation")).toBeVisible();
-    await expect(page.locator("#ancora")).toHaveAttribute("open", "");
+    const disclosure = detail.locator("details.provenance").first();
+    await disclosure.locator("summary").focus();
+    await page.keyboard.press("Enter");
+    await expect(disclosure).toHaveAttribute("open", "");
+
+    await page.goto("/projetos-e-estudos.html#site-web");
+    const websiteCase = page.locator(".website-showcase#site-web");
+    await expect(websiteCase).toBeVisible();
+    await expect(websiteCase.locator(".ws-stats > div")).toHaveCount(4);
+    await expect(websiteCase.locator(".ws-stage .ws-shot")).toHaveCount(2);
+
+    const headlineBox = await websiteCase.locator(".ws-headline p").boundingBox();
+    const downBox = await websiteCase.locator("[data-ws-down]").boundingBox();
+    expect(headlineBox).not.toBeNull();
+    expect(downBox).not.toBeNull();
+    if (headlineBox && downBox) {
+      expect(headlineBox.y + headlineBox.height).toBeLessThanOrEqual(downBox.y);
+    }
+
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    const stage = websiteCase.locator("[data-ws-stage]");
+    await stage.scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, 120));
+    await expect
+      .poll(() =>
+        stage.evaluate((element) => Number.parseFloat(element.style.getPropertyValue("--a"))),
+      )
+      .not.toBe(0);
+
+    const breakSky = websiteCase.locator("[data-ws-break-sky]");
+    await expect(breakSky).toBeVisible();
+    await websiteCase.locator("[data-ws-break]").scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, 120));
+    await expect
+      .poll(() =>
+        breakSky.evaluate((element) => Number.parseFloat(element.style.getPropertyValue("--y"))),
+      )
+      .not.toBe(0);
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect
+      .poll(() =>
+        breakSky.evaluate((element) => Number.parseFloat(element.style.getPropertyValue("--y"))),
+      )
+      .toBe(0);
+
+    const link = websiteCase.locator('a[target="_blank"]').first();
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    const destination = await link.getAttribute("href");
+    const popupPromise = page.waitForEvent("popup");
+    await link.click();
+    const popup = await popupPromise;
+    await expect(popup).toHaveURL(destination ?? "");
+    await popup.close();
+  });
+
+  test("supports direct website and technical study hash URLs without horizontal overflow", async ({
+    page,
+  }) => {
+    for (const hash of [
+      "#workstation",
+      "#workstation-projetos",
+      "#bot-planner",
+      "#web",
+      "#site-web",
+      "#menu-salgados",
+    ]) {
+      await page.goto(`/projetos-e-estudos.html${hash}`);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+      const hasOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+      expect(hasOverflow, `overflow on ${hash}`).toBe(false);
+    }
   });
 });

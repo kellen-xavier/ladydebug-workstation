@@ -18,7 +18,7 @@ export function WorkflowPage() {
         </MarkdownContent>
       </article>
       <p className="page-note">
-        <a className="text-link" href={pageHref.pratica}>
+        <a className="text-link" href={pageHref.projetos}>
           Veja aplicações na prática →
         </a>
       </p>

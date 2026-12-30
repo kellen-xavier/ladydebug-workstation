@@ -46,8 +46,8 @@ test.describe("home page", () => {
     await expect(page).toHaveURL(/\/workflow\.html$/);
 
     await page.goto("/");
-    await page.locator('#focus-area a[href="./pratica.html"]').click();
-    await expect(page).toHaveURL(/\/pratica\.html$/);
+    await page.locator('#focus-area a[href="./projetos-e-estudos.html"]').click();
+    await expect(page).toHaveURL(/\/projetos-e-estudos\.html$/);
   });
 
   test("presents the about card with story beside the color portrait and opens career", async ({

@@ -116,7 +116,7 @@ export function CareerPage() {
               <ul className="case-links" aria-label={career.practiceLinkLabel}>
                 {entry.cases.map((id) => (
                   <li key={id}>
-                    <a href={`${pageHref.pratica}#${id}`}>{caseTitle(id)} →</a>
+                    <a href={`${pageHref.projetos}#${id}`}>{caseTitle(id)} →</a>
                   </li>
                 ))}
               </ul>

@@ -1,0 +1,144 @@
+/* Shared tokens, scoped resets, layout primitives, and reusable visual effects. */
+.website-showcase {
+    --ws-p: #9b3256;
+    --ws-base: #fffcfb;
+    --ws-band: #f7eff1;
+    --ws-card: #ffffff;
+    --ws-ink: #211720;
+    --ws-grey: #564d54;
+    --ws-line: rgba(52, 17, 36, 0.16);
+    --ws-glow: 158 46 91;
+    --ws-stage-bg: radial-gradient(circle at 40% 35%, #ffd2c4, #de93ab 60%, #905977);
+    --ws-glass-bg: rgba(9, 8, 11, 0.84);
+    --ws-glass-line: rgba(255, 255, 255, 0.16);
+    --ws-space: 112px;
+    --ws-gap: 24px;
+    background: var(--ws-base);
+    color: var(--ws-ink);
+    font-family: var(--font-body);
+}
+
+.website-showcase.is-dark {
+    --ws-p: #f6a5bc;
+    --ws-base: #000000;
+    --ws-band: #0a0a0a;
+    --ws-card: #111111;
+    --ws-ink: #faf9fa;
+    --ws-grey: #aaa9ae;
+    --ws-line: rgba(255, 255, 255, 0.14);
+    --ws-glow: 241 139 172;
+}
+
+/* Scoped minimal resets (foundation.css already sets button font/color/cursor). */
+.website-showcase :where(button) {
+    border: 0;
+    background: none;
+    padding: 0;
+}
+
+.website-showcase :where(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.website-showcase :where(em) {
+    font-style: normal;
+}
+
+/* Shared containers, section spacing, and anchor offsets. */
+.ws-wrap {
+    width: min(100%, 1024px);
+    margin: 0 auto;
+}
+
+.ws-band {
+    background: var(--ws-band);
+}
+
+:where(.ws-numbers, .ws-process, .ws-block, .ws-lead, .ws-credits) {
+    padding: var(--ws-space) var(--ws-gap);
+}
+
+:where(.ws-summary-band, .ws-block) {
+    scroll-margin-top: 84px;
+}
+
+/* Shared typography scale. */
+:where(.website-showcase) h2 {
+    margin: 0;
+    font: 800 clamp(2rem, 4.6vw, 3rem) / 1.02 var(--font-body);
+    letter-spacing: -0.05em;
+    color: var(--ws-ink);
+    text-wrap: balance;
+}
+
+.website-showcase small,
+.ws-credits h2 {
+    font: 700 12px / 20px var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--ws-p);
+}
+
+.website-showcase small {
+    display: block;
+    margin-bottom: 20px;
+}
+
+:where(.website-showcase figcaption, .ws-note) {
+    color: var(--ws-grey);
+    font-size: 13px;
+    margin: 16px 0 0;
+}
+
+/* Shared surfaces, interactive targets, and full-bleed atmospheric backdrops. */
+:where(.ws-summary, .ws-findings a, .ws-gallery) {
+    background: var(--ws-card);
+    border: 1px solid var(--ws-line);
+}
+
+:where(.ws-pill-link, .ws-theme-toggle, .ws-btn, .ws-text-link) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    text-decoration: none;
+}
+
+:where(.ws-cover, .ws-break, .ws-stage) {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+}
+
+:where(.ws-cover, .ws-break)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.ws-sky {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    z-index: -3;
+    transform: translateY(var(--y, 0%)) scale(var(--scale, 1.02));
+}
+
+:where(.ws-stage, .ws-panel) {
+    background: var(--ws-stage-bg);
+}
+
+.ws-shot {
+    display: block;
+    width: 100%;
+    box-shadow: 0 20px 54px rgba(32, 9, 27, 0.34);
+    border-radius: 12px;
+    cursor: zoom-in;
+    overflow: hidden;
+}

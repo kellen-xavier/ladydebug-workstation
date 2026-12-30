@@ -1,5 +1,11 @@
 import type { CSSProperties } from "react";
 import workstationPixel from "../../assets/workstation-pixel.webp";
+import { parseMarkdownImage } from "../website-showcase/markdownPrimitives";
+
+export type ProjectCover = {
+  src: string;
+  alt: string;
+};
 
 export type ProjectArtKind =
   | "workstation"
@@ -32,22 +38,39 @@ export function isProjectArtKind(value: string | undefined): value is ProjectArt
   return value !== undefined && validProjectArts.has(value);
 }
 
+export function parseProjectCover(raw: string | undefined): ProjectCover | undefined {
+  if (!raw) return undefined;
+  const image = parseMarkdownImage(raw);
+  return image ? { src: image.src, alt: image.alt } : undefined;
+}
+
 function YearBadge({ year }: { year?: string }) {
   return year ? <span className="project-year">{year}</span> : null;
 }
 
 export function ProjectArt({
-  kind,
+  kind = "skills",
+  cover,
   tint,
   year,
   alt = "",
 }: {
-  kind: ProjectArtKind;
+  kind?: ProjectArtKind;
+  cover?: ProjectCover;
   tint?: string;
   year?: string;
   alt?: string;
 }) {
   const style = tint ? ({ "--tint": tint } as CSSProperties) : undefined;
+
+  if (cover) {
+    return (
+      <div className="project-art project-art--cover" style={style}>
+        <img src={cover.src} alt={cover.alt || alt} loading="lazy" decoding="async" />
+        <YearBadge year={year} />
+      </div>
+    );
+  }
 
   if (kind === "workstation") {
     return (

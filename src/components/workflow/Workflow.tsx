@@ -34,7 +34,7 @@ export function parseWorkflow(source: string, intro: string) {
       description: fields.descricao ?? "",
       link:
         fields.link && fields.caso
-          ? { href: `${pageHref.pratica}#${fields.caso}`, label: fields.link }
+          ? { href: `${pageHref.projetos}#${fields.caso}`, label: fields.link }
           : undefined,
     };
   });

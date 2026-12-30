@@ -1,0 +1,161 @@
+/* Workflow steps section and long-form Workflow page. */
+#fluxo.workflow-section {
+    padding-block: clamp(56px, 7vw, 88px) clamp(64px, 8vw, 96px);
+    border-bottom: 1px solid var(--line);
+}
+
+#fluxo .section-head {
+    display: block;
+    max-width: 64ch;
+    margin-bottom: clamp(36px, 5vw, 60px);
+    text-align: left;
+}
+
+#fluxo h1 {
+    margin: 0 0 18px;
+    font: 400 clamp(2.8rem, 6vw, 5rem) / 1.04 var(--font-display);
+    letter-spacing: -0.04em;
+}
+
+#fluxo .workflow-cta {
+    margin-top: 22px;
+}
+
+.flow-intro {
+    max-width: 58ch;
+    font: 17px / 1.65 var(--font-body);
+    color: var(--muted);
+}
+
+.flow-intro p {
+    margin: 0;
+}
+
+.workflow-page {
+    width: 100%;
+    max-width: 72ch;
+    margin-inline: auto;
+    padding: clamp(64px, 8vw, 96px) 0 clamp(72px, 9vw, 112px);
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.workflow-page h2 {
+    margin: 0 0 clamp(28px, 4vw, 40px);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 4vw, 3.25rem);
+    line-height: 1.12;
+}
+
+.workflow-page h3 {
+    margin: clamp(40px, 5vw, 56px) 0 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font: 500 clamp(1.25rem, 2vw, 1.6rem) / 1.3 var(--font-body);
+}
+
+.workflow-page p {
+    margin: 0 0 20px;
+    max-width: 68ch;
+    line-height: 1.75;
+}
+
+.workflow-page ul {
+    padding-left: 24px;
+}
+
+.workflow-page li {
+    margin-bottom: 12px;
+}
+
+.workflow-page .contains-task-list {
+    padding: 0;
+    list-style: none;
+}
+
+.workflow-page input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.workflow-page blockquote {
+    margin: 24px 0;
+    padding: 16px;
+    border-left: 3px solid var(--link);
+    background: var(--soft);
+}
+
+.workflow-page blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+.workflow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(20px, 2.8vw, 36px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.workflow li {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--line);
+    text-align: left;
+}
+
+.step-icon {
+    display: block;
+    min-height: 30px;
+    margin-bottom: clamp(34px, 4vw, 52px);
+    color: var(--accent);
+    font: 26px / 1 var(--font-mono);
+}
+
+#fluxo .workflow :is(h2, h3) {
+    margin: 0 0 10px;
+    font: 500 clamp(1.2rem, 1.8vw, 1.45rem) / 1.25 var(--font-body);
+}
+
+.workflow p {
+    margin: 0;
+    color: var(--muted);
+    font: 15px / 1.6 var(--font-body);
+}
+
+.workflow .step-subtitle {
+    margin-bottom: 8px;
+    color: var(--ink);
+    font: 500 16px / 1.4 var(--font-body);
+}
+
+.flow-ref {
+    align-self: flex-start;
+    margin-top: 16px;
+    color: var(--accent);
+    font: 13px / 1.5 var(--font-body);
+}
+
+@media (max-width: 900px) {
+    .workflow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 32px;
+    }
+}
+
+@media (max-width: 560px) {
+    .workflow {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .step-icon {
+        margin-bottom: 22px;
+    }
+}

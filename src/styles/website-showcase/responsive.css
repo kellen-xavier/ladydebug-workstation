@@ -1,0 +1,178 @@
+/* Responsive breakpoints matching Section 6 of padrao-apresentar-websites-para-portfolio.md. */
+
+/* Tablet and narrow desktop (<= 850px). */
+@media (max-width: 850px) {
+    .website-showcase {
+        --ws-space: 80px;
+    }
+
+    .ws-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ws-columns {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .ws-summary dl {
+        grid-template-columns: 1fr;
+    }
+
+    .ws-stage {
+        height: 60vw;
+        min-height: 0;
+    }
+
+    .ws-devices {
+        width: 86%;
+    }
+}
+
+/* Split grids stack below 800px. */
+@media (max-width: 800px) {
+    .ws-credits-grid,
+    .ws-compare--equal {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .ws-compare {
+        gap: 16px;
+    }
+
+    .ws-findings a {
+        padding: 22px;
+    }
+
+    .ws-block :where(h3) {
+        margin-top: 36px;
+    }
+
+    .ws-timeline a,
+    .ws-timeline-entry {
+        grid-template-columns: 59px 1fr;
+        gap: 10px;
+    }
+}
+
+/* Compact mobile layout and vertical stepper (<= 650px). */
+@media (max-width: 650px) {
+    .website-showcase {
+        --ws-space: 64px;
+        --ws-gap: 20px;
+    }
+
+    .ws-topbar {
+        inset: 16px 12px auto;
+    }
+
+    .ws-headline p,
+    .ws-block p {
+        font-size: 16px;
+    }
+
+    .ws-headline small,
+    .website-showcase small {
+        font-size: 11px;
+        letter-spacing: 0.18em;
+    }
+
+    .ws-summary {
+        padding: 18px;
+    }
+
+    .ws-summary dl div {
+        grid-template-columns: 1fr;
+        gap: 3px;
+    }
+
+    .ws-stats {
+        gap: 30px 14px;
+    }
+
+    .ws-stats b {
+        font-size: 46px;
+    }
+
+    .ws-process {
+        padding-block: 60px;
+    }
+
+    .ws-steps {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 32px auto 0;
+        width: max-content;
+    }
+
+    .ws-steps a {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .ws-steps a::before {
+        margin: 0;
+        width: 36px;
+        height: 36px;
+    }
+
+    .ws-steps a:not(:last-child)::after {
+        width: 1px;
+        height: 12px;
+        left: 18px;
+        top: 38px;
+    }
+
+    .ws-panel {
+        padding: 4%;
+    }
+
+    .ws-shot {
+        border-radius: 5px;
+    }
+
+    .ws-shot--mobile {
+        border-width: 1px;
+    }
+
+    .ws-down::after {
+        height: 24px;
+    }
+
+    .ws-cover .ws-sky {
+        object-position: 34% center;
+    }
+}
+
+/* Small phones: stacked comparisons and tighter reading scale (<= 600px). */
+@media (max-width: 600px) {
+    .ws-compare {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+
+    .ws-compare .ws-shot--cards {
+        width: 60%;
+        margin: 0 auto;
+    }
+
+    .ws-compare figcaption {
+        text-align: center;
+    }
+
+    .ws-findings p,
+    .ws-role p {
+        font-size: 14px;
+    }
+
+    .ws-block blockquote {
+        margin: 40px auto;
+        padding-left: 18px;
+    }
+
+    .ws-block h2 {
+        font-size: clamp(1.625rem, 7.5vw, 2.125rem);
+    }
+}

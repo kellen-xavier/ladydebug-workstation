@@ -1,3 +1,4 @@
+/* Design tokens, base element defaults, accessibility landmarks, and page container. */
 :root {
     color-scheme: light;
     --paper: #faf6ef;
@@ -44,6 +45,16 @@ body {
     color: var(--ink);
     background: var(--paper);
     font: 16px / 1.65 var(--font-body);
+}
+
+main {
+    padding: 0;
+}
+
+h2 {
+    font: 400 clamp(2rem, 4vw, 3.4rem) / 1.1 var(--font-display);
+    letter-spacing: -0.04em;
+    margin: 0;
 }
 
 a,
@@ -121,64 +132,6 @@ summary:focus-visible {
     border-color: var(--accent);
 }
 
-@media (max-width: 1280px) {
-    .back-to-top {
-        bottom: 88px;
-    }
-}
-
-header {
-    display: block;
-    padding: 0;
-    background: transparent;
-    border-bottom: 1px solid var(--line);
-}
-
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: rgba(250, 246, 239, 0.96);
-    backdrop-filter: blur(10px);
-}
-
-.header-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    min-height: clamp(72px, 4.4vw, 88px);
-    padding-block: 10px;
-}
-
-.reading-progress {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    height: 2px;
-    width: 0;
-    background: var(--accent-decor);
-    pointer-events: none;
-}
-
-.brand {
-    white-space: nowrap;
-    font: 800 clamp(1.3rem, 1.55vw, 1.9rem) / 1 var(--font-body);
-    letter-spacing: -0.055em;
-    text-transform: uppercase;
-    color: var(--ink);
-    text-decoration: none;
-}
-
-.brand:hover {
-    color: var(--ink);
-    text-decoration: none;
-}
-
-.brand span {
-    color: var(--accent);
-}
-
 .back-link {
     display: inline-flex;
     align-items: center;
@@ -195,13 +148,14 @@ header {
     text-decoration: underline;
 }
 
-nav {
-    display: flex;
-    align-items: center;
-    gap: 10px 26px;
-    flex-wrap: wrap;
+@media (max-width: 1280px) {
+    .back-to-top {
+        bottom: 88px;
+    }
 }
 
-main {
-    padding: 0;
+@media (max-width: 640px) {
+    .wrap {
+        width: calc(100% - 32px);
+    }
 }

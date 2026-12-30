@@ -6,7 +6,6 @@ import { LabPage } from "./components/lab/LabPage";
 import { SetupPage } from "./components/lab/SetupPage";
 import { ToolsPage } from "./components/lab/ToolsPage";
 import { UnderDevelopmentPage } from "./components/lab/UnderDevelopmentPage";
-import { PracticePage } from "./components/practice/PracticePage";
 import { ProjectsAndStudiesPage } from "./components/projects/ProjectsAndStudiesPage";
 import { ResumePage } from "./components/resume/ResumePage";
 import { WorkflowPage } from "./components/workflow/WorkflowPage";
@@ -61,16 +60,6 @@ export const pages = [
     component: CareerPage,
     componentName: "CareerPage",
     componentPath: "career/CareerPage",
-  },
-  {
-    slug: "pratica",
-    path: "/pratica.html",
-    title: "Trabalhos — Ladydebug",
-    description:
-      "Casos de contribuição em desenvolvimento, automação de testes e documentação, com evidências e limites.",
-    component: PracticePage,
-    componentName: "PracticePage",
-    componentPath: "practice/PracticePage",
   },
   {
     slug: "projetos-e-estudos",

@@ -77,7 +77,7 @@ test.describe("primary navigation", () => {
 
   test("returns to the start of the home page through the header brand link", async ({ page }) => {
     for (const [source, link] of [
-      ["/pratica.html", "header a.brand"],
+      ["/projetos-e-estudos.html", "header a.brand"],
       ["/index.html#sobre", "header a.brand"],
       ["/resumo.html", "header a.brand"],
     ] as const) {

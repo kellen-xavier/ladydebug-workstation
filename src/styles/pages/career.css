@@ -1,0 +1,154 @@
+/* Trajetória (career timeline) page styles. */
+.career-page-head .section-intro {
+    max-width: none;
+    margin: 0;
+    text-align: left;
+}
+
+.career-highlight {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 18px 32px;
+    margin-bottom: 40px;
+    padding: 22px 24px;
+    background: var(--surface-consulting);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.career-highlight--full {
+    grid-template-columns: 1fr;
+}
+
+.career-highlight h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.career-highlight p:not(.eyebrow) {
+    max-width: none;
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.career-highlight ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.career-highlight li {
+    padding: 8px 0;
+    border-top: 1px dotted var(--line);
+    font-size: 14px;
+}
+
+.career-highlight li::before {
+    content: "✦ ";
+    color: var(--link);
+}
+
+.timeline {
+    list-style: none;
+    margin: 0 0 0 8px;
+    padding: 0;
+    border-left: 2px solid var(--line);
+}
+
+.timeline > li {
+    position: relative;
+    padding: 0 0 32px 28px;
+}
+
+.timeline > li::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 6px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+}
+
+.timeline > li.is-current::before,
+.timeline > li.is-education::before {
+    background: var(--rose);
+}
+
+.timeline-period {
+    margin: 0 0 2px;
+    font: 13px / 1.5 var(--font-mono);
+    color: var(--link);
+}
+
+.timeline h3 {
+    margin: 0;
+    font: 700 1.25rem / 1.25 var(--font-body);
+}
+
+.timeline-org {
+    margin: 2px 0 8px;
+    font: 14px / 1.5 var(--font-mono);
+    color: var(--muted);
+}
+
+.timeline-text {
+    margin: 0;
+    max-width: 70ch;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.case-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 0;
+    padding: 0;
+}
+
+.case-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--ink);
+    font: 12px / 1.5 var(--font-mono);
+    text-decoration: none;
+}
+
+.case-links a:hover {
+    background: var(--rose);
+    border-color: var(--accent);
+    text-decoration: none;
+}
+
+.career-before {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 12px 32px;
+    margin-bottom: 24px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--line);
+}
+
+.career-before h2 {
+    font-size: 22px;
+}
+
+.career-before p:not(.eyebrow) {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+@media (max-width: 780px) {
+    .career-before {
+        grid-template-columns: 1fr;
+    }
+}

@@ -65,17 +65,21 @@ function documentHtml(page: Pick<Page, "title" | "description">, entrySrc: strin
 
 function clientEntry(componentName: string, componentPath: string, src: string): string {
   return `import "${src}/styles/foundation.css";
+import "${src}/styles/layout/header.css";
+import "${src}/styles/layout/footer.css";
+import "${src}/styles/shared/primitives.css";
+import "${src}/styles/shared/surfaces.css";
+import "${src}/styles/shared/project-art.css";
+import "${src}/styles/animations/transitions.css";
+import "${src}/styles/animations/click-spark.css";
 import "${src}/styles/home.css";
-import "${src}/styles/workflow.css";
-import "${src}/styles/theme.css";
-import "${src}/styles/sections.css";
-import "${src}/styles/internal-pages.css";
-import "${src}/styles/responsive.css";
-import "${src}/styles/editorial-layout.css";
-import "${src}/styles/contact.css";
-import "${src}/styles/work-gallery.css";
+import "${src}/styles/pages/catalog.css";
+import "${src}/styles/pages/career.css";
+import "${src}/styles/pages/lab.css";
+import "${src}/styles/pages/workflow.css";
+import "${src}/styles/pages/contact.css";
 import "${src}/styles/case-study.css";
-import "${src}/styles/click-spark.css";
+import "${src}/styles/website-showcase.css";
 import "${src}/styles/resume.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

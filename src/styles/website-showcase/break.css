@@ -1,0 +1,65 @@
+/* Full-bleed transition break between chapters with parallax background and optional photo strip. */
+.ws-break {
+    min-height: 50svh;
+    background: #160f18;
+    color: #ffffff;
+    text-align: center;
+    padding: 56px var(--ws-gap);
+}
+
+.ws-break .ws-sky {
+    height: 145%;
+    top: -22%;
+    object-position: 50% 76%;
+}
+
+.ws-break--with-photos .ws-sky {
+    filter: blur(8px) brightness(0.45);
+    scale: 1.08;
+}
+
+.ws-sky--ambient {
+    background:
+        radial-gradient(circle at 22% 28%, rgba(246, 165, 188, 0.3), transparent 48%),
+        radial-gradient(circle at 78% 74%, rgba(155, 50, 86, 0.38), transparent 52%),
+        linear-gradient(135deg, #1b1020 0%, #2b152a 52%, #130b16 100%);
+}
+
+.ws-break::before {
+    background: rgba(16, 7, 22, 0.54);
+}
+
+.ws-break-inner {
+    width: min(100%, 1024px);
+    display: grid;
+    gap: 32px;
+    justify-items: center;
+    transform: translateY(var(--break-content-y, 0px));
+}
+
+.ws-break strong {
+    font: 800 clamp(2rem, 5vw, 4.25rem) / 1.05 var(--font-body);
+    letter-spacing: -0.05em;
+    max-width: 18ch;
+}
+
+.ws-break-photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.ws-break-photos figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.ws-break-photos .ws-shot {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.ws-break-photos figcaption {
+    color: #f3edf1;
+    margin-top: 10px;
+}
