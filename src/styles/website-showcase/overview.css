@@ -1,0 +1,199 @@
+/* Overview card, scope numbers, device stage, first-person lead, and process stepper. */
+.ws-summary-band {
+    padding: 8px var(--ws-gap) 40px;
+}
+
+.ws-summary {
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: 16px;
+    padding: 20px 32px;
+}
+
+.ws-summary small {
+    font-size: 10px;
+    margin-bottom: 14px;
+}
+
+.ws-summary dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 32px;
+    margin: 0;
+}
+
+.ws-summary :where(dl) div {
+    display: flex;
+    gap: 10px;
+}
+
+.ws-summary dt {
+    font: 700 10px / 20px var(--font-body);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ws-grey);
+    white-space: nowrap;
+}
+
+.ws-summary dd {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ws-ink);
+}
+
+/* Scope numbers. */
+.ws-numbers,
+.ws-process {
+    text-align: center;
+}
+
+.ws-numbers {
+    background:
+        radial-gradient(ellipse at 50% 42%, rgb(var(--ws-glow) / 0.06), transparent 54%),
+        var(--ws-band);
+}
+
+.ws-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 1056px;
+    margin: 56px auto 0;
+    gap: 48px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ws-ink);
+}
+
+.ws-stats b,
+.ws-stats span {
+    display: block;
+}
+
+.ws-stats b {
+    font-size: 60px;
+    line-height: 1;
+    letter-spacing: -0.055em;
+    margin-bottom: 10px;
+    background: linear-gradient(var(--ws-ink) 20%, var(--ws-grey));
+    background-clip: text;
+    color: transparent;
+}
+
+.ws-stats span {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ws-grey);
+}
+
+/* Desktop + mobile device showcase stage. */
+.ws-stage {
+    margin: 0;
+    height: 60svh;
+    min-height: 360px;
+}
+
+.ws-devices {
+    width: min(76%, 85svh);
+    position: relative;
+}
+
+.ws-shot--home {
+    width: 89%;
+    transform: translateY(var(--a, 0%));
+}
+
+.ws-shot--mobile {
+    position: absolute;
+    width: 20%;
+    bottom: -3%;
+    right: 0;
+    border: 3px solid #342837;
+    border-radius: 12% / 6%;
+    transform: translateY(var(--b, 0%));
+}
+
+/* First-person opening lead. */
+.ws-lead-item {
+    max-width: 768px;
+    margin: 0 auto;
+}
+
+.ws-lead-item + .ws-lead-item {
+    margin-top: 32px;
+}
+
+.ws-lead-item p {
+    margin: 0;
+    max-width: none;
+    font-size: clamp(1.3125rem, 2.4vw, 1.75rem);
+    line-height: 1.7;
+    letter-spacing: -0.025em;
+    color: var(--ws-ink);
+}
+
+.ws-lead-item em {
+    color: var(--ws-p);
+}
+
+/* Process steps navigation. */
+.ws-process {
+    padding-block: 96px;
+}
+
+.ws-process h2 {
+    font-size: 30px;
+    line-height: 36px;
+}
+
+.ws-steps {
+    display: grid;
+    max-width: 896px;
+    margin: 64px auto 0;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0;
+    counter-reset: ws-step;
+}
+
+.ws-steps a {
+    position: relative;
+    counter-increment: ws-step;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ws-ink);
+    text-decoration: none;
+}
+
+.ws-steps a::before {
+    content: counter(ws-step, decimal-leading-zero);
+    display: grid;
+    place-items: center;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--ws-p);
+    color: var(--ws-p);
+    background: var(--ws-band);
+}
+
+.ws-steps a:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 22px;
+    width: calc(100% - 46px);
+    left: calc(50% + 23px);
+    height: 1px;
+    background: var(--ws-line);
+}
+
+.ws-steps a:hover {
+    color: var(--ws-p);
+    text-decoration: none;
+}
+
+.ws-steps a:hover::before {
+    background: var(--ws-p);
+    color: var(--ws-base);
+}

@@ -1,0 +1,57 @@
+/* Print layout for technical case studies. */
+@media print {
+    .site-header,
+    .case-row,
+    .case-toc,
+    .case-actions,
+    .case-end,
+    .case-next,
+    .site-footer,
+    .back-to-top,
+    .snowfall {
+        display: none;
+    }
+
+    body {
+        background: #ffffff;
+        color: #111111;
+        font-size: 11pt;
+    }
+
+    .wrap {
+        width: 100%;
+        max-width: none;
+    }
+
+    .case-hero {
+        grid-template-columns: minmax(0, 1fr) 40%;
+    }
+
+    .case-study h1 {
+        font-size: 32pt;
+    }
+
+    .case-story {
+        display: block;
+        margin: 28px 0;
+    }
+
+    .case-metrics,
+    .case-flow-box,
+    .case-demo {
+        background: #ffffff;
+        color: #111111;
+        border: 1px solid #cccccc;
+    }
+
+    .case-study h2,
+    .case-study h3 {
+        break-after: avoid;
+    }
+
+    .case-demo,
+    .case-metrics,
+    .case-article details {
+        break-inside: avoid;
+    }
+}

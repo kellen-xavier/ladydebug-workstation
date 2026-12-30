@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Work } from "../src/components/practice/Work";
+import { ProjectsAndStudiesPage } from "../src/components/projects/ProjectsAndStudiesPage";
 import { parseWorkflow, Workflow, workflow } from "../src/components/workflow/Workflow";
 import { workCases } from "../src/content/trabalhos";
 
 describe("content-driven portfolio sections", () => {
-  test("renders a newly registered Markdown work report without changing the layout", () => {
+  test("renders a newly registered Markdown work report inside the unified projects page", () => {
     workCases.push({
       id: "new-work",
       stack: "TypeScript",
@@ -14,10 +14,9 @@ describe("content-driven portfolio sections", () => {
       content: "# New work\n\nAn **editable** report.\n\n## References\n\nSource document.",
     });
     try {
-      const html = renderToStaticMarkup(<Work />);
+      const html = renderToStaticMarkup(<ProjectsAndStudiesPage />);
       expect(html).toContain('id="new-work"');
-      expect(html).toContain('href="#new-work"');
-      expect(html).toContain('class="work-item"');
+      expect(html).toContain('href="#projetos"');
       expect(html).toContain("<strong>");
       expect(html).toMatch(/<details class="provenance">\s*<summary>[^<]+<\/summary>/);
     } finally {
@@ -36,7 +35,7 @@ describe("content-driven portfolio sections", () => {
     });
     expect(parsed.steps[0]?.link).toBeUndefined();
     expect(parsed.steps[1]?.link).toEqual({
-      href: "./pratica.html#backend",
+      href: "./projetos-e-estudos.html#backend",
       label: "Inspect the case",
     });
   });

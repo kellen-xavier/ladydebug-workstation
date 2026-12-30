@@ -1,0 +1,9 @@
+/* Standardized Website / Admin UI & UX Showcase layout (padrao-apresentar-websites-para-portfolio.md) */
+@import "./website-showcase/tokens.css";
+@import "./website-showcase/cover.css";
+@import "./website-showcase/overview.css";
+@import "./website-showcase/chapters.css";
+@import "./website-showcase/credits.css";
+@import "./website-showcase/gallery.css";
+@import "./website-showcase/motion.css";
+@import "./website-showcase/responsive.css";

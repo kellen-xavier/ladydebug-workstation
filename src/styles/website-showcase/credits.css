@@ -1,0 +1,104 @@
+/* Credits, roles, milestone timeline, and ending action strip. */
+.ws-credits {
+    border-top: 1px solid var(--ws-line);
+}
+
+.ws-credits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+}
+
+.ws-credits h2 {
+    margin: 0 0 26px;
+}
+
+.ws-role + .ws-role {
+    margin-top: 24px;
+}
+
+.ws-role h3 {
+    margin: 0;
+    color: var(--ws-p);
+    font: 700 14px / 1.5 var(--font-body);
+}
+
+.ws-role p {
+    margin: 4px 0 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ws-grey);
+    max-width: none;
+}
+
+.ws-timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ws-timeline li + li {
+    border-top: 1px solid var(--ws-line);
+}
+
+.ws-timeline a,
+.ws-timeline-entry {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    font-size: 14px;
+    color: var(--ws-grey);
+    text-decoration: none;
+}
+
+.ws-timeline a:hover {
+    color: var(--ws-ink);
+    text-decoration: none;
+}
+
+.ws-timeline time {
+    font: 600 13px / 1.75 var(--font-mono);
+    color: var(--ws-p);
+}
+
+/* Ending strip. */
+.ws-end {
+    text-align: center;
+    width: min(850px, 90%);
+    margin: 0 auto;
+    padding-bottom: var(--ws-space);
+}
+
+.ws-end-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 56px 0;
+    border-block: 2px dashed var(--ws-line);
+}
+
+.ws-end-meta {
+    max-width: none;
+    font-size: 14px;
+    color: var(--ws-grey);
+    margin: 40px auto 26px;
+}
+
+.ws-btn {
+    padding: 10px 24px;
+    border: 1px solid var(--ws-line);
+    border-radius: 28px;
+    font: 700 14px / 1.2 var(--font-body);
+    color: var(--ws-ink);
+    background: var(--ws-card);
+}
+
+.ws-btn--primary,
+.ws-btn:hover {
+    background: var(--ws-p);
+    border-color: var(--ws-p);
+    color: var(--ws-base);
+    text-decoration: none;
+}

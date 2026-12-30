@@ -71,7 +71,7 @@ export function FocusArea() {
         <a className="more-link" href={pageHref.workflow}>
           {focusArea.workflowLink.replace(/\s*→$/, "")}
         </a>
-        <a className="more-link" href={pageHref.pratica}>
+        <a className="more-link" href={pageHref.projetos}>
           {focusArea.workLink.replace(/\s*→$/, "")}
         </a>
       </div>

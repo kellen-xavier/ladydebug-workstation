@@ -1,0 +1,173 @@
+/* LadyDebug Lab hub, Setup, Ferramentas, and Under Development placeholder pages. */
+@import "../shared/mini-window.css";
+
+.lab-page {
+    padding-bottom: clamp(56px, 7vw, 88px);
+}
+
+.lab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.lab-grid .card:hover,
+.lab-grid .card:focus-within {
+    background-color: var(--rose);
+}
+
+/* Setup */
+.setup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 18px;
+}
+
+.setup-grid .panel h2 {
+    font-size: 22px;
+}
+
+.spec-list {
+    margin: 0;
+}
+
+.spec-list div {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px dotted var(--line);
+}
+
+.spec-list dt,
+.tool-category {
+    font: 12px / 1.5 var(--font-mono);
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.spec-list dd {
+    margin: 0;
+    font-size: 15px;
+}
+
+/* Ferramentas */
+.tool-list {
+    list-style: none;
+    margin: 0 0 40px;
+    padding: 0;
+    border-top: 1px solid var(--line);
+}
+
+.tool {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 10px 24px;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px dashed var(--line);
+}
+
+/* biome-ignore lint/style/noDescendingSpecificity: targets a different, non-overlapping subtree than .setup-grid .panel h2 */
+.tool h2 {
+    margin: 2px 0 4px;
+    font-size: 22px;
+}
+
+.tool p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.tool-install {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+}
+
+.install {
+    display: flex;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--ink);
+}
+
+.install code {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--on-ink);
+    font: 13px / 1.5 var(--font-mono);
+}
+
+.copy-button {
+    min-width: 78px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-left: 1px solid var(--muted);
+    background: var(--ink);
+    color: var(--rose);
+    font: 13px var(--font-mono);
+    cursor: pointer;
+}
+
+.copy-button:hover {
+    color: #ffffff;
+}
+
+/* Games / under development */
+#root:has(.under-development) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+}
+
+#root:has(.under-development) main {
+    display: grid;
+    flex: 1;
+}
+
+.under-development {
+    display: grid;
+    place-items: center;
+    min-height: 60svh;
+    padding-block: clamp(56px, 10vw, 120px);
+    text-align: center;
+}
+
+.under-development h1 {
+    margin: 0;
+    font: 400 clamp(2.5rem, 6vw, 4.8rem) / 1.05 var(--font-display);
+}
+
+@media (max-width: 960px) {
+    .lab-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .lab-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .install {
+        flex-direction: column;
+    }
+
+    .install .copy-button {
+        width: 100%;
+        border-left: 0;
+        border-top: 1px solid var(--muted);
+    }
+}

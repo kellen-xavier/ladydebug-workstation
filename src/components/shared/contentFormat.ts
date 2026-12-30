@@ -17,6 +17,31 @@ export function frontmatter(source: string): { meta: Record<string, string>; bod
 
 export type Section = { heading: string; lines: string[] };
 
+export type MarkdownSection = { heading: string; body: string };
+
+/** Splits the body into "## heading" sections preserving raw Markdown body outside fenced code blocks. */
+export function markdownSections(body: string): MarkdownSection[] {
+  const result: { heading: string; rawLines: string[] }[] = [];
+  let inFence = false;
+
+  for (const raw of body.split("\n")) {
+    if (/^```/.test(raw.trim())) {
+      inFence = !inFence;
+    }
+    const heading = !inFence ? raw.match(/^##\s+(.+?)\s*$/) : null;
+    if (heading?.[1]) {
+      result.push({ heading: heading[1], rawLines: [] });
+      continue;
+    }
+    result.at(-1)?.rawLines.push(raw);
+  }
+
+  return result.map(({ heading, rawLines }) => ({
+    heading,
+    body: rawLines.join("\n").trim(),
+  }));
+}
+
 /** Groups the body into "## heading" sections, each collecting its "- " lines. */
 export function sections(body: string): Section[] {
   const result: Section[] = [];

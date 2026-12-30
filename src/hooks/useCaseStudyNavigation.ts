@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { resolveStudyHash } from "../components/case-study/caseStudyModel";
-import type { CaseStudyData } from "../components/case-study/caseStudyTypes";
+import { type PortfolioStudy, resolveStudyHash } from "../components/case-study/caseStudyModel";
 
 /** Reveals an anchor target inside an active case study, opening it if it is a <details>. */
 export function revealCaseTarget(targetId: string): void {
@@ -20,7 +19,7 @@ export function revealCaseTarget(targetId: string): void {
 
 /** Syncs the open case study with URL hash navigation across catalog and detail views. */
 export function useCaseStudySelection(
-  getStudies: () => readonly CaseStudyData[],
+  getStudies: () => readonly PortfolioStudy[],
   prefixes: readonly string[],
   options: {
     enabled?: boolean;

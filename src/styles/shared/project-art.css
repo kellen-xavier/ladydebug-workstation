@@ -1,0 +1,133 @@
+/* Shared ProjectArt illustrations and unified rose color reveal across Home, Catalog, and Case Study. */
+.project-art {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.6;
+    width: 100%;
+    overflow: hidden;
+    background: radial-gradient(var(--surface-card), #e6d7cd);
+}
+
+.project-art--workstation img {
+    width: 85%;
+    height: auto;
+    filter: grayscale(1) contrast(1.14);
+    mask-image: radial-gradient(ellipse, #000000 50%, transparent 78%);
+}
+
+.project-art svg {
+    width: 58%;
+    height: auto;
+    filter: drop-shadow(0 9px 6px rgba(44, 36, 35, 0.16));
+}
+
+.project-art--tinted {
+    background: linear-gradient(
+        var(--tint, #e6d7cd) 42%,
+        color-mix(in srgb, var(--tint, #e6d7cd), #2c2423 24%)
+    );
+}
+
+.project-art--tinted svg {
+    width: 68%;
+    height: auto;
+}
+
+.project-art--bot {
+    background: linear-gradient(#ebe3dc 45%, #d6c8be);
+}
+
+.project-art--bot .bot-body {
+    fill: #2c2423;
+}
+
+.project-art--bot .bot-frame {
+    fill: #4a3f3e;
+}
+
+.project-art--bot .bot-screen {
+    fill: #1d1717;
+}
+
+.project-art--bot .bot-eyes,
+.project-art--bot .bot-smile {
+    fill: none;
+    stroke: #faf6ef;
+    stroke-linecap: round;
+}
+
+.project-art--book {
+    background: linear-gradient(#e5d9d0 40%, #cfc0b6);
+}
+
+.project-art--book .book-shadow,
+.project-art--book .book-title,
+.project-art--book .book-subtitle {
+    fill: #2c2423;
+}
+
+.project-art--book .book-page-back {
+    fill: #b8aba3;
+}
+
+.project-art--book .book-page-front {
+    fill: #faf6ef;
+}
+
+.project-art--book .book-cover {
+    fill: #dcd2cb;
+}
+
+.project-art--book .book-spine {
+    fill: #9c8e86;
+}
+
+.project-art--book .book-lines {
+    fill: none;
+    stroke: #625451;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Unified color palette reused by Home card hover, Featured Catalog, and Case Study hero. */
+:is(.catalog-deck, .case-hero-media) .project-art--bot {
+    background: linear-gradient(#f6dce2 43%, #c9a1b0);
+}
+
+:is(.catalog-deck, .case-hero-media) .project-art--book {
+    background: linear-gradient(#e7cfd7 44%, #be9ba9);
+}
+
+:is(.deck-card:is(:hover, :focus-within), .catalog-deck, .case-hero-media)
+    .project-art--bot
+    .bot-body,
+:is(.deck-card:is(:hover, :focus-within), .catalog-deck, .case-hero-media)
+    .project-art--book
+    .book-spine {
+    fill: #8f3a57;
+}
+
+:is(.deck-card:is(:hover, :focus-within), .catalog-deck, .case-hero-media)
+    .project-art--bot
+    .bot-frame {
+    fill: #ef99ae;
+}
+
+:is(.deck-card:is(:hover, :focus-within), .catalog-deck, .case-hero-media)
+    .project-art--bot
+    :is(.bot-eyes, .bot-smile) {
+    stroke: #ffbad0;
+}
+
+:is(.deck-card:is(:hover, :focus-within), .catalog-deck, .case-hero-media)
+    .project-art--book
+    .book-cover {
+    fill: #f2dce0;
+}
+
+:is(.deck-card:is(:hover, :focus-within), .catalog-deck, .case-hero-media)
+    .project-art--book
+    .book-lines {
+    stroke: #8f3a57;
+}

@@ -98,6 +98,7 @@ export type CaseStudyChapter = CaseChapter & {
 };
 
 export type CaseStudyData = {
+  template?: "case-study";
   id: string;
   backHref: string;
   backLabel: string;

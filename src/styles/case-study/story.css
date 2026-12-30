@@ -1,0 +1,121 @@
+/* Story layout, sticky table of contents, and article prose typography. */
+.case-story {
+    display: grid;
+    grid-template-columns: 24% minmax(0, 1fr);
+    gap: 7%;
+    margin: 84px auto;
+    align-items: start;
+}
+
+.case-toc {
+    position: sticky;
+    top: 108px;
+    display: grid;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.case-toc b {
+    margin-bottom: 6px;
+    color: var(--ink);
+}
+
+.case-toc a {
+    display: flex;
+    gap: 12px;
+    border-left: 2px solid var(--line);
+    padding: 4px 15px;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.case-toc a:hover,
+.case-toc a[aria-current="location"] {
+    border-color: var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.case-toc a[aria-current="location"] {
+    font-weight: 700;
+}
+
+.case-article {
+    min-width: 0;
+    max-width: 740px;
+}
+
+.case-article > section {
+    scroll-margin-top: 96px;
+}
+
+.case-article > section + section {
+    border-top: 1px solid var(--line);
+    margin-top: 56px;
+    padding-top: 48px;
+}
+
+.case-article > :where(section) > small {
+    display: block;
+}
+
+.case-article h2 {
+    margin: 14px 0 22px;
+    font: 700 clamp(1.75rem, 3vw, 2.45rem) / 1.16 var(--font-body);
+    letter-spacing: -0.045em;
+    color: var(--ink);
+}
+
+.case-article h3 {
+    margin: 24px 0 10px;
+    font: 700 1.12rem / 1.3 var(--font-body);
+    color: var(--ink);
+}
+
+.case-article p,
+.case-article li {
+    color: var(--muted);
+    line-height: 1.68;
+    overflow-wrap: anywhere;
+}
+
+.case-article p {
+    margin: 0;
+}
+
+.case-article :where(p) + p {
+    margin-top: 16px;
+}
+
+.case-article ul {
+    margin: 14px 0 0;
+    padding-left: 20px;
+}
+
+.case-article :where(li) + li {
+    margin-top: 8px;
+}
+
+.case-article a {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.case-article code {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--rose);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+}
+
+.case-article .case-limit {
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    background: var(--surface-card);
+}

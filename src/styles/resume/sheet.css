@@ -1,0 +1,167 @@
+/* Editorial A4 résumé canvas and typography. */
+.resume-main {
+    padding: 0;
+}
+
+.resume-shell {
+    --resume-pink: #ef99ae;
+    --resume-rose: #963659;
+    --resume-bg: #111011;
+    --resume-font:
+        Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    min-height: calc(100svh - 140px);
+    padding: 48px 0 96px;
+    background: var(--resume-bg);
+    color: #333138;
+    font: 13px / 1.55 var(--resume-font);
+}
+
+.resume-shell.is-light {
+    --resume-bg: #faf7ef;
+    --resume-pink: #f5a7b9;
+}
+
+.resume-shell a,
+.resume-shell button {
+    color: inherit;
+    text-decoration: none;
+}
+
+.resume-shell button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    background: none;
+    padding: 0;
+}
+
+.resume-shell :is(a, button):focus-visible {
+    outline: 3px solid #3987da;
+    outline-offset: 3px;
+}
+
+.resume-shell svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.resume-sheet {
+    width: min(720px, 94%);
+    padding: 51px 54px 56px;
+    margin: auto;
+    background: #ffffff;
+    border-radius: 3px;
+    box-shadow: 0 3px 24px rgba(0, 0, 0, 0.14);
+}
+
+.resume-sheet-header {
+    text-align: center;
+    border-bottom: 2px solid var(--resume-rose);
+    padding-bottom: 21px;
+    color: #5b5660;
+}
+
+.resume-sheet h1 {
+    font: 700 42px / 1.08 var(--resume-font);
+    letter-spacing: -2.2px;
+    color: #141315;
+    margin: 0 0 6px;
+    text-transform: uppercase;
+}
+
+.resume-role {
+    font-size: 13px;
+    color: #5b5660;
+}
+
+.resume-sheet address {
+    font-style: normal;
+    font-size: 11px;
+    margin-top: 7px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.resume-sheet a {
+    color: var(--resume-rose);
+    min-height: auto;
+    padding-block: 0;
+}
+
+.resume-sheet a:hover {
+    color: var(--resume-rose);
+    text-decoration: underline;
+}
+
+.resume-sheet h2 {
+    font: 700 10px / 1.4 var(--resume-font);
+    letter-spacing: 2.6px;
+    color: var(--resume-rose);
+    text-transform: uppercase;
+    margin: 30px 0 14px;
+    border-bottom: 1px solid #eee9eb;
+    padding-bottom: 5px;
+    scroll-margin-top: 90px;
+}
+
+.resume-sheet p {
+    margin: 6px 0;
+    max-width: none;
+}
+
+.resume-sheet b,
+.resume-sheet h3 {
+    color: #19171b;
+}
+
+.resume-entry + .resume-entry {
+    margin-top: 23px;
+}
+
+.resume-sheet h3 {
+    font: 700 13.5px / 1.35 var(--resume-font);
+    margin: 0;
+    letter-spacing: -0.25px;
+}
+
+.resume-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 10px;
+    flex-wrap: wrap;
+}
+
+.resume-sheet small {
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: #5b5660;
+}
+
+.resume-sheet em {
+    color: #65606a;
+    font-size: 12px;
+}
+
+.resume-sheet ul {
+    padding-left: 15px;
+    margin: 8px 0 0;
+    font-size: 12.5px;
+}
+
+.resume-sheet li + li {
+    margin-top: 5px;
+}
+
+.resume-sheet li::marker {
+    color: var(--resume-rose);
+}

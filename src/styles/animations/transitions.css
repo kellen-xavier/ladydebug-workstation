@@ -1,0 +1,62 @@
+/* Shared site-wide motion transitions and reduced-motion safeguards. */
+@media (prefers-reduced-motion: no-preference) {
+    .button {
+        transition:
+            transform 180ms ease-out,
+            background-color 180ms ease-out,
+            border-color 180ms ease-out,
+            color 180ms ease-out;
+    }
+
+    .button:hover {
+        transform: translateY(-2px);
+    }
+
+    .lab-grid .card {
+        transition: background-color 220ms ease-out;
+    }
+
+    .deck-card,
+    .focus-item {
+        transition: border-color 180ms ease;
+    }
+
+    .catalog-card {
+        transition:
+            border-color 180ms ease,
+            background-color 200ms ease;
+    }
+
+    .project-art--workstation img,
+    .catalog-archive .project-art {
+        transition: filter 300ms ease;
+    }
+
+    .project-art svg :is(g, rect, path) {
+        transition:
+            fill 300ms ease,
+            stroke 300ms ease;
+    }
+
+    .focus-item summary::after {
+        transition: transform 180ms ease;
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .about-portrait .markdown-image {
+        transition: filter 240ms ease-out;
+    }
+
+    .about-cta {
+        transition:
+            background-color 180ms ease,
+            color 180ms ease;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

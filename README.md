@@ -25,6 +25,7 @@ ladydebug-workstation/
 │   │   ├── layout/          # PageLayout, Header, Footer, LabDialog, PageHead, BackToTop, SocialLinks, Snowfall
 │   │   ├── shared/          # ClickSpark, CopyButton, ExternalLink, MarkdownContent, MiniWindowThumb, contentFormat
 │   │   ├── case-study/      # CaseStudyView, CaseStudyHero, CaseStudyStory, CaseStudyEnding, parseProjectCase, caseStudyModel, caseStudyTypes
+│   │   ├── website-showcase/ # WebsiteShowcaseView, WebsiteShowcaseCover, WebsiteShowcaseChapters, WebsiteShowcaseCredits, WebsiteGalleryDialog, parseWebsiteShowcase
 │   │   ├── home/            # HomePage, Hero, Projects, FocusArea, About
 │   │   ├── projects/        # ProjectsAndStudiesPage, ProjectCard, ProjectArt, projectCaseRegistry
 │   │   ├── practice/        # PracticePage, Work

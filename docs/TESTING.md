@@ -5,6 +5,10 @@
 Como padrão neste projeto use a ferramenta oficial do [bun Test runner](https://bun.com/docs/test)
 [Writing tests](https://bun.com/docs/test/writing-tests)
 
+## O que é TDD
+
+TDD (Test-Driven Development — Desenvolvimento Orientado por Testes) é uma prática de engenharia de software em que você escreve testes automatizados antes do código de produção, refinando a implementação em ciclos curtos e iterativos. Popularizada por Kent Beck no contexto do Extreme Programming (XP), a ideia central é usar o teste como guia de design para forçar APIs mais claras, baixo acoplamento e feedback rápido. Você pode conferir detalhes adicionais no guia de TDD da IBM.
+
 ## Rules
 
 - Passa nos testes
@@ -12,10 +16,24 @@ Como padrão neste projeto use a ferramenta oficial do [bun Test runner](https:/
 - Proíbido duplicação de código
 - Menos elementos
 - Não use variáveis Globais
+- Para este projeto use [Test Drive Development](https://martinfowler.com/bliki/TestDrivenDevelopment.html)
 
 Padrão: TypeScript
 
 [Referencia Beck Design Rules](https://martinfowler.com/bliki/BeckDesignRules.html)
+
+### NUNCA FAZER NO PROJETO
+
+- **Nunca escrever a implementação antes dos testes (proibido Code-First / Test-After):** quando TDD for exigido, escreva primeiro um pequeno teste que falhe (RED), implemente apenas o mínimo para passar (GREEN) e então refatore (REFACTOR). O teste deve guiar a modelagem do sistema — nunca ser escrito depois para apenas cobrir código pronto.
+- **Nunca criar arquivos/funções monolíticas com alta complexidade cognitiva:** não concentrar parsing, validação de contrato, roteamento por regex, resolução de defaults e montagem de dados de UI em um único arquivo ou função extensa.
+- **Nunca acoplar funções puras a constantes/singletons globais com I/O no import:** não usar valores padrão globais carregados de arquivos do projeto (como `copy = GLOBAL_COPY` lido de `.md` no top-level). Receba dependências explicitamente por parâmetro para manter testes determinísticos e isolados.
+- **Nunca mutar acumuladores compartilhados por efeito colateral (`void`):** evitar funções como `applySection(acc, ...)` com 5+ parâmetros que modificam objetos externos por referência. Prefira transformações puras que retornam novos valores previsíveis.
+- **Nunca usar cadeias longas de `if` com regexes hardcoded e fallback silencioso:** encadear várias regexes de texto dentro de uma única função privada sem tabela declarativa ou validação explícita faz com que erros de digitação caiam silenciosamente em ramos incorretos e dificulta testes independentes.
+- **Nunca misturar taxas de mudança e responsabilidades diferentes no mesmo módulo:** um parser de conteúdo não deve conhecer tipos de arte visual, navegação (`backHref`, `next`) ou estrutura de componentes de UI (fan-out excessivo e acoplamento entre camadas).
+- **Nunca inflar contratos/objetos com dezenas de propriedades misturando domínio e apresentação:** mantenha o menor número de elementos possível (Beck Design Rules), separando dados extraídos do documento de configurações de navegação/exibição.
+- **Nunca validar em runtime sem estreitar o tipo (gerando `?? ""` morto):** funções `assert...(): void` seguidas de fallbacks inatingíveis (`meta.field ?? ""`) mascaram o contrato real e criam ramificações impossíveis de exercitar em testes.
+- **Nunca reimplementar parsing ad-hoc duplicando utilitários já existentes no projeto:** antes de escrever splits/regexes manuais de Markdown, reutilize os parsers compartilhados do repositório.
+- **Nunca escrever "super-testes" monolíticos que validam dezenas de cenários em um único `it`:** cada teste deve validar uma única intenção com falha independente, cobrindo também condições de erro campo a campo com `it.each`.
 
 ---
 

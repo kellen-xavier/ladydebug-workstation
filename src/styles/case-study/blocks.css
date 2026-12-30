@@ -1,0 +1,96 @@
+/* Interactive case-study blocks: flow steps, demo callout, and disclosure panels. */
+.case-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    list-style: none;
+    margin: 26px 0;
+    padding: 0;
+    color: var(--accent);
+}
+
+.case-flow li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    margin: 0;
+}
+
+.case-flow li + li::before {
+    content: "→";
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.case-flow-box {
+    flex: 1;
+    padding: 17px;
+    border-radius: 10px;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.case-flow-box span {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font: 400 0.8rem / 1.4 var(--font-mono);
+}
+
+.case-demo {
+    margin: 24px 0 0;
+    padding: 24px;
+    border-radius: 14px;
+}
+
+.case-demo .case-text-link {
+    margin: 0 0 18px;
+}
+
+.case-panels {
+    margin-top: 18px;
+}
+
+.case-article details {
+    border-top: 1px solid var(--line);
+    padding: 16px 0;
+}
+
+.case-article summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--ink);
+    list-style: none;
+}
+
+.case-article summary::-webkit-details-marker {
+    display: none;
+}
+
+.case-article summary::after {
+    content: "+";
+    color: var(--accent);
+    font-size: 1.15rem;
+    line-height: 1;
+}
+
+.case-article details[open] > summary::after {
+    content: "−";
+}
+
+.case-article summary:hover,
+#ancora:target > summary {
+    color: var(--accent);
+}
+
+.case-article :where(details) p {
+    margin-top: 12px;
+    font-size: 0.94rem;
+}

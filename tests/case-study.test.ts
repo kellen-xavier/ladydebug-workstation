@@ -3,15 +3,17 @@ import { existsSync } from "node:fs";
 import {
   buildProjectCaseStudy,
   buildWorkCaseStudy,
+  type PortfolioStudy,
   resolveStudyHash,
 } from "../src/components/case-study/caseStudyModel";
-import type { CaseStudyCopy, CaseStudyData } from "../src/components/case-study/caseStudyTypes";
+import type { CaseStudyCopy } from "../src/components/case-study/caseStudyTypes";
 import {
   parseCaseStudyCopy,
   parseProjectCaseMarkdown,
 } from "../src/components/case-study/parseProjectCase";
 import type { Project } from "../src/components/projects/ProjectCard";
-import { loadProjectCaseDetails } from "../src/components/projects/projectCaseRegistry";
+import { loadProjectCaseEntries } from "../src/components/projects/projectCaseRegistry";
+import { buildWebsiteShowcase, WEBSITE_SHOWCASE_COPY } from "../src/components/website-showcase";
 import type { WorkCase } from "../src/content/trabalhos";
 
 const fixtureCopy: CaseStudyCopy = {
@@ -302,35 +304,39 @@ Corpo do capítulo.
   });
 });
 
-describe("loadProjectCaseDetails", () => {
+describe("loadProjectCaseEntries", () => {
   it("carrega os cinco estudos de projeto exclusivamente de arquivos Markdown sem src/content/projetos/index.ts", () => {
     // Arrange
     const legacyIndexPath = new URL("../src/content/projetos/index.ts", import.meta.url).pathname;
 
     // Act
-    const details = loadProjectCaseDetails();
+    const entries = loadProjectCaseEntries();
 
     // Assert
     expect(existsSync(legacyIndexPath)).toBe(false);
-    expect([...details.keys()]).toEqual([
+    expect([...entries.keys()]).toEqual([
       "workstation",
       "bot-planner",
       "qa-readme",
       "wiki-projects",
       "my-skills",
     ]);
-    const workstation = details.get("workstation");
-    expect(workstation?.overview).toHaveLength(4);
-    expect(workstation?.metrics).toHaveLength(4);
-    expect(workstation?.chapters).toHaveLength(5);
-    expect(workstation?.chapters[2]?.demo?.id).toBe("ancora");
+    expect(entries.get("workstation")?.kind).toBe("website");
+
+    const botPlanner = entries.get("bot-planner");
+    expect(botPlanner?.kind).toBe("case-study");
+    if (botPlanner?.kind === "case-study") {
+      expect(botPlanner.detail.overview).toHaveLength(4);
+      expect(botPlanner.detail.chapters).toHaveLength(3);
+    }
   });
 });
 
 describe("buildProjectCaseStudy", () => {
   it("combina metadados do projeto com o detalhe em Markdown e gera destino do próximo projeto", () => {
     // Arrange
-    const detail = loadProjectCaseDetails().get("workstation");
+    const entry = loadProjectCaseEntries().get("bot-planner");
+    const detail = entry?.kind === "case-study" ? entry.detail : undefined;
     const nextProject: Project = { ...fixtureProject, id: "next-proj", title: "Next Proj" };
 
     // Act
@@ -394,21 +400,31 @@ describe("buildWorkCaseStudy", () => {
 });
 
 describe("resolveStudyHash", () => {
-  const studies: CaseStudyData[] = [
+  const workstationEntry = loadProjectCaseEntries().get("workstation");
+  const botEntry = loadProjectCaseEntries().get("bot-planner");
+  const studies: PortfolioStudy[] = [
+    ...(workstationEntry?.kind === "website"
+      ? [
+          buildWebsiteShowcase(workstationEntry.document, {
+            backHref: "#projetos",
+            copy: WEBSITE_SHOWCASE_COPY,
+          }),
+        ]
+      : []),
     buildProjectCaseStudy(
-      { ...fixtureProject, id: "workstation" },
-      { detail: loadProjectCaseDetails().get("workstation"), copy: fixtureCopy },
+      { ...fixtureProject, id: "bot-planner" },
+      { detail: botEntry?.kind === "case-study" ? botEntry.detail : undefined, copy: fixtureCopy },
     ),
-    buildProjectCaseStudy({ ...fixtureProject, id: "bot-planner" }, { copy: fixtureCopy }),
   ];
 
   it.each([
     ["", { studyId: null, targetId: null }],
     ["#projetos", { studyId: null, targetId: null }],
     ["#workstation", { studyId: "workstation", targetId: null }],
+    ["#workstation-resumo", { studyId: "workstation", targetId: "workstation-resumo" }],
+    ["#workstation-projetos", { studyId: "workstation", targetId: "workstation-projetos" }],
     ["#project/bot-planner", { studyId: "bot-planner", targetId: null }],
-    ["#workstation-arquitetura", { studyId: "workstation", targetId: "workstation-arquitetura" }],
-    ["#ancora", { studyId: "workstation", targetId: "ancora" }],
+    ["#bot-planner-arquitetura", { studyId: "bot-planner", targetId: "bot-planner-arquitetura" }],
     ["#desconhecido", { studyId: null, targetId: null }],
   ])("resolve o hash '%s' para o estudo e âncora esperados", (hash, expected) => {
     // Arrange & Act

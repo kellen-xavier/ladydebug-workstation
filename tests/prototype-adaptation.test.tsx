@@ -65,7 +65,7 @@ describe("adapted workstation prototype", () => {
       expect(item.tags.length).toBeGreaterThan(0);
     }
     expect(html).toContain('href="./workflow.html"');
-    expect(html).toContain('href="./pratica.html"');
+    expect(html).toContain('href="./projetos-e-estudos.html"');
   });
 
   test("enriches projects from Markdown with artwork, filters, and case details", () => {
@@ -91,15 +91,22 @@ describe("adapted workstation prototype", () => {
     expect(html).toContain('data-filter="software"');
     expect(html).toContain('data-filter="quality"');
     expect(html).toContain('data-filter="study"');
-    expect(html).toContain('href="./pratica.html#web"');
+    expect(html).toContain('href="#web"');
+    expect(html).toContain("website-showcase");
+    expect(html).toContain('class="ws-cover"');
+    expect(html).toContain('class="ws-summary');
+    expect(html).toContain('class="ws-stats');
+    expect(html).toContain('class="ws-steps');
+    expect(html).toContain('class="ws-findings"');
+    expect(html).toContain('class="ws-compare"');
+    expect(html).toContain('class="ws-credits"');
+    expect(html).toContain('class="ws-end');
     expect(html).toContain('class="case-row"');
     expect(html).toContain('class="case-hero"');
     expect(html).toContain('class="case-overview"');
-    expect(html).toContain('class="case-metrics"');
     expect(html).toContain('class="case-story"');
     expect(html).toContain('class="case-toc"');
     expect(html).toContain('class="case-flow"');
-    expect(html).toContain('id="ancora"');
     expect(html).toContain('class="case-end"');
   });
 

@@ -52,8 +52,7 @@ export function Header({ current = "home" }: { current?: PageId }) {
           <div className="header-tools" id="header-tools" data-open={open}>
             <nav aria-label={site.navigationLabel}>
               {site.navigation.map((item) => {
-                const isCurrent =
-                  item.page === current || (item.page === "projetos" && current === "pratica");
+                const isCurrent = item.page === current;
                 return (
                   <a
                     key={item.href}

@@ -3,7 +3,6 @@ backLabel: ← Início
 eyebrow: Portfólio
 featuredHeading: Destaques
 archiveHeading: Arquivo completo
-workLinkLabel: Ver todos os trabalhos
 caseStudyLabel: Ver estudo de caso
 projectCaseLabel: Ver caso
 filterLabel: Filtrar projetos

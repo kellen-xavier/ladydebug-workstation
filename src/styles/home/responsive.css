@@ -1,0 +1,74 @@
+/* Home responsive breakpoints. */
+@media (max-width: 1000px) {
+    .hero-portrait {
+        width: 96%;
+    }
+}
+
+@media (max-width: 850px) {
+    .focus-tags {
+        display: none;
+    }
+
+    .focus-topic {
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 780px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .hero-portrait {
+        width: min(85%, 355px);
+        justify-self: center;
+    }
+
+    .deck {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .section-head:not(.section-head--deck) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .focus-item summary {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .focus-item p {
+        padding: 0 18px 18px;
+    }
+}
+
+@media (max-width: 740px) {
+    .about-card {
+        padding: 28px;
+        gap: 24px;
+        grid-template-columns: 1fr;
+    }
+
+    .about-portrait {
+        width: min(100%, 260px);
+        justify-self: center;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero h1 {
+        font-size: clamp(2.2rem, 11vw, 3.6rem);
+        line-height: 0.98;
+    }
+
+    .button--pill {
+        padding: 0 1.45em;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+    }
+}

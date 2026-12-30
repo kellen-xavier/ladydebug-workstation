@@ -2,6 +2,7 @@ import caseStudySource from "../../content/case-study.md" with { type: "text" };
 import type { WorkCase } from "../../content/trabalhos";
 import type { Project } from "../projects/ProjectCard";
 import { slugify } from "../shared/contentFormat";
+import type { WebsiteShowcaseData } from "../website-showcase";
 import type {
   CaseChapter,
   CaseStudyChapter,
@@ -9,6 +10,9 @@ import type {
   CaseStudyData,
   ProjectCaseDetail,
 } from "./caseStudyTypes";
+
+export type PortfolioStudy = CaseStudyData | WebsiteShowcaseData;
+
 import { parseCaseStudyCopy } from "./parseProjectCase";
 
 export const CASE_STUDY_COPY: Readonly<CaseStudyCopy> = Object.freeze(
@@ -213,8 +217,8 @@ export function buildWorkCaseStudy(
 
   return {
     id: work.id,
-    backHref: "#pratica",
-    backLabel: copy.backToWorkLabel,
+    backHref: "#projetos",
+    backLabel: copy.backToProjectsLabel,
     category: [work.category || copy.defaultWorkCategory, work.period].filter(Boolean).join(" · "),
     titleLead: titleParts.lead,
     titleEmphasis: titleParts.emphasis,
@@ -248,7 +252,7 @@ export function buildWorkCaseStudy(
 
 export function resolveStudyHash(
   rawHash: string,
-  studies: readonly CaseStudyData[],
+  studies: readonly PortfolioStudy[],
   prefixes: readonly string[] = [],
 ): { studyId: string | null; targetId: string | null } {
   const cleaned = decodeURIComponent(rawHash.replace(/^#/, ""));
@@ -266,11 +270,14 @@ export function resolveStudyHash(
     if (normalized === study.id) {
       return { studyId: study.id, targetId: null };
     }
+    if (study.template === "website" && normalized === study.summarySectionId) {
+      return { studyId: study.id, targetId: study.summarySectionId };
+    }
     for (const chapter of study.chapters) {
       if (normalized === chapter.sectionId) {
         return { studyId: study.id, targetId: chapter.sectionId };
       }
-      if (chapter.demo && normalized === chapter.demo.id) {
+      if ("demo" in chapter && chapter.demo && normalized === chapter.demo.id) {
         return { studyId: study.id, targetId: chapter.demo.id };
       }
     }

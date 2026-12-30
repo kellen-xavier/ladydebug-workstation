@@ -1,0 +1,135 @@
+/* Cover hero, floating top bar, theme toggle, headline, and scroll indicator. */
+.ws-cover {
+    min-height: calc(100svh - 74px);
+    padding: 112px 18px 96px;
+    text-align: center;
+    color: #ffffff;
+    background: #140f18;
+    --ws-p: #ffacc6;
+}
+
+.ws-cover::before {
+    background:
+        linear-gradient(rgba(18, 8, 23, 0.27), rgba(18, 8, 23, 0.54) 76%, var(--ws-base)),
+        radial-gradient(ellipse, rgba(19, 10, 23, 0.68), transparent 83%);
+}
+
+.website-showcase.is-dark .ws-cover::before {
+    background:
+        linear-gradient(
+            rgba(11, 6, 17, 0.27),
+            rgba(16, 7, 23, 0.14) 30%,
+            rgba(9, 3, 18, 0.39) 67%,
+            var(--ws-base)
+        ),
+        radial-gradient(ellipse at center, rgba(16, 7, 20, 0.73), transparent 78%);
+}
+
+.ws-topbar {
+    position: absolute;
+    inset: 24px 4% auto 3.5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    z-index: 2;
+}
+
+.ws-pill-link,
+.ws-theme-toggle {
+    background: var(--ws-glass-bg);
+    border: 1px solid var(--ws-glass-line);
+    backdrop-filter: blur(16px);
+    border-radius: 40px;
+    color: #ffffff;
+    box-shadow: 0 7px 24px rgba(0, 0, 0, 0.15);
+}
+
+.ws-pill-link {
+    padding: 0 21px;
+    font: 700 11px / 1 var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+}
+
+.ws-pill-link:hover {
+    color: #ffacc6;
+    text-decoration: none;
+}
+
+.ws-theme-toggle {
+    width: 44px;
+    height: 44px;
+    color: #ffacc6;
+}
+
+.ws-theme-toggle:hover {
+    background: rgba(255, 172, 198, 0.18);
+}
+
+.ws-moon,
+.website-showcase.is-light .ws-sun {
+    display: none;
+}
+
+.website-showcase.is-light .ws-moon {
+    display: block;
+}
+
+.ws-headline {
+    max-width: 1024px;
+    text-shadow: 0 4px 24px rgba(9, 5, 11, 0.5);
+}
+
+.ws-headline small {
+    margin-bottom: 32px;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    color: #ffacc6;
+}
+
+.ws-headline h1 {
+    margin: 0;
+    font: 800 clamp(2.5rem, 9vw, 7rem) / 0.9 var(--font-body);
+    letter-spacing: -0.06em;
+    color: #ffffff;
+}
+
+.ws-headline :where(h1) em {
+    color: transparent;
+    background: linear-gradient(95deg, #f68cae, #ffd5db);
+    background-clip: text;
+    text-shadow: none;
+}
+
+.ws-headline p {
+    font-size: 20px;
+    line-height: 1.625;
+    max-width: 610px;
+    margin: 32px auto 0;
+    color: #f3edf1;
+    text-wrap: balance;
+}
+
+.ws-down {
+    position: absolute;
+    bottom: 4%;
+    font-size: 23px;
+    color: #ffacc6;
+    padding: 10px 24px;
+    text-decoration: none;
+}
+
+.ws-down:hover {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.ws-down::after {
+    content: "";
+    display: block;
+    height: 44px;
+    width: 1px;
+    background: linear-gradient(currentColor, transparent);
+    margin: 4px auto 0;
+}

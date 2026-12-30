@@ -1,0 +1,59 @@
+/* Home Projects & Studies preview deck. */
+.projects {
+    padding-block: 36px;
+}
+
+.deck {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.deck-card {
+    padding: 0;
+    gap: 0;
+    border-radius: 11px;
+    overflow: hidden;
+    background: var(--surface-card);
+}
+
+.deck-card:hover,
+.deck-card:focus-within {
+    border-color: var(--accent);
+}
+
+.deck-copy {
+    padding: 18px 20px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    gap: 6px;
+}
+
+.deck-copy h3 {
+    font: 700 1rem / 1.25 var(--font-body);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0;
+}
+
+.deck-copy p {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 2px 0 8px;
+}
+
+.deck-copy .more-link {
+    margin-top: auto;
+}
+
+.deck-card:hover .more-link {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.deck-card:is(:hover, :focus-within) .project-art--workstation img {
+    filter: none;
+}

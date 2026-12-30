@@ -2,7 +2,7 @@ import { isProjectArtKind, type ProjectArtKind } from "../../components/projects
 import backend from "./backend.md" with { type: "text" };
 import cadastro from "./cadastro.md" with { type: "text" };
 import mobile from "./mobile.md" with { type: "text" };
-import siteWeb from "./site-web.md" with { type: "text" };
+import siteWeb from "./site-web-elementar-projetos.md" with { type: "text" };
 import unity from "./unity.md" with { type: "text" };
 import web from "./web.md" with { type: "text" };
 
@@ -12,6 +12,7 @@ export type WorkCase = {
   period: string;
   summary: string;
   content: string;
+  rawSource?: string;
   category?: string;
   project?: string;
   role?: string;
@@ -41,6 +42,7 @@ function workCase(id: string, source: string): WorkCase {
     period: fields.period,
     summary: fields.summary,
     content: source.slice(match[0].length).trim(),
+    rawSource: source,
     category: fields.category || undefined,
     project: fields.project || undefined,
     role: fields.role || undefined,
