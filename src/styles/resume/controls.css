@@ -1,4 +1,4 @@
-/* Floating résumé controls (language, theme toggle, PDF download) and back-to-top clearance. */
+/* Floating résumé controls (language toggle, PDF download) and back-to-top clearance. */
 body:has(.resume-shell) .back-to-top {
     bottom: 80px;
 }
@@ -48,8 +48,7 @@ body:has(.resume-shell) .back-to-top {
     color: var(--resume-pink);
 }
 
-.resume-controls button[aria-pressed="true"],
-.resume-controls #theme[aria-pressed="true"] {
+.resume-controls button[aria-pressed="true"] {
     background: #38242b;
     color: var(--resume-pink);
 }

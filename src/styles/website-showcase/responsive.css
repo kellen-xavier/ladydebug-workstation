@@ -83,7 +83,7 @@
     }
 
     .ws-summary dl div {
-        display: grid;
+        grid-template-columns: 1fr;
         gap: 3px;
     }
 

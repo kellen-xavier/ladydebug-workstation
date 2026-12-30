@@ -150,6 +150,44 @@ test.describe("projects and studies page", () => {
     await page.goto("/projetos-e-estudos.html#site-web");
     const websiteCase = page.locator(".website-showcase#site-web");
     await expect(websiteCase).toBeVisible();
+    await expect(websiteCase.locator(".ws-stats > div")).toHaveCount(4);
+    await expect(websiteCase.locator(".ws-stage .ws-shot")).toHaveCount(2);
+
+    const headlineBox = await websiteCase.locator(".ws-headline p").boundingBox();
+    const downBox = await websiteCase.locator("[data-ws-down]").boundingBox();
+    expect(headlineBox).not.toBeNull();
+    expect(downBox).not.toBeNull();
+    if (headlineBox && downBox) {
+      expect(headlineBox.y + headlineBox.height).toBeLessThanOrEqual(downBox.y);
+    }
+
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    const stage = websiteCase.locator("[data-ws-stage]");
+    await stage.scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, 120));
+    await expect
+      .poll(() =>
+        stage.evaluate((element) => Number.parseFloat(element.style.getPropertyValue("--a"))),
+      )
+      .not.toBe(0);
+
+    const breakSky = websiteCase.locator("[data-ws-break-sky]");
+    await expect(breakSky).toBeVisible();
+    await websiteCase.locator("[data-ws-break]").scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, 120));
+    await expect
+      .poll(() =>
+        breakSky.evaluate((element) => Number.parseFloat(element.style.getPropertyValue("--y"))),
+      )
+      .not.toBe(0);
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect
+      .poll(() =>
+        breakSky.evaluate((element) => Number.parseFloat(element.style.getPropertyValue("--y"))),
+      )
+      .toBe(0);
+
     const link = websiteCase.locator('a[target="_blank"]').first();
     await expect(link).toHaveAttribute("rel", "noopener noreferrer");
     const destination = await link.getAttribute("href");

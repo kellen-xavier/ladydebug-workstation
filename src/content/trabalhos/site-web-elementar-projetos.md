@@ -14,6 +14,8 @@ tint: #f4cbb2
 liveUrl: https://elementarprojetos.com.br
 liveLabel: ↗ Visitar o site
 endMeta: Website, gerenciamento editorial e qualidade · 2026
+scopeLabel: Escopo do projeto
+scopeHeading: Do site institucional ao fluxo editorial.
 processLabel: Processo
 processHeading: Da landing page ao painel editorial.
 breakPhrase: Da presença digital à autonomia editorial.
@@ -29,6 +31,18 @@ summary: Criação de site profissional para divulgação de Prestação de Serv
 - Atuação: Desenvolvimento do site, fluxo editorial no Decap CMS, SEO e qualidade.
 - Entrega: Landing page e blog administrável com CI e testes.
 - Tecnologias: React, TypeScript e Decap CMS.
+
+## Escopo
+
+- 2 | Frentes | landing page e blog em CMS
+- 3 | Etapas editoriais | rascunho, revisão e publicação
+- 4 | Camadas de QA | interface, integração, usabilidade e segurança
+- 1 | Pipeline CI | verificações contínuas antes do ar
+
+## Demonstração
+
+- desktop: ![Prévia da landing page institucional e blog integrado no desktop](../../assets/cases/site-web/desktop-preview.svg "Desktop · 1440 × 900 px")
+- mobile: ![Prévia responsiva da página de serviços no celular](../../assets/cases/site-web/mobile-preview.svg "Celular · 390 × 844 px")
 
 ## Introdução
 

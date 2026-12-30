@@ -1,7 +1,7 @@
 /* Cover hero, floating top bar, theme toggle, headline, and scroll indicator. */
 .ws-cover {
     min-height: calc(100svh - 74px);
-    padding: 112px 18px 96px;
+    padding: clamp(96px, 12svh, 128px) 18px clamp(132px, 16svh, 176px);
     text-align: center;
     color: #ffffff;
     background: #140f18;
@@ -10,8 +10,13 @@
 
 .ws-cover::before {
     background:
-        linear-gradient(rgba(18, 8, 23, 0.27), rgba(18, 8, 23, 0.54) 76%, var(--ws-base)),
-        radial-gradient(ellipse, rgba(19, 10, 23, 0.68), transparent 83%);
+        linear-gradient(
+            rgba(18, 8, 23, 0.14) 0%,
+            rgba(18, 8, 23, 0.34) 64%,
+            rgba(255, 252, 251, 0.42) 88%,
+            var(--ws-base) 100%
+        ),
+        radial-gradient(ellipse at center, rgba(19, 10, 23, 0.56), transparent 78%);
 }
 
 .website-showcase.is-dark .ws-cover::before {
@@ -90,8 +95,8 @@
 
 .ws-headline h1 {
     margin: 0;
-    font: 800 clamp(2.5rem, 9vw, 7rem) / 0.9 var(--font-body);
-    letter-spacing: -0.06em;
+    font: 800 clamp(2.4rem, 7.2vw, 6.2rem) / 0.94 var(--font-body);
+    letter-spacing: -0.055em;
     color: #ffffff;
 }
 

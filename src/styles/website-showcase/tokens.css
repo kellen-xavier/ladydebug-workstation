@@ -65,7 +65,7 @@
 }
 
 /* Shared typography scale. */
-:where(.website-showcase h2) {
+:where(.website-showcase) h2 {
     margin: 0;
     font: 800 clamp(2rem, 4.6vw, 3rem) / 1.02 var(--font-body);
     letter-spacing: -0.05em;

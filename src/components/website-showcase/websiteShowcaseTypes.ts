@@ -95,6 +95,12 @@ export type WebsiteMilestone = {
   href?: string;
 };
 
+export type WebsiteBreak = {
+  phrase?: string;
+  background?: string;
+  photos: WebsiteShot[];
+};
+
 export type WebsiteDocument = {
   id: string;
   category: string;
@@ -111,6 +117,7 @@ export type WebsiteDocument = {
   processLabel?: string;
   processHeading?: string;
   breakPhrase?: string;
+  breakBanner?: WebsiteBreak;
   chapters: WebsiteChapter[];
   rolesHeading?: string;
   roles: WebsiteRole[];
@@ -141,6 +148,7 @@ export type WebsiteShowcaseData = {
   processLabel: string;
   processHeading: string;
   breakPhrase?: string;
+  breakBanner?: WebsiteBreak;
   chapters: WebsiteChapter[];
   rolesHeading: string;
   roles: WebsiteRole[];

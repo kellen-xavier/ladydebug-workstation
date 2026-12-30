@@ -1,12 +1,15 @@
 import { describe, expect, it } from "bun:test";
+import { renderToStaticMarkup } from "react-dom/server";
 import {
   buildWebsiteShowcase,
   classifyShowcaseSection,
+  parseBreakSection,
   parseLiveAction,
   parseRequiredMetadata,
   parseWebsiteDocument,
   type WebsiteDocument,
   type WebsiteShowcaseCopy,
+  WebsiteShowcaseView,
 } from "../src/components/website-showcase";
 import workstationSource from "../src/content/projetos/workstation.md" with { type: "text" };
 import siteWebSource from "../src/content/trabalhos/site-web-elementar-projetos.md" with {
@@ -150,6 +153,9 @@ describe("classifyShowcaseSection", () => {
     ["Introdução", "lead"],
     ["Minha atuação", "roles"],
     ["Linha do tempo", "timeline"],
+    ["Transição", "break"],
+    ["Transicao", "break"],
+    ["Parallax", "break"],
     ["01 / Contexto {#contexto}", "chapter"],
     ["02 / O desafio", "chapter"],
     ["Arquitetura {#arquitetura}", "chapter"],
@@ -359,5 +365,180 @@ describe("buildWebsiteShowcase", () => {
     expect(valid.backLabel).toBe("← Voltar aos trabalhos");
     expect(fallback.art).toBe("web");
     expect(fallback.tint).toBe("#000");
+  });
+});
+
+describe("parseBreakSection", () => {
+  it("extrai frase, foto de fundo explícita e fotos clicáveis da seção de transição", () => {
+    // Arrange
+    const body = `Da presença digital à autonomia editorial.
+
+- fundo: ![Fundo da transição](<./banner.jpg>)
+- ![Landing page publicada](<./landing.jpg> "Landing page")
+- ![Painel Decap CMS](<./cms.jpg> "Painel editorial")`;
+
+    // Act
+    const parsed = parseBreakSection(body);
+
+    // Assert
+    expect(parsed).toEqual({
+      phrase: "Da presença digital à autonomia editorial.",
+      background: "./banner.jpg",
+      photos: [
+        { src: "./landing.jpg", alt: "Landing page publicada", caption: "Landing page" },
+        { src: "./cms.jpg", alt: "Painel Decap CMS", caption: "Painel editorial" },
+      ],
+    });
+  });
+
+  it("usa a primeira foto como fundo parallax quando não houver item fundo explícito", () => {
+    // Arrange
+    const body = `![Tela principal](<./tela.jpg> "Tela principal")`;
+
+    // Act
+    const parsed = parseBreakSection(body);
+
+    // Assert
+    expect(parsed).toEqual({
+      phrase: undefined,
+      background: "./tela.jpg",
+      photos: [{ src: "./tela.jpg", alt: "Tela principal", caption: "Tela principal" }],
+    });
+  });
+});
+
+describe("break parallax and photos integration", () => {
+  it("registra fotos da seção ## Transição em breakBanner e na galeria do documento", () => {
+    // Arrange
+    const source = `${minimalFrontmatter.replace("---", "---\nbreakPhrase: Da presença digital à autonomia editorial.")}
+
+## 01 / Contexto {#contexto}
+
+### Contexto
+
+Texto.
+
+## 02 / Desafio {#desafio}
+
+### Desafio
+
+Texto.
+
+## Transição
+
+- ![Landing page](<./landing.jpg> "Landing")
+- ![Painel CMS](<./cms.jpg> "CMS")`;
+
+    // Act
+    const doc = parseWebsiteDocument(source, "site-web");
+
+    // Assert
+    expect(doc.breakBanner).toEqual({
+      phrase: "Da presença digital à autonomia editorial.",
+      background: "./landing.jpg",
+      photos: [
+        { src: "./landing.jpg", alt: "Landing page", caption: "Landing" },
+        { src: "./cms.jpg", alt: "Painel CMS", caption: "CMS" },
+      ],
+    });
+    expect(doc.galleryShots.map((shot) => shot.src)).toEqual(["./landing.jpg", "./cms.jpg"]);
+  });
+
+  it("renderiza camada parallax e fotos clicáveis no bloco de transição", () => {
+    // Arrange
+    const doc: WebsiteDocument = {
+      ...baseDocument,
+      chapters: [
+        {
+          id: "contexto",
+          sectionId: "site-demo-contexto",
+          stepLabel: "Contexto",
+          eyebrow: "01 / Contexto",
+          titleLead: "Contexto",
+          introParagraphs: [],
+          closingParagraphs: [],
+        },
+        {
+          id: "desafio",
+          sectionId: "site-demo-desafio",
+          stepLabel: "Desafio",
+          eyebrow: "02 / Desafio",
+          titleLead: "Desafio",
+          introParagraphs: [],
+          closingParagraphs: [],
+        },
+      ],
+      breakBanner: {
+        phrase: "Da presença digital à autonomia editorial.",
+        background: "./landing.jpg",
+        photos: [{ src: "./landing.jpg", alt: "Landing page", caption: "Landing" }],
+      },
+      galleryShots: [{ src: "./landing.jpg", alt: "Landing page", caption: "Landing" }],
+    };
+    const showcase = buildWebsiteShowcase(doc, { backHref: "#projetos", copy: fixtureCopy });
+
+    // Act
+    const html = renderToStaticMarkup(
+      <WebsiteShowcaseView study={showcase} active className="project-detail" copy={fixtureCopy} />,
+    );
+
+    // Assert
+    expect(html).toContain("data-ws-break");
+    expect(html).toContain("data-ws-break-sky");
+    expect(html).toContain("data-ws-break-content");
+    expect(html).toContain('class="ws-break-photos"');
+    expect(html).toContain('aria-label="Ampliar — Landing page"');
+  });
+
+  it("renderiza camada parallax ambiente mesmo quando o bloco só tem breakPhrase sem foto", () => {
+    // Arrange
+    const doc: WebsiteDocument = {
+      ...baseDocument,
+      breakPhrase: "Da presença digital à autonomia editorial.",
+      chapters: [
+        {
+          id: "contexto",
+          sectionId: "site-demo-contexto",
+          stepLabel: "Contexto",
+          eyebrow: "01 / Contexto",
+          titleLead: "Contexto",
+          introParagraphs: [],
+          closingParagraphs: [],
+        },
+        {
+          id: "desafio",
+          sectionId: "site-demo-desafio",
+          stepLabel: "Desafio",
+          eyebrow: "02 / Desafio",
+          titleLead: "Desafio",
+          introParagraphs: [],
+          closingParagraphs: [],
+        },
+      ],
+    };
+    const showcase = buildWebsiteShowcase(doc, { backHref: "#projetos", copy: fixtureCopy });
+
+    // Act
+    const html = renderToStaticMarkup(
+      <WebsiteShowcaseView study={showcase} active className="project-detail" copy={fixtureCopy} />,
+    );
+
+    // Assert
+    expect(html).toContain("data-ws-break");
+    expect(html).toContain("data-ws-break-sky");
+    expect(html).toContain("ws-sky--ambient");
+    expect(html).toContain("data-ws-cover-sky");
+    expect(html).toContain("data-ws-down");
+  });
+
+  it("inclui seções de Escopo e Demonstração parallax no estudo real site-web-elementar-projetos", () => {
+    // Arrange & Act
+    const doc = parseWebsiteDocument(siteWebSource, "site-web");
+
+    // Assert
+    expect(doc.scope?.stats).toHaveLength(4);
+    expect(doc.stage?.desktop.src).toContain("desktop-preview");
+    expect(doc.stage?.mobile?.src).toContain("mobile-preview");
+    expect(doc.galleryShots).toHaveLength(2);
   });
 });

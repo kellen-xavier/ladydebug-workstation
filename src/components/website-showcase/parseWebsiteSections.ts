@@ -1,6 +1,7 @@
 import { keyValue } from "../shared/contentFormat";
 import { parseListItems, parseMarkdownImage, unwrapHref } from "./markdownPrimitives";
 import type {
+  WebsiteBreak,
   WebsiteChapter,
   WebsiteMilestone,
   WebsiteScope,
@@ -14,6 +15,7 @@ export type ShowcaseSectionKind =
   | "scope"
   | "stage"
   | "lead"
+  | "break"
   | "roles"
   | "timeline"
   | "chapter"
@@ -28,6 +30,7 @@ const SECTION_MATCHERS: readonly (readonly [
   [/^(Escopo|Indicadores)$/i, "scope"],
   [/^Demonstra[cç][aã]o$/i, "stage"],
   [/^Introdu[cç][aã]o$/i, "lead"],
+  [/^(Transi[cç][aã]o|Parallax)$/i, "break"],
   [/^Minha atua[cç][aã]o$/i, "roles"],
   [/^Linha do tempo$/i, "timeline"],
   [/^(\d+\s*\/|.*\{#[^}]+\}\s*$)/, "chapter"],
@@ -77,6 +80,44 @@ export function parseStageSection(body: string): WebsiteStage | undefined {
   return desktop ? { desktop, mobile } : undefined;
 }
 
+export function parseBreakSection(body: string): WebsiteBreak {
+  let background: string | undefined;
+  const photos: WebsiteShot[] = [];
+  const phraseLines: string[] = [];
+
+  for (const rawLine of body.split("\n")) {
+    const line = rawLine.trim();
+    if (!line) continue;
+
+    if (line.startsWith("- ")) {
+      const item = line.slice(2).trim();
+      const { key, value } = keyValue(item);
+      if (/^(fundo|background)$/i.test(key)) {
+        background = parseMarkdownImage(value)?.src ?? unwrapHref(value);
+        continue;
+      }
+      const shot = parseMarkdownImage(item);
+      if (shot) {
+        photos.push(shot);
+        continue;
+      }
+    }
+
+    const standaloneShot = parseMarkdownImage(line);
+    if (standaloneShot) {
+      photos.push(standaloneShot);
+    } else {
+      phraseLines.push(line);
+    }
+  }
+
+  return {
+    phrase: phraseLines.length > 0 ? phraseLines.join(" ") : undefined,
+    background: background ?? photos[0]?.src,
+    photos,
+  };
+}
+
 export function parseTimelineSection(body: string): WebsiteMilestone[] {
   return parseListItems(body)
     .map((item) => item.split("|").map((part) => part.trim()))
@@ -92,13 +133,24 @@ export function parseTimelineSection(body: string): WebsiteMilestone[] {
 export function collectGalleryShots(
   stage: WebsiteStage | undefined,
   chapters: readonly WebsiteChapter[],
+  breakPhotos: readonly WebsiteShot[] = [],
 ): WebsiteShot[] {
+  const seen = new Set<string>();
   const shots: WebsiteShot[] = [];
-  if (stage?.desktop) shots.push(stage.desktop);
-  if (stage?.mobile) shots.push(stage.mobile);
+  const add = (shot: WebsiteShot | undefined) => {
+    if (!shot || seen.has(shot.src)) return;
+    seen.add(shot.src);
+    shots.push(shot);
+  };
+
+  add(stage?.desktop);
+  add(stage?.mobile);
+  for (const photo of breakPhotos) add(photo);
   for (const chapter of chapters) {
-    for (const group of chapter.comparisons ?? []) shots.push(...group.shots);
-    if (chapter.figure) shots.push(chapter.figure);
+    for (const group of chapter.comparisons ?? []) {
+      for (const shot of group.shots) add(shot);
+    }
+    add(chapter.figure);
   }
   return shots;
 }

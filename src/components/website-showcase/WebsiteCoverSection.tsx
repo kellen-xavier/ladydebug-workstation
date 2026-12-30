@@ -38,8 +38,10 @@ export function WebsiteCoverSection({
 
   return (
     <section className="ws-cover" data-ws-cover>
-      {study.coverImage && (
+      {study.coverImage ? (
         <img src={study.coverImage} className="ws-sky" data-ws-cover-sky alt="" />
+      ) : (
+        <div className="ws-sky ws-sky--ambient" data-ws-cover-sky aria-hidden="true" />
       )}
 
       <div className="ws-topbar">
@@ -72,7 +74,12 @@ export function WebsiteCoverSection({
         <p>{study.lead}</p>
       </div>
 
-      <a className="ws-down" href={`#${study.summarySectionId}`} aria-label={copy.downAriaLabel}>
+      <a
+        className="ws-down"
+        data-ws-down
+        href={`#${study.summarySectionId}`}
+        aria-label={copy.downAriaLabel}
+      >
         ↓
       </a>
     </section>

@@ -375,6 +375,7 @@ describe("website-showcase modular architecture", () => {
       "./website-showcase/cover.css",
       "./website-showcase/overview.css",
       "./website-showcase/chapters.css",
+      "./website-showcase/break.css",
       "./website-showcase/credits.css",
       "./website-showcase/gallery.css",
       "./website-showcase/motion.css",

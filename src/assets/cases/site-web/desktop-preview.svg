@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-label="Prévia da landing page institucional e blog editorial em desktop">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffcfb"/>
+      <stop offset="100%" stop-color="#f7eff1"/>
+    </linearGradient>
+    <linearGradient id="heroCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#221520"/>
+      <stop offset="100%" stop-color="#412034"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#bg)"/>
+  <!-- Browser chrome -->
+  <rect width="1440" height="58" fill="#211720"/>
+  <circle cx="34" cy="29" r="7" fill="#f6a5bc"/>
+  <circle cx="58" cy="29" r="7" fill="#e6c4cf"/>
+  <circle cx="82" cy="29" r="7" fill="#8f3a57"/>
+  <rect x="420" y="14" width="600" height="30" rx="15" fill="#322330"/>
+  <text x="720" y="34" text-anchor="middle" fill="#e8dce3" font-family="ui-monospace, monospace" font-size="14">elementarprojetos.com.br</text>
+
+  <!-- Site Header -->
+  <rect y="58" width="1440" height="72" fill="#ffffff"/>
+  <line x1="0" y1="130" x2="1440" y2="130" stroke="#e4d6db" stroke-width="1"/>
+  <rect x="88" y="83" width="190" height="22" rx="6" fill="#211720"/>
+  <rect x="960" y="87" width="76" height="14" rx="7" fill="#8f3a57"/>
+  <rect x="1062" y="87" width="76" height="14" rx="7" fill="#c9b7be"/>
+  <rect x="1164" y="87" width="68" height="14" rx="7" fill="#c9b7be"/>
+  <rect x="1256" y="77" width="96" height="34" rx="17" fill="#9b3256"/>
+
+  <!-- Hero Section -->
+  <rect x="88" y="176" width="760" height="320" rx="22" fill="url(#heroCard)"/>
+  <rect x="132" y="218" width="170" height="16" rx="8" fill="#f6a5bc"/>
+  <rect x="132" y="256" width="540" height="34" rx="8" fill="#ffffff"/>
+  <rect x="132" y="302" width="440" height="34" rx="8" fill="#f6a5bc"/>
+  <rect x="132" y="360" width="520" height="14" rx="7" fill="#d3c5cd"/>
+  <rect x="132" y="384" width="410" height="14" rx="7" fill="#b7a4af"/>
+  <rect x="132" y="424" width="190" height="42" rx="21" fill="#f6a5bc"/>
+
+  <!-- Editorial CMS Preview Panel -->
+  <rect x="884" y="176" width="468" height="320" rx="22" fill="#ffffff" stroke="#dfd0d6" stroke-width="2"/>
+  <rect x="916" y="208" width="164" height="22" rx="11" fill="#f2dce0"/>
+  <text x="998" y="223" text-anchor="middle" fill="#9b3256" font-family="system-ui, sans-serif" font-size="12" font-weight="700">DECAP CMS · BLOG</text>
+  <rect x="916" y="250" width="404" height="62" rx="12" fill="#fbf7f8" stroke="#e9dbe0"/>
+  <rect x="936" y="268" width="210" height="12" rx="6" fill="#211720"/>
+  <rect x="936" y="288" width="280" height="10" rx="5" fill="#8f7e88"/>
+  <rect x="1238" y="268" width="64" height="24" rx="12" fill="#dce5d7"/>
+  <rect x="916" y="328" width="404" height="62" rx="12" fill="#fbf7f8" stroke="#e9dbe0"/>
+  <rect x="936" y="346" width="240" height="12" rx="6" fill="#211720"/>
+  <rect x="936" y="366" width="250" height="10" rx="5" fill="#8f7e88"/>
+  <rect x="1238" y="346" width="64" height="24" rx="12" fill="#f2dce0"/>
+  <rect x="916" y="406" width="404" height="62" rx="12" fill="#fbf7f8" stroke="#e9dbe0"/>
+  <rect x="936" y="424" width="190" height="12" rx="6" fill="#211720"/>
+  <rect x="936" y="444" width="260" height="10" rx="5" fill="#8f7e88"/>
+  <rect x="1238" y="424" width="64" height="24" rx="12" fill="#eddfca"/>
+
+  <!-- Services 3-Column Strip -->
+  <rect x="88" y="540" width="398" height="288" rx="18" fill="#ffffff" stroke="#dfd0d6" stroke-width="2"/>
+  <rect x="120" y="576" width="54" height="54" rx="14" fill="#f4e2e9"/>
+  <rect x="120" y="652" width="220" height="20" rx="6" fill="#211720"/>
+  <rect x="120" y="688" width="318" height="12" rx="6" fill="#8f7e88"/>
+  <rect x="120" y="712" width="276" height="12" rx="6" fill="#b4a4ad"/>
+  <rect x="120" y="762" width="136" height="14" rx="7" fill="#9b3256"/>
+
+  <rect x="521" y="540" width="398" height="288" rx="18" fill="#ffffff" stroke="#dfd0d6" stroke-width="2"/>
+  <rect x="553" y="576" width="54" height="54" rx="14" fill="#dce5d7"/>
+  <rect x="553" y="652" width="236" height="20" rx="6" fill="#211720"/>
+  <rect x="553" y="688" width="318" height="12" rx="6" fill="#8f7e88"/>
+  <rect x="553" y="712" width="288" height="12" rx="6" fill="#b4a4ad"/>
+  <rect x="553" y="762" width="136" height="14" rx="7" fill="#9b3256"/>
+
+  <rect x="954" y="540" width="398" height="288" rx="18" fill="#ffffff" stroke="#dfd0d6" stroke-width="2"/>
+  <rect x="986" y="576" width="54" height="54" rx="14" fill="#eddfca"/>
+  <rect x="986" y="652" width="210" height="20" rx="6" fill="#211720"/>
+  <rect x="986" y="688" width="318" height="12" rx="6" fill="#8f7e88"/>
+  <rect x="986" y="712" width="264" height="12" rx="6" fill="#b4a4ad"/>
+  <rect x="986" y="762" width="136" height="14" rx="7" fill="#9b3256"/>
+</svg>

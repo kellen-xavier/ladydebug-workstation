@@ -7,10 +7,15 @@ export {
   parseWebsiteDocument,
   type RequiredShowcaseMetadata,
 } from "./parseWebsiteDocument";
-export { classifyShowcaseSection, type ShowcaseSectionKind } from "./parseWebsiteSections";
+export {
+  classifyShowcaseSection,
+  parseBreakSection,
+  type ShowcaseSectionKind,
+} from "./parseWebsiteSections";
 export { parseWebsiteShowcaseCopy, WEBSITE_SHOWCASE_COPY } from "./showcaseCopy";
 export { WebsiteShowcaseView } from "./WebsiteShowcaseView";
 export type {
+  WebsiteBreak,
   WebsiteChapter,
   WebsiteColumn,
   WebsiteComparisonGroup,

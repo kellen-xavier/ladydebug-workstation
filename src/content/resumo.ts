@@ -32,7 +32,6 @@ export type ResumeCopy = {
   experiences: ResumeExperience[];
   educationTitle: string;
   education: ResumeEducation[];
-  themeAriaLabel: string;
   pdfLabel: string;
   pdfAriaLabel: string;
   pdfHref: string;
@@ -99,7 +98,6 @@ export const resumeContent: Record<ResumeLanguage, ResumeCopy> = {
       { degree: "Pós-graduação em Engenharia de Software", institution: "Unisinos" },
       { degree: "Tecnólogo em Análise e Desenvolvimento de Sistemas", institution: "UNINTER" },
     ],
-    themeAriaLabel: "Alternar fundo claro e escuro",
     pdfLabel: "PDF",
     pdfAriaLabel: "Baixar currículo em PDF",
     pdfHref: links.cvPt,
@@ -164,7 +162,6 @@ export const resumeContent: Record<ResumeLanguage, ResumeCopy> = {
       { degree: "Postgraduate degree in Software Engineering", institution: "Unisinos" },
       { degree: "Technology degree in Systems Analysis and Development", institution: "UNINTER" },
     ],
-    themeAriaLabel: "Toggle background",
     pdfLabel: "PDF",
     pdfAriaLabel: "Download résumé as PDF",
     pdfHref: links.cvEn,

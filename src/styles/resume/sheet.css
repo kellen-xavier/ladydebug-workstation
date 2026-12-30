@@ -4,9 +4,9 @@
 }
 
 .resume-shell {
-    --resume-pink: #ef99ae;
+    --resume-pink: #f5a7b9;
     --resume-rose: #963659;
-    --resume-bg: #111011;
+    --resume-bg: #faf7ef;
     --resume-font:
         Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     min-height: calc(100svh - 140px);
@@ -14,11 +14,6 @@
     background: var(--resume-bg);
     color: #333138;
     font: 13px / 1.55 var(--resume-font);
-}
-
-.resume-shell.is-light {
-    --resume-bg: #faf7ef;
-    --resume-pink: #f5a7b9;
 }
 
 .resume-shell a,

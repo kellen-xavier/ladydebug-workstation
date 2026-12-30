@@ -47,22 +47,14 @@ test.describe("resume and lab pages", () => {
     expect((await ptDownload).suggestedFilename()).toMatch(/\.pdf$/);
   });
 
-  test("toggles the résumé canvas background between dark and light states", async ({ page }) => {
+  test("renders the résumé canvas in the light theme by default without a theme toggle", async ({
+    page,
+  }) => {
     await page.goto("/resumo.html");
     const shell = page.locator(".resume-shell");
-    const themeButton = page.locator("#theme");
 
-    await expect(themeButton).toHaveAttribute("aria-pressed", "false");
-    const darkBg = await shell.evaluate((element) => getComputedStyle(element).backgroundColor);
-
-    await themeButton.click();
-    await expect(themeButton).toHaveAttribute("aria-pressed", "true");
-    const lightBg = await shell.evaluate((element) => getComputedStyle(element).backgroundColor);
-    expect(lightBg).not.toBe(darkBg);
-
-    await themeButton.click();
-    await expect(themeButton).toHaveAttribute("aria-pressed", "false");
-    await expect(shell).toHaveCSS("background-color", darkBg);
+    await expect(page.locator("#theme")).toHaveCount(0);
+    await expect(shell).toHaveCSS("background-color", "rgb(250, 247, 239)");
   });
 
   test("keeps shared header/footer landmarks and safe contact links on the résumé page", async ({

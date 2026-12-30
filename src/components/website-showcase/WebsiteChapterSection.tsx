@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import { CaseActionLink } from "../case-study/CaseActionLink";
 import { MarkdownContent } from "../shared/MarkdownContent";
 import { ShotTrigger } from "./ShotTrigger";
+import { WebsiteBreakSection } from "./WebsiteBreakSection";
 import { WebsiteFindingCard } from "./WebsiteFindingCard";
 import type {
   WebsiteComparisonGroup,
@@ -28,7 +29,7 @@ export function WebsiteChapterSection({
     <>
       {study.chapters.map((chapter, index) => {
         const isBand = index % 2 === 1;
-        const showBreakAfter = index === 1 && Boolean(study.breakPhrase);
+        const showBreakAfter = index === 1 && Boolean(study.breakBanner || study.breakPhrase);
 
         return (
           <Fragment key={chapter.sectionId}>
@@ -129,12 +130,13 @@ export function WebsiteChapterSection({
             </section>
 
             {showBreakAfter && (
-              <div className="ws-break" data-ws-break>
-                {study.coverImage && (
-                  <img src={study.coverImage} className="ws-sky" data-ws-break-sky alt="" />
-                )}
-                <strong className="ws-observe">{study.breakPhrase}</strong>
-              </div>
+              <WebsiteBreakSection
+                phrase={study.breakPhrase}
+                coverImage={study.coverImage}
+                breakBanner={study.breakBanner}
+                copy={copy}
+                onOpenShot={onOpenShot}
+              />
             )}
           </Fragment>
         );

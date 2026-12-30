@@ -10,12 +10,14 @@ import { parseChapterSection } from "./parseChapter";
 import {
   classifyShowcaseSection,
   collectGalleryShots,
+  parseBreakSection,
   parseKeyValuePairs,
   parseScopeSection,
   parseStageSection,
   parseTimelineSection,
 } from "./parseWebsiteSections";
 import type {
+  WebsiteBreak,
   WebsiteChapter,
   WebsiteDocument,
   WebsiteMilestone,
@@ -37,6 +39,7 @@ type ParsedDocumentSections = {
   readonly scope?: WebsiteScope;
   readonly stage?: WebsiteStage;
   readonly leadParagraphs: readonly string[];
+  readonly breakBanner?: WebsiteBreak;
   readonly chapters: readonly WebsiteChapter[];
   readonly roles: readonly WebsiteRole[];
   readonly timeline: readonly WebsiteMilestone[];
@@ -114,6 +117,8 @@ function reduceSection(
         ...current,
         leadParagraphs: [...current.leadParagraphs, ...splitParagraphs(section.body)],
       };
+    case "break":
+      return { ...current, breakBanner: parseBreakSection(section.body) };
     case "roles":
       return {
         ...current,
@@ -145,6 +150,13 @@ export function parseWebsiteDocument(source: string, studyId: string): WebsiteDo
     EMPTY_SECTIONS,
   );
 
+  const breakBanner = parsed.breakBanner
+    ? {
+        ...parsed.breakBanner,
+        phrase: parsed.breakBanner.phrase ?? (meta.breakPhrase || undefined),
+      }
+    : undefined;
+
   return {
     id: studyId,
     ...required,
@@ -159,12 +171,13 @@ export function parseWebsiteDocument(source: string, studyId: string): WebsiteDo
     processLabel: meta.processLabel || undefined,
     processHeading: meta.processHeading || undefined,
     breakPhrase: meta.breakPhrase || undefined,
+    breakBanner,
     chapters: [...parsed.chapters],
     rolesHeading: meta.rolesHeading || undefined,
     roles: [...parsed.roles],
     timelineHeading: meta.timelineHeading || undefined,
     timeline: [...parsed.timeline],
     liveAction: parseLiveAction(meta),
-    galleryShots: collectGalleryShots(parsed.stage, parsed.chapters),
+    galleryShots: collectGalleryShots(parsed.stage, parsed.chapters, breakBanner?.photos),
   };
 }

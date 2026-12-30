@@ -43,9 +43,9 @@ export function useShowcaseMotion(rootRef: RefObject<HTMLElement | null>, active
     const cover = root.querySelector<HTMLElement>("[data-ws-cover]");
     const coverSky = root.querySelector<HTMLElement>("[data-ws-cover-sky]");
     const headline = root.querySelector<HTMLElement>("[data-ws-headline]");
+    const downCue = root.querySelector<HTMLElement>("[data-ws-down]");
     const stage = root.querySelector<HTMLElement>("[data-ws-stage]");
-    const divider = root.querySelector<HTMLElement>("[data-ws-break]");
-    const dividerSky = root.querySelector<HTMLElement>("[data-ws-break-sky]");
+    const dividers = Array.from(root.querySelectorAll<HTMLElement>("[data-ws-break]"));
     let frame = 0;
 
     const paint = () => {
@@ -61,17 +61,23 @@ export function useShowcaseMotion(rootRef: RefObject<HTMLElement | null>, active
         coverSky.style.opacity = String(1 - t);
       }
       if (headline) {
-        headline.style.transform = `translateY(${t * 85}px)`;
+        headline.style.transform = `translateY(${t * 48}px)`;
         headline.style.opacity = String(1 - t);
+      }
+      if (downCue) {
+        downCue.style.opacity = String(Math.max(0, 1 - t * 2.4));
       }
       if (stage) {
         const d = viewportDistance(stage.getBoundingClientRect(), h, m);
         stage.style.setProperty("--a", `${d * 8}%`);
         stage.style.setProperty("--b", `${d * -16}%`);
       }
-      if (divider && dividerSky) {
+      for (const divider of dividers) {
         const d = viewportDistance(divider.getBoundingClientRect(), h, m);
-        dividerSky.style.setProperty("--y", `${d * 14}%`);
+        const sky = divider.querySelector<HTMLElement>("[data-ws-break-sky]");
+        const content = divider.querySelector<HTMLElement>("[data-ws-break-content]");
+        if (sky) sky.style.setProperty("--y", `${d * 14}%`);
+        if (content) content.style.setProperty("--break-content-y", `${d * -14}px`);
       }
     };
 

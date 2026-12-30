@@ -66,31 +66,6 @@
     color: var(--ws-ink);
 }
 
-/* Full-bleed transition break between chapters. */
-.ws-break {
-    height: 50svh;
-    min-height: 280px;
-    background: #160f18;
-    color: #ffffff;
-    text-align: center;
-    padding: 24px;
-}
-
-.ws-break .ws-sky {
-    height: 145%;
-    top: -22%;
-    object-position: 50% 76%;
-}
-
-.ws-break::before {
-    background: rgba(16, 7, 22, 0.54);
-}
-
-.ws-break strong {
-    font: 800 clamp(2rem, 5vw, 4.25rem) / 1.05 var(--font-body);
-    letter-spacing: -0.05em;
-}
-
 /* Always-open interactive finding cards. */
 .ws-findings {
     display: grid;

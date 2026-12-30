@@ -120,7 +120,7 @@ describe("adapted workstation prototype", () => {
     expect(resumeHtml).toContain("Formação acadêmica");
     expect(resumeHtml).toContain('lang="pt-BR"');
     expect(resumeHtml).toContain('lang="en"');
-    expect(resumeHtml).toContain('id="theme"');
+    expect(resumeHtml).not.toContain('id="theme"');
     expect(resumeHtml).toContain('id="pdf"');
     expect(resumeHtml).toContain("./cv-kellen-xavier-pt-br.pdf");
 

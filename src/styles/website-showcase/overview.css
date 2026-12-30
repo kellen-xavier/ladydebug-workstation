@@ -23,8 +23,10 @@
 }
 
 .ws-summary :where(dl) div {
-    display: flex;
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
     gap: 10px;
+    align-items: baseline;
 }
 
 .ws-summary dt {
