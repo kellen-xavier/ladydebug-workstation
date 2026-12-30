@@ -12,6 +12,9 @@ import {
   WebsiteShowcaseView,
 } from "../src/components/website-showcase";
 import workstationSource from "../src/content/projetos/workstation.md" with { type: "text" };
+import menuSalgadosSource from "../src/content/trabalhos/menu-salgados-da-jacque.md" with {
+  type: "text",
+};
 import siteWebSource from "../src/content/trabalhos/site-web-elementar-projetos.md" with {
   type: "text",
 };
@@ -305,6 +308,7 @@ endMeta: Entrega · 2026
   it.each([
     ["workstation", workstationSource, "#workstation-projetos"],
     ["site-web-elementar-projetos", siteWebSource, "#site-web-elementar-projetos-qualidade"],
+    ["menu-salgados-da-jacque", menuSalgadosSource, "#menu-salgados-da-jacque-telas"],
   ])(
     "interpreta o conteúdo Markdown real sem fragmentos inválidos (%s)",
     (id, source, expectedInternalHref) => {
@@ -531,14 +535,41 @@ Texto.
     expect(html).toContain("data-ws-down");
   });
 
-  it("inclui seções de Escopo e Demonstração parallax no estudo real site-web-elementar-projetos", () => {
+  it("inclui capturas reais de elementarprojetos.com.br na demonstração, parallax e comparações", () => {
     // Arrange & Act
     const doc = parseWebsiteDocument(siteWebSource, "site-web");
+    const gallerySources = doc.galleryShots.map((shot) => shot.src);
 
     // Assert
     expect(doc.scope?.stats).toHaveLength(4);
-    expect(doc.stage?.desktop.src).toContain("desktop-preview");
-    expect(doc.stage?.mobile?.src).toContain("mobile-preview");
-    expect(doc.galleryShots).toHaveLength(2);
+    expect(doc.stage?.desktop.src).toContain("home-desktop");
+    expect(doc.stage?.mobile?.src).toContain("home-mobile");
+    expect(doc.breakBanner?.background).toContain("processo-desktop");
+    expect(doc.breakBanner?.photos).toHaveLength(2);
+    expect(gallerySources).toHaveLength(8);
+    expect(gallerySources.some((src) => src.includes("servicos-desktop"))).toBe(true);
+    expect(gallerySources.some((src) => src.includes("servicos-mobile"))).toBe(true);
+    expect(gallerySources.some((src) => src.includes("blog-home-desktop"))).toBe(true);
+    expect(gallerySources.some((src) => src.includes("blog-page-desktop"))).toBe(true);
+    expect(gallerySources.some((src) => src.includes("orcamento-desktop"))).toBe(true);
+  });
+
+  it("inclui capturas reais de menu-salgadosda-jacque sem expor o repositório privado", () => {
+    // Arrange & Act
+    const doc = parseWebsiteDocument(menuSalgadosSource, "menu-salgados");
+    const gallerySources = doc.galleryShots.map((shot) => shot.src);
+
+    // Assert
+    expect(doc.liveAction?.href).toBe("https://menu-salgadosda-jacque.web.app");
+    expect(doc.scope?.stats).toHaveLength(4);
+    expect(doc.stage?.desktop.src).toContain("cozinha-desktop");
+    expect(doc.stage?.mobile?.src).toContain("cozinha-mobile");
+    expect(doc.breakBanner?.background).toContain("batedeira-desktop");
+    expect(doc.breakBanner?.photos).toHaveLength(2);
+    expect(gallerySources).toHaveLength(6);
+    expect(gallerySources.some((src) => src.includes("preparo-desktop"))).toBe(true);
+    expect(gallerySources.some((src) => src.includes("bolo-desktop"))).toBe(true);
+    expect(gallerySources.some((src) => src.includes("bolo-mobile"))).toBe(true);
+    expect(menuSalgadosSource).not.toContain("lading-menu-salgadosdajacque");
   });
 });

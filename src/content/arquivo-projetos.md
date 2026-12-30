@@ -32,15 +32,27 @@ title: Arquivo de estudos de caso
 - descricao: Automatizei jornadas de estacionamento no Android e comparei o saldo exibido no aplicativo com os registros da API.
 - tags: React Native | Detox
 
-## Site de serviços
+## Site E-lementar Projetos
 
 - caso: site-web
 - tipo: software
 - ano: 2026
 - arte: site-web
+- capa: ![Abertura do website E-lementar Projetos](../assets/cases/site-web/home-desktop.webp)
 - tint: #f4cbb2
-- descricao: Desenvolvi o site de apresentação de serviços e integrei um painel editorial para que o cliente pudesse publicar artigos no blog.
+- descricao: Desenvolvi o site de apresentação de serviços integrado a um painel editorial para publicar artigos no blog e demais ajustes no site.
 - tags: React | Decap CMS
+
+## Salgados da Jacque
+
+- caso: menu-salgados
+- tipo: software
+- ano: 2026
+- arte: site-web
+- capa: ![Cena da cozinha ilustrada de Salgados da Jacque](../assets/cases/menu-salgados/cozinha-desktop.webp)
+- tint: #efdacc
+- descricao: Identidade visual, kit de UI e página interativa de lançamento com ilustrações em SVG para a transição do cardápio de encomendas para a web.
+- tags: UX/UI | SVG | Front-end
 
 ## Validação fiscal
 

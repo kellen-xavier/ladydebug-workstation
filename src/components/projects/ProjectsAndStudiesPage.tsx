@@ -12,18 +12,25 @@ import { ClickSpark } from "../shared/ClickSpark";
 import { frontmatter, keyValue, sections } from "../shared/contentFormat";
 import { MarkdownContent } from "../shared/MarkdownContent";
 import { WEBSITE_SHOWCASE_COPY, WebsiteShowcaseView } from "../website-showcase";
-import { isProjectArtKind, ProjectArt, type ProjectArtKind } from "./ProjectArt";
+import {
+  isProjectArtKind,
+  ProjectArt,
+  type ProjectArtKind,
+  type ProjectCover,
+  parseProjectCover,
+} from "./ProjectArt";
 import type { ProjectType } from "./ProjectCard";
 import { buildUnifiedStudies } from "./portfolioStudies";
 import { loadProjectCaseEntries } from "./projectCaseRegistry";
 
 type ProjectFilter = "all" | ProjectType;
 
-type CatalogEntry = {
+export type CatalogEntry = {
   id: string;
   title: string;
   type: ProjectType;
   art: ProjectArtKind;
+  cover?: ProjectCover;
   tint?: string;
   year?: string;
   description: string;
@@ -36,7 +43,7 @@ const { meta, body } = frontmatter(pageSource);
 const VALID_TYPES = new Set<ProjectType>(["software", "quality", "study"]);
 const STUDY_HASH_PREFIXES = ["project/", "trabalhos/"] as const;
 
-function parseWorkArchive(source: string): CatalogEntry[] {
+export function parseWorkArchive(source: string): CatalogEntry[] {
   const { body: archiveBody } = frontmatter(source);
   return sections(archiveBody).map((section) => {
     const fields: Record<string, string> = {};
@@ -51,6 +58,7 @@ function parseWorkArchive(source: string): CatalogEntry[] {
       title: section.heading,
       type: VALID_TYPES.has(rawType) ? rawType : "software",
       art: isProjectArtKind(fields.arte) ? fields.arte : "web",
+      cover: parseProjectCover(fields.capa),
       tint: fields.tint || "#e6d7cd",
       year: fields.ano || undefined,
       description: fields.descricao ?? "",
@@ -70,6 +78,7 @@ const featuredEntries: CatalogEntry[] = projects
     title: project.title,
     type: project.type,
     art: project.art ?? "workstation",
+    cover: project.cover,
     tint: project.tint,
     year: project.year,
     description: project.description,
@@ -85,6 +94,7 @@ const archiveProjectEntries: CatalogEntry[] = projects
     title: project.title,
     type: project.type,
     art: project.art ?? "skills",
+    cover: project.cover,
     tint: project.tint,
     year: project.year,
     description: project.description,
@@ -118,7 +128,7 @@ function CatalogCard({ entry, archive = false }: { entry: CatalogEntry; archive?
     <ClickSpark
       className={archive ? "card catalog-card catalog-card--archive" : "card catalog-card"}
     >
-      <ProjectArt kind={entry.art} tint={entry.tint} year={entry.year} />
+      <ProjectArt kind={entry.art} cover={entry.cover} tint={entry.tint} year={entry.year} />
       <div className={archive ? "catalog-copy catalog-copy--archive" : "catalog-copy"}>
         <h3>{entry.title}</h3>
         <p>{entry.description}</p>

@@ -13,6 +13,11 @@
     object-position: 50% 76%;
 }
 
+.ws-break--with-photos .ws-sky {
+    filter: blur(8px) brightness(0.45);
+    scale: 1.08;
+}
+
 .ws-sky--ambient {
     background:
         radial-gradient(circle at 22% 28%, rgba(246, 165, 188, 0.3), transparent 48%),

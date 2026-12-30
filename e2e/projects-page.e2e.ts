@@ -207,6 +207,7 @@ test.describe("projects and studies page", () => {
       "#bot-planner",
       "#web",
       "#site-web",
+      "#menu-salgados",
     ]) {
       await page.goto(`/projetos-e-estudos.html${hash}`);
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);

@@ -207,6 +207,7 @@ describe("redirecionamento para projetos-e-estudos.html e páginas internas", ()
       "backend",
       "mobile",
       "site-web",
+      "menu-salgados",
       "cadastro",
       "unity",
     ]) {

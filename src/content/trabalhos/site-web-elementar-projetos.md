@@ -3,7 +3,7 @@ template: website
 stack: React · TypeScript · Decap CMS
 period: 2026
 category: Website & Admin CMS · 2026
-titleLead: Site para
+titleLead: Website E-lementar Projetos
 titleEmphasis: Prestação de Serviços
 lead: Website institucional para divulgação de serviços com painel administrativo e blog editorial integrado em Decap CMS.
 project: Site institucional de serviços com blog editorial integrado.
@@ -41,8 +41,8 @@ summary: Criação de site profissional para divulgação de Prestação de Serv
 
 ## Demonstração
 
-- desktop: ![Prévia da landing page institucional e blog integrado no desktop](../../assets/cases/site-web/desktop-preview.svg "Desktop · 1440 × 900 px")
-- mobile: ![Prévia responsiva da página de serviços no celular](../../assets/cases/site-web/mobile-preview.svg "Celular · 390 × 844 px")
+- desktop: ![Abertura da landing page E-lementar Projetos no desktop com planta técnica interativa e chamadas de contato](../../assets/cases/site-web/home-desktop.webp "Desktop · 1440 × 900 px")
+- mobile: ![Abertura responsiva da E-lementar Projetos no celular com diferenciais em acordeão](../../assets/cases/site-web/home-mobile.webp "Celular · 390 × 844 px")
 
 ## Introdução
 
@@ -76,6 +76,15 @@ Ao adicionar um painel administrativo a um site institucional, o fluxo de public
 
 Combinei automação de CI, verificações de interface/integração e escaneamento de segurança nos pontos de entrada antes da publicação.
 
+## Transição
+
+- fundo: ![Etapas do processo técnico na página inicial da E-lementar Projetos](../../assets/cases/site-web/processo-desktop.webp)
+
+Da presença digital à autonomia editorial.
+
+- ![Seção Como funciona em quatro etapas do primeiro contato à entrega](../../assets/cases/site-web/processo-desktop.webp "Como funciona · do primeiro contato à entrega")
+- ![Página de blog da E-lementar Projetos com artigo em destaque](../../assets/cases/site-web/blog-page-desktop.webp "Blog editorial · página de artigos")
+
 ## 03 / Qualidade e verificação {#qualidade | Verificação}
 
 ### O que o visitante vê. | O que foi verificado antes do ar
@@ -102,7 +111,25 @@ Otimização de carregamento de páginas e scripts, ajustes de SEO técnico e co
 
 Aplicação de testes de usabilidade e escaneamento automatizado com skills de IA para revisar os pontos de entrada do site — garantindo um patamar mínimo de segurança mesmo em um site simples.
 
-## 04 / Entrega {#entrega | Entrega}
+## 04 / Telas do site {#telas | Telas}
+
+### Dois formatos. | O mesmo percurso
+
+#### Comparação: Serviços em desktop e celular [wide]
+
+Capturas do site publicado em elementarprojetos.com.br mostrando a grade de serviços no desktop e o carrossel responsivo no celular. Selecione qualquer imagem para ampliar.
+
+- ![Seção de serviços no desktop com cartões de PPCI, Regularização de Imóveis e Laudo técnico de inspeção predial](../../assets/cases/site-web/servicos-desktop.webp "Desktop · 1440 × 900 px")
+- ![Carrossel responsivo de serviços no celular com navegação entre os cartões](../../assets/cases/site-web/servicos-mobile.webp "Celular · 390 × 844 px")
+
+#### Comparação: Blog editorial e orçamento [equal]
+
+Da leitura de artigos sobre legislação e PPCI até o envio orientado dos dados do imóvel no formulário de orçamento.
+
+- ![Seção de artigos do blog na página inicial da E-lementar Projetos](../../assets/cases/site-web/blog-home-desktop.webp "Blog na página inicial · artigos recentes")
+- ![Formulário progressivo de orçamento com validação de campos obrigatórios e busca de CEP](../../assets/cases/site-web/orcamento-desktop.webp "Orçamento · captura de dados do imóvel")
+
+## 05 / Entrega {#entrega | Entrega}
 
 ### Do código ao site publicado | pronto para o cliente editar
 

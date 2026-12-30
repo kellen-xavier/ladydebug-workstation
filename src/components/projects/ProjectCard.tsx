@@ -1,7 +1,7 @@
 import { pageHref, site } from "../../content/site";
 import { ClickSpark } from "../shared/ClickSpark";
 import { MiniWindowThumb, type ThumbColor } from "../shared/MiniWindowThumb";
-import { ProjectArt, type ProjectArtKind } from "./ProjectArt";
+import { ProjectArt, type ProjectArtKind, type ProjectCover } from "./ProjectArt";
 
 export type ProjectType = "software" | "quality" | "study";
 
@@ -11,6 +11,7 @@ export type Project = {
   type: ProjectType;
   color: ThumbColor;
   art?: ProjectArtKind;
+  cover?: ProjectCover;
   tint?: string;
   year?: string;
   featured: boolean;
@@ -31,8 +32,8 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <ClickSpark className="card deck-card">
-      {project.art ? (
-        <ProjectArt kind={project.art} tint={project.tint} />
+      {project.cover || project.art ? (
+        <ProjectArt kind={project.art} cover={project.cover} tint={project.tint} />
       ) : (
         <MiniWindowThumb color={project.color} file={project.file} preview={project.preview} />
       )}
