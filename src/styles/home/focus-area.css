@@ -1,0 +1,123 @@
+/* Home Focus Area accordion section. */
+.focus-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.focus-item {
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    overflow: hidden;
+    background: var(--surface-card);
+}
+
+.focus-item:hover,
+.focus-item[open] {
+    border-color: var(--accent);
+}
+
+.focus-item summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 76px;
+    padding: 15px 19px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.focus-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.focus-item summary:focus-visible {
+    outline-offset: -4px;
+}
+
+.focus-num {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--muted);
+    font: 600 0.72rem / 1 var(--font-mono);
+    flex: none;
+}
+
+.focus-item[open] .focus-num {
+    background: var(--rose);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.focus-topic b {
+    display: block;
+    font: 700 0.85rem / 1.25 var(--font-body);
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.focus-topic small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.focus-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.focus-tags span {
+    font: 600 0.64rem / 1.2 var(--font-mono);
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 4px 7px;
+    color: var(--muted);
+    background: var(--paper);
+}
+
+.focus-item summary::after {
+    content: "";
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background:
+        var(--paper)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%23625451' fill='none' stroke-width='1.6'/%3E%3C/svg%3E")
+        center / 13px no-repeat;
+    flex: none;
+}
+
+.focus-item[open] summary::after {
+    transform: rotate(180deg);
+    border-color: var(--accent);
+    background-color: var(--rose);
+}
+
+.focus-item p {
+    margin: 0;
+    padding: 0 64px 20px;
+    max-width: 760px;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--muted);
+}
+
+.focus-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin-top: 22px;
+}

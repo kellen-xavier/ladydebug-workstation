@@ -1,0 +1,92 @@
+/* Home About (#sobre) editorial card section. */
+.about {
+    margin: 0;
+    scroll-margin-top: 76px;
+}
+
+.about-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 216px;
+    align-items: center;
+    gap: 48px;
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+    padding: 54px;
+    background: var(--surface-card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+}
+
+.about-story {
+    min-width: 0;
+}
+
+.about h2 {
+    margin: 0 0 18px;
+    font: 800 1.65rem / 1.15 var(--font-body);
+    letter-spacing: -0.04em;
+    color: var(--ink);
+}
+
+.about-text p {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.96rem;
+    line-height: 1.62;
+}
+
+.about-text :where(p) + p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.86rem;
+}
+
+.about-cta {
+    margin-top: 24px;
+    border: 1px solid var(--accent);
+    border-radius: 30px;
+    padding: 0 23px;
+    min-height: 44px;
+    gap: 14px;
+    color: var(--accent);
+}
+
+.about-cta:hover {
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.about-portrait {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    margin: 0;
+    border-radius: 16px;
+    background: var(--rose);
+    overflow: hidden;
+}
+
+.about-portrait p {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.about-portrait .markdown-image {
+    position: absolute;
+    width: 132%;
+    max-width: none;
+    height: auto;
+    left: -16%;
+    top: -35%;
+    margin: 0;
+    filter: none;
+}
+
+@media (hover: hover) {
+    .about-portrait:hover .markdown-image {
+        filter: brightness(1.1) saturate(1.12);
+    }
+}

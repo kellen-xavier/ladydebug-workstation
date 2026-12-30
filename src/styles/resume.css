@@ -1,0 +1,4 @@
+/* Dedicated editorial résumé layout inside the shared site header and footer. */
+@import "./resume/sheet.css";
+@import "./resume/controls.css";
+@import "./resume/responsive-print.css";

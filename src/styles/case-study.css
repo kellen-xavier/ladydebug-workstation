@@ -1,0 +1,8 @@
+/* Standardized project and work case study layout, adapted to the light editorial palette */
+@import "./case-study/base.css";
+@import "./case-study/hero.css";
+@import "./case-study/story.css";
+@import "./case-study/blocks.css";
+@import "./case-study/ending.css";
+@import "./case-study/responsive.css";
+@import "./case-study/print.css";

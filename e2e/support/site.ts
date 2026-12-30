@@ -2,10 +2,11 @@ import type { Page } from "@playwright/test";
 
 export const pagePaths = [
   "index.html",
+  "resumo.html",
   "trajetoria.html",
-  "pratica.html",
   "projetos-e-estudos.html",
   "workflow.html",
+  "lab.html",
   "setup.html",
   "ferramentas.html",
   "games.html",

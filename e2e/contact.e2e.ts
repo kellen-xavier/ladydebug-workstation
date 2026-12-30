@@ -1,11 +1,9 @@
 import { expect, test } from "@playwright/test";
-import { openMenu } from "./support/site";
 
 test.describe("contact page", () => {
-  test("opens from navigation and offers a direct email conversation", async ({ page }) => {
+  test("opens from the home hero and offers a direct email conversation", async ({ page }) => {
     await page.goto("/");
-    await openMenu(page);
-    await page.getByRole("navigation").locator('a[href="./contato.html"]').click();
+    await page.locator('.hero .actions a[href="./contato.html"]').click();
     await expect(page).toHaveURL(/\/contato\.html$/);
 
     const main = page.getByRole("main");

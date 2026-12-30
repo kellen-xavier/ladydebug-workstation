@@ -1,0 +1,124 @@
+/* Responsive breakpoints matching ladydebug-estrutura-estudo-de-caso.md. */
+@media (max-width: 950px) {
+    .case-hero {
+        grid-template-columns: minmax(0, 1fr) 45%;
+        gap: 3%;
+    }
+
+    .case-btn {
+        padding: 11px 14px;
+        gap: 8px;
+    }
+
+    .case-story {
+        grid-template-columns: 1fr;
+        margin: 52px 0;
+        gap: 32px;
+    }
+
+    .case-toc {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .case-toc b {
+        width: 100%;
+    }
+
+    .case-overview-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .case-overview-list > div:nth-child(3) {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .case-metrics {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 760px) {
+    .case-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .case-lead {
+        font-size: 1rem;
+    }
+
+    .case-study h1 {
+        font-size: clamp(2.15rem, 10vw, 3.6rem);
+    }
+
+    .case-row {
+        margin: 16px 0 26px;
+        font-size: 0.82rem;
+    }
+
+    .case-overview {
+        margin-top: 36px;
+    }
+
+    .case-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .case-flow {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .case-flow li {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .case-flow li + li::before {
+        align-self: center;
+        transform: rotate(90deg);
+    }
+
+    .case-demo {
+        padding: 18px;
+    }
+
+    .case-btn {
+        font-size: 0.84rem;
+    }
+
+    .case-actions {
+        gap: 9px;
+    }
+}
+
+@media (max-width: 560px) {
+    .case-end .case-actions > * {
+        width: 100%;
+        max-width: 290px;
+    }
+
+    .case-next-inner p {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 510px) {
+    .case-overview-list {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .case-overview-list > div + div {
+        border-left: 0;
+        padding-left: 0;
+    }
+
+    .case-metrics {
+        font-size: 0.78rem;
+    }
+}

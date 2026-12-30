@@ -1,6 +1,7 @@
 # AGENTS
 
 All the Agents must read this file first. And read after [README](README.md) and [docs](docs)
+Read the file [TESTING.md](./docs/TESTING.md) before wrigting testing.
 
 ## Project Structure & Module Organization
 

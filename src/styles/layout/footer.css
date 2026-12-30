@@ -1,0 +1,71 @@
+/* Site footer and social icon links. */
+footer {
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+    font: 0.85rem / 1.5 var(--font-body);
+    color: var(--muted);
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding-block: 16px;
+    min-height: 64px;
+}
+
+.footer-note {
+    color: var(--muted);
+}
+
+.social {
+    display: flex;
+    flex-shrink: 0;
+    gap: 10px;
+    align-items: center;
+}
+
+.social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface-card);
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.social a:hover {
+    background: var(--rose);
+    border-color: var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.social svg {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
+}
+
+.social-blog-icon {
+    display: block;
+    width: 19px;
+    height: 19px;
+    background: currentColor;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+}
+
+@media (max-width: 640px) {
+    .footer-inner {
+        padding-block: 14px;
+    }
+}

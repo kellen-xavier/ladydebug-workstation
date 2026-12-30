@@ -21,44 +21,27 @@ Ainda estou desenvolvendo, tem alguns achado que preciso colocar aqui.
 ladydebug-workstation/
 ├── src/
 │   ├── pages.ts            # registro único das páginas (slug, título, descrição, componente)
-│   ├── components/         # componentes: páginas (*Page/HomePage) e seções compartilhadas
-│   │   ├── HomePage.tsx     # composição da home
-│   │   ├── CareerPage.tsx   # página de trajetória
-│   │   ├── PracticePage.tsx # página Trabalhos
-│   │   ├── ProjectsAndStudiesPage.tsx # página de projetos e estudos
-│   │   ├── WorkflowPage.tsx # quadros e relato detalhado do processo
-│   │   ├── SetupPage.tsx
-│   │   ├── ToolsPage.tsx
-│   │   ├── GamesPage.tsx
-│   │   ├── UnderDevelopmentPage.tsx # mensagem temporária em games.html
-│   │   ├── ContactPage.tsx # contato por e-mail e redes sociais
-│   │   ├── Header.tsx       # navegação principal + links sociais
-│   │   ├── BackToTop.tsx    # botão de retorno ao topo após rolar a página
-│   │   ├── SocialLinks.tsx  # ícones GitHub, LinkedIn e Blog
-│   │   ├── Hero.tsx
-│   │   ├── About.tsx
-│   │   ├── SiteMap.tsx      # mapa do site, atualmente fora da home
-│   │   ├── HowIWork.tsx     # resumo de workflow e setup na home
-│   │   ├── Projects.tsx
-│   │   ├── ProjectCard.tsx
-│   │   ├── ClickSpark.tsx  # efeito de clique nos cartões de projetos
-│   │   ├── Snowfall.tsx    # neve decorativa em todas as páginas
-│   │   ├── CvDownload.tsx   # bloco de download do CV
-│   │   ├── Closing.tsx
-│   │   ├── Footer.tsx
-│   │   ├── Brand.tsx
-│   │   ├── ExternalLink.tsx
-│   │   ├── CopyButton.tsx   # botão de copiar (ferramentas)
-│   │   ├── Work.tsx
-│   │   ├── Workflow.tsx
-│   │   ├── PageHead.tsx     # cabeçalho de página interna
-│   │   ├── PageLayout.tsx   # cabeçalho e rodapé compartilhados
-│   │   └── MarkdownContent.tsx # renderização compartilhada de Markdown
+│   ├── components/         # componentes organizados por página/assunto
+│   │   ├── layout/          # PageLayout, Header, Footer, LabDialog, PageHead, BackToTop, SocialLinks, Snowfall
+│   │   ├── shared/          # ClickSpark, CopyButton, ExternalLink, MarkdownContent, MiniWindowThumb, contentFormat
+│   │   ├── case-study/      # CaseStudyView, CaseStudyHero, CaseStudyStory, CaseStudyEnding, parseProjectCase, caseStudyModel, caseStudyTypes
+│   │   ├── website-showcase/ # WebsiteShowcaseView, WebsiteShowcaseCover, WebsiteShowcaseChapters, WebsiteShowcaseCredits, WebsiteGalleryDialog, parseWebsiteShowcase
+│   │   ├── home/            # HomePage, Hero, Projects, FocusArea, About
+│   │   ├── projects/        # ProjectsAndStudiesPage, ProjectCard, ProjectArt, projectCaseRegistry
+│   │   ├── practice/        # PracticePage, Work
+│   │   ├── resume/          # ResumePage
+│   │   ├── career/          # CareerPage
+│   │   ├── workflow/        # WorkflowPage, Workflow
+│   │   ├── lab/             # LabPage, SetupPage, ToolsPage, UnderDevelopmentPage
+│   │   └── contact/         # ContactPage
 │   ├── hooks/
-│   │   └── useHashReveal.ts # abre o caso/seção indicado pela âncora da URL
+│   │   ├── useHashReveal.ts # abre o caso/seção indicado pela âncora da URL
+│   │   └── useCaseStudyNavigation.ts # sincroniza hash e abertura de painéis nos estudos de caso
 │   ├── content/            # conteúdo editável, separado do layout
 │   │   ├── apresentacao.md
 │   │   ├── sobre.md
+│   │   ├── case-study.md   # rótulos compartilhados dos estudos de caso
+│   │   ├── projetos/       # estudos de caso dos projetos em Markdown (*.md)
 │   │   ├── trabalhos/
 │   │   │   ├── index.ts    # ordem, IDs e tecnologias dos relatos
 │   │   │   ├── web.md

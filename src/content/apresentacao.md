@@ -1,6 +1,6 @@
-Olá, me chamo  
-*Kellen.*
+Engenharia *de Software* & Qualidade.
 ===
 
-**Engenharia de Software & Qualidade.**  
-Desde 2018, atuo com análise, desenvolvimento, integrações, testes e documentação técnica.
+Sou **Kellen Xavier**. Desenvolvo e testo aplicações web e mobile.
+
+Integração de APIs · Automação de testes · CI/CD

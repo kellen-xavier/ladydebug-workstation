@@ -1,6 +1,12 @@
 ---
 stack: C# · .NET · NUnit · Contratos HTTP
 period: 2026
+category: Back-end & Domínio
+project: Serviço de validação fiscal de identificadores (NIF) para a Europa.
+role: Extração de regras de domínio, integração no cadastro e testes de regressão.
+delivery: Módulo Validador de NIFs por país/titular com suíte NUnit.
+art: cadastro
+tint: #c5dfef
 summary: Extraí validações fiscais do legado para um módulo de domínio, integrei ao cadastro e criei testes de regressão.
 ---
 

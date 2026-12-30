@@ -1,0 +1,52 @@
+/* LadyDebug Lab modal dialog launched from the primary header. */
+.lab-dialog {
+    position: relative;
+    max-width: min(520px, calc(100% - 32px));
+    width: 100%;
+    margin: auto;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 12px 12px 0 rgba(44, 36, 35, 0.22);
+}
+
+.lab-dialog::backdrop {
+    background: rgba(48, 39, 41, 0.62);
+}
+
+.lab-dialog h2 {
+    font-size: clamp(1.9rem, 4vw, 2.4rem);
+    margin: 6px 0 14px;
+}
+
+.lab-dialog p:not(.eyebrow) {
+    margin: 0;
+    color: var(--muted);
+}
+
+.lab-dialog .actions {
+    margin-top: 24px;
+}
+
+.lab-dialog-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.lab-dialog-close:hover {
+    background: var(--rose);
+    color: var(--ink);
+}

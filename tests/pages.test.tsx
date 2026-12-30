@@ -26,7 +26,7 @@ describe("site pages", () => {
         expect(html).toContain(`<title>${page.title.replace(/&/g, "&amp;")}</title>`);
 
         const entry = await Bun.file(join(dir, `${page.slug}.entry.tsx`)).text();
-        expect(entry).toContain(`../src/components/${page.componentName}`);
+        expect(entry).toContain(`../src/components/${page.componentPath}`);
         expect(entry).toContain("createRoot");
       }
     } finally {
