@@ -57,7 +57,9 @@ Foi realizado primeiro um protótipo de landing page principal e evoluindo para 
 
 Todo o processo foi registrado no Figma, com etapas de entrevista, estudos do público, e conhecimento do mercado.
 
-Estruturei o projeto para que *o cliente publique e revise artigos com autonomia sem depender de alterações manuais ou se terceiros.*
+Estruturei o projeto para que *o cliente publique e revise artigos com autonomia sem depender de alterações manuais ou de terceiros.*
+
+Antes de gerar o produto, foi criado protótipos, fluxogramas e componentes no figma.
 
 ## 01 / Contexto {#contexto}
 
