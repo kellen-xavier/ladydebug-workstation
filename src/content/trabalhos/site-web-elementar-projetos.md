@@ -61,6 +61,8 @@ Estruturei o projeto para que *o cliente publique e revise artigos com autonomia
 
 Antes de gerar o produto, foi criado protótipos, fluxogramas e componentes no figma.
 
+![figma-componentes](/src/content/trabalhos/image/organizacao-figma.jpg)
+
 ## 01 / Contexto {#contexto}
 
 ### Apresentação de serviços | com gestão editorial própria
