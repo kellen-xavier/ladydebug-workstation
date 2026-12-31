@@ -29,7 +29,7 @@ summary: Criação de site profissional para divulgação de Prestação de Serv
 
 - Projeto: Site institucional de serviços com blog editorial integrado.
 - Atuação: Desenvolvimento do site, fluxo editorial no Decap CMS, SEO e qualidade.
-- Entrega: Landing page e blog administrável com CI e testes.
+- Entrega: Landing page, blog com Admin com CI e testes.
 - Tecnologias: React, TypeScript e Decap CMS.
 
 ## Escopo
@@ -46,9 +46,18 @@ summary: Criação de site profissional para divulgação de Prestação de Serv
 
 ## Introdução
 
-Criei um website profissional para apresentação e divulgação dos serviços do cliente, começando pela landing page principal e evoluindo para um painel administrativo com funcionalidades de blog.
+Primerio veio a necessidade do cliente (dono do produto) de como divulgar o seu serviço. De forma que representasse de verdade o que ele oferece. Dao a necessidade
+foi realizado um mapeamento e conhecimento da área "Arquiteto Urbanista" com foco na área do negócio. Foi realizado uma etapa de "descobertas"
 
-Estruturei o projeto para que *o cliente publique e revise artigos com autonomia sem depender de alterações manuais no código.*
+![fluxograma](/src/content/trabalhos/image/desenho-fluxo-descobertas.png)
+
+Não precisava só criar um website profissional para apresentação e divulgação dos serviços do cliente, mas entender: quem precisa do serviço, como entender o que usuário precisa, ou seja, o usuário consguir navegar pelos serviços, ter como entender se faz sentido e entrar em contato.
+
+Foi realizado primeiro um protótipo de landing page principal e evoluindo para um site com gerenciamento Admin, com funcionalidades para Blog.
+
+Todo o processo foi registrado no Figma, com etapas de entrevista, estudos do público, e conhecimento do mercado.
+
+Estruturei o projeto para que *o cliente publique e revise artigos com autonomia sem depender de alterações manuais ou se terceiros.*
 
 ## 01 / Contexto {#contexto}
 
@@ -72,7 +81,7 @@ Integração do Decap CMS para gerenciar rascunhos, revisão e publicação de a
 
 Ao adicionar um painel administrativo a um site institucional, o fluxo de publicação precisa continuar simples para o cliente e protegido contra regressões de interface, desempenho e pontos de entrada expostos.
 
-> Como garantir que cada nova publicação mantenha desempenho, SEO e integridade de segurança mesmo em um site enxuto?
+> Garantir que cada nova publicação mantenha desempenho, SEO e integridade de segurança mesmo em um site enxuto!
 
 Combinei automação de CI, verificações de interface/integração e escaneamento de segurança nos pontos de entrada antes da publicação.
 
@@ -89,9 +98,10 @@ Da presença digital à autonomia editorial.
 
 ### O que o visitante vê. | O que foi verificado antes do ar
 
-#### Subtítulo: Segurança, desempenho e usabilidade
+#### Subtítulo: Segurança, desempenho e Usabilidade
 
 Cada entrega passou por checagens práticas de publicação, performance, acessibilidade e superfície de entrada do site.
+A ideia é ter um site que: tenha a identidade e represente o que o profissional oferta. Passar isso na imagem do site, para as redes sociais. Ter uma identidade visual, que lembre o serviço e tenha aproximidade com o público que busca esse serviço.
 
 #### Cartão: Fluxo editorial no Decap CMS ↗
 
@@ -110,6 +120,8 @@ Otimização de carregamento de páginas e scripts, ajustes de SEO técnico e co
 - destino: #entrega
 
 Aplicação de testes de usabilidade e escaneamento automatizado com skills de IA para revisar os pontos de entrada do site — garantindo um patamar mínimo de segurança mesmo em um site simples.
+
+OBSERVAÇÃO: essas SKILLs foram desenvolvidas para esse projeto.
 
 ## 04 / Telas do site {#telas | Telas}
 
