@@ -1,4 +1,4 @@
-Engenharia *de Software* & Qualidade.
+Engenharia *de Software* & Qualidade
 ===
 
 Sou **Kellen Xavier**. Desenvolvo e testo aplicações web e mobile.
